@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tctravelsmysore-stack.github.io/tctravles/sitemap.xml
