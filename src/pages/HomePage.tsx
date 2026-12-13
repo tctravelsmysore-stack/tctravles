@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assets';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -29,28 +30,28 @@ const POPULAR_DESTINATIONS = [
     name: 'Coorg (Kodagu)',
     distance: '~120 km from Mysore',
     tag: 'Hills & Coffee Estates',
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     alt: 'Coorg misty coffee plantations and hills accessible by cab from Mysore',
   },
   {
     name: 'Ooty & Coonoor',
     distance: '~125 km via Bandipur',
     tag: 'Nilgiri Tea Valleys',
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     alt: 'Ooty emerald tea plantations for Mysore to Ooty taxi trips',
   },
   {
     name: 'Kudremukh & Chikmagalur',
     distance: '~240 km from Mysore',
     tag: 'Peaks & Trekking',
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     alt: 'Kudremukh trekking ridges and green shola hills in Karnataka',
   },
   {
     name: 'Mysore & South India Temples',
     distance: 'Mysore, Tirupati & Karnataka',
     tag: 'Heritage & Pilgrimage',
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     alt: 'Mysore heritage palace and South India temple tour circuits',
   },
 ];
@@ -103,7 +104,7 @@ export function HomePage() {
       <section className="relative bg-[#092829] text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-mysore.webp"
+            src={assetUrl('images/hero-mysore.webp')}
             alt="Luxury travel vehicle parked near illuminated Mysore Palace at golden hour with TC Travels"
             width={1408}
             height={792}
@@ -374,7 +375,7 @@ export function HomePage() {
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[16/10]">
               <img
-                src="/images/driver-service.webp"
+                src={assetUrl('images/driver-service.webp')}
                 alt="Experienced uniformed TC Travels driver ready for customer car service in Mysore"
                 width={1200}
                 height={750}

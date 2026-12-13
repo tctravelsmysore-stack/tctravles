@@ -1,6 +1,7 @@
 import { ShieldCheck, MapPin, Calendar, Clock, CheckCircle2, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
+import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
 const DRIVER_FEATURES = [
@@ -76,7 +77,7 @@ export function DriverServicesPage() {
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[16/10]">
               <img
-                src="/images/driver-service.webp"
+                src={assetUrl('images/driver-service.webp')}
                 alt="Professional driver service in Mysore for customer-owned cars by TC Travels"
                 width={1200}
                 height={750}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, MapPin, Users, Car, Compass, ArrowRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { assetUrl } from '../utils/assets';
 import { getLocalBusinessSchema } from '../data/seoMetadata';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -84,7 +85,7 @@ export function AboutPage() {
         <div className="lg:col-span-6 space-y-5">
           <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-[16/10]">
             <img
-              src="/images/hero-mysore.webp"
+              src={assetUrl('images/hero-mysore.webp')}
               alt="TC Travels luxury touring vehicle in Mysore near Mysore Palace"
               width={1408}
               height={792}

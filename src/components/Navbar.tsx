@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MessageCircle, Compass } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
 const NAV_ITEMS = [
@@ -81,7 +82,7 @@ export function Navbar() {
         >
           <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="TC Travels Home">
             <img
-              src="/images/tc-travels-icon.webp"
+              src={assetUrl('images/tc-travels-icon.webp')}
               alt="TC Travels Mysore Logo"
               width={44}
               height={44}

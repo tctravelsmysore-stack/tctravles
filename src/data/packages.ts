@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assets';
 export type PackageCategory =
   | 'Temple and Spiritual Tours'
   | 'Honeymoon Packages'
@@ -49,7 +50,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹3,200',
     priceBasis: 'per vehicle (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     imageAlt: 'South Indian Dravidian temple architecture for Mysore Temple Tour',
     featured: true,
   },
@@ -66,7 +67,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹14,500',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     imageAlt: 'Ancient carved stone temple in Karnataka for spiritual pilgrimage tours',
   },
   {
@@ -82,7 +83,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹26,000',
     priceBasis: 'per trip (Sedan / MPV)',
     confirmedStartingPrice: null,
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     imageAlt: 'Grand South India temple gopuram on a spiritual circuit from Mysore',
   },
   {
@@ -98,7 +99,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹11,500',
     priceBasis: 'per vehicle (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     imageAlt: 'Tirupati temple pilgrimage cab and Tempo Traveller package from Mysore',
   },
   {
@@ -114,7 +115,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹8,800',
     priceBasis: 'per vehicle (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-temple.webp',
+    image: assetUrl('images/dest-temple.webp'),
     imageAlt: 'Dharmasthala and Kukke Subramanya pilgrimage transport from Mysore',
   },
 
@@ -132,7 +133,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹12,500',
     priceBasis: 'per couple (Cab + Itinerary)',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Misty coffee plantations in Coorg for romantic honeymoon trips from Mysore',
     featured: true,
   },
@@ -149,7 +150,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹13,500',
     priceBasis: 'per couple (Cab + Itinerary)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Lush tea plantations in Ooty and Coonoor for honeymoon packages from Mysore',
   },
   {
@@ -165,7 +166,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹18,500',
     priceBasis: 'per couple (Cab + Itinerary)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Munnar tea estate hills for Kerala honeymoon tours from Mysore',
   },
   {
@@ -181,7 +182,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹10,500',
     priceBasis: 'per couple (Cab + Itinerary)',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Wayanad misty hills and forest roads for weekend honeymoon tours from Mysore',
   },
   {
@@ -197,7 +198,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹24,500',
     priceBasis: 'per couple (Cab + Circuit)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Scenic green Kerala valley for honeymoon packages from Mysore',
   },
 
@@ -215,7 +216,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹8,500',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Coorg hill station trip from Mysore with TC Travels',
     featured: true,
   },
@@ -232,7 +233,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹9,500',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Ooty Nilgiri tea garden hills reachable by cab from Mysore',
   },
   {
@@ -248,7 +249,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹10,500',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Chikmagalur mountain ridges and green valleys from Mysore',
   },
   {
@@ -264,7 +265,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹16,500',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Munnar mountain retreat accessible with Mysore outstation vehicles',
   },
   {
@@ -280,7 +281,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹8,900',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Wayanad hill station tour from Mysore',
   },
   {
@@ -296,7 +297,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹17,500',
     priceBasis: 'per trip (Sedan / SUV)',
     confirmedStartingPrice: null,
-    image: '/images/dest-ooty-kerala.webp',
+    image: assetUrl('images/dest-ooty-kerala.webp'),
     imageAlt: 'Kodaikanal hill station road trip package from Mysore',
   },
 
@@ -314,7 +315,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹9,000',
     priceBasis: 'per group vehicle',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Western Ghats green mountain ridge for Coorg trekking transport',
     featured: true,
   },
@@ -331,7 +332,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹12,000',
     priceBasis: 'per group vehicle',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Kudremukh mountain trails in Western Ghats Karnataka',
   },
   {
@@ -347,7 +348,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹8,200',
     priceBasis: 'per group vehicle',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Tadiandamol mountain trekking hills in Coorg',
   },
   {
@@ -363,7 +364,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹6,800',
     priceBasis: 'per group vehicle',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Sunrise mountain trail for Skandagiri trekking trip',
   },
   {
@@ -379,7 +380,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹13,500',
     priceBasis: 'per group vehicle',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Western Ghats forest adventure and camping trip from Mysore',
   },
 
@@ -397,7 +398,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹12,000',
     priceBasis: 'per trip (Innova / MUV)',
     confirmedStartingPrice: null,
-    image: '/images/fleet-innova.webp',
+    image: assetUrl('images/fleet-innova.webp'),
     imageAlt: 'Family holiday vehicle tour starting from Mysore Palace',
     featured: true,
   },
@@ -414,7 +415,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹7,900',
     priceBasis: 'per trip (Sedan)',
     confirmedStartingPrice: null,
-    image: '/images/dest-coorg-hills.webp',
+    image: assetUrl('images/dest-coorg-hills.webp'),
     imageAlt: 'Weekend getaway drive through green hills from Mysore',
   },
   {
@@ -430,7 +431,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹18,000',
     priceBasis: 'per group (Tempo Traveller)',
     confirmedStartingPrice: null,
-    image: '/images/fleet-tempo.webp',
+    image: assetUrl('images/fleet-tempo.webp'),
     imageAlt: 'Group tour Tempo Traveller and bus rental in Mysore',
   },
   {
@@ -446,7 +447,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹16,000',
     priceBasis: 'per group (SUV / Tempo)',
     confirmedStartingPrice: null,
-    image: '/images/dest-trekking.webp',
+    image: assetUrl('images/dest-trekking.webp'),
     imageAlt: 'Road trip with friends through scenic Western Ghats',
   },
   {
@@ -462,7 +463,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     mockStartingPrice: '₹6,500',
     priceBasis: 'per vehicle / day class',
     confirmedStartingPrice: null,
-    image: '/images/driver-service.webp',
+    image: assetUrl('images/driver-service.webp'),
     imageAlt: 'Corporate travel and executive chauffeur service in Mysore',
   },
 ];

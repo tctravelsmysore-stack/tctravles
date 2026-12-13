@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, MapPin, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
 export function Footer() {
@@ -24,7 +25,7 @@ export function Footer() {
               aria-label="TC Travels Home"
             >
               <img
-                src="/images/tc-travels-logo.webp"
+                src={assetUrl('images/tc-travels-logo.webp')}
                 alt="TC Travels - Explore, Experience, Create Memories"
                 width={799}
                 height={522}

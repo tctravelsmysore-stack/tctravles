@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assets';
 import { useState } from 'react';
 import { X, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
@@ -15,7 +16,7 @@ interface GalleryPhoto {
 const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-mysore',
-    src: '/images/fleet-innova.webp',
+    src: assetUrl('images/fleet-innova.webp'),
     title: 'Innova Crysta & Mysore Palace Fleet',
     category: 'Fleet & Chauffeurs',
     alt: 'White luxury Innova Crysta near Mysore Palace at golden hour',
@@ -23,7 +24,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-sedan',
-    src: '/images/fleet-sedan.webp',
+    src: assetUrl('images/fleet-sedan.webp'),
     title: 'Sedan & Airport Transfer Fleet',
     category: 'Fleet & Chauffeurs',
     alt: 'Modern touring sedan for Mysore and Bangalore airport transfers',
@@ -31,7 +32,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-suv',
-    src: '/images/fleet-suv.webp',
+    src: assetUrl('images/fleet-suv.webp'),
     title: 'SUV & MUV Hill Touring Fleet',
     category: 'Fleet & Chauffeurs',
     alt: 'Modern white SUV ready for Coorg, Ooty, and Wayanad ghat drives',
@@ -39,7 +40,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-tempo',
-    src: '/images/fleet-tempo.webp',
+    src: assetUrl('images/fleet-tempo.webp'),
     title: '12, 17 & 20-Seater Tempo Travellers',
     category: 'Fleet & Chauffeurs',
     alt: 'White Tempo Traveller on Western Ghats mountain highway',
@@ -47,7 +48,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-bus',
-    src: '/images/fleet-bus.webp',
+    src: assetUrl('images/fleet-bus.webp'),
     title: 'Mini Bus & 30/40/50-Seater Coaches',
     category: 'Fleet & Chauffeurs',
     alt: 'White luxury AC tourist coach bus on Western Ghats highway',
@@ -55,7 +56,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-luxury',
-    src: '/images/fleet-luxury.webp',
+    src: assetUrl('images/fleet-luxury.webp'),
     title: 'Executive & Luxury Fleet',
     category: 'Fleet & Chauffeurs',
     alt: 'Luxury Mercedes-Benz executive car available for VIP bookings in Mysore',
@@ -63,7 +64,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-driver',
-    src: '/images/driver-service.webp',
+    src: assetUrl('images/driver-service.webp'),
     title: 'Dedicated Chauffeur Services',
     category: 'Fleet & Chauffeurs',
     alt: 'Courteous uniformed TC Travels driver opening passenger car door',
@@ -71,7 +72,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-coorg',
-    src: '/images/dest-coorg-hills.webp',
+    src: assetUrl('images/dest-coorg-hills.webp'),
     title: 'Coorg Coffee Estates & Mist',
     category: 'Hills & Nature',
     alt: 'Sunrise mist over Coorg coffee plantations in Karnataka',
@@ -79,7 +80,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-ooty',
-    src: '/images/dest-ooty-kerala.webp',
+    src: assetUrl('images/dest-ooty-kerala.webp'),
     title: 'Ooty & Munnar Tea Valleys',
     category: 'Hills & Nature',
     alt: 'Emerald tea plantations in Ooty and Munnar Nilgiri hills',
@@ -87,7 +88,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-kudremukh',
-    src: '/images/dest-trekking.webp',
+    src: assetUrl('images/dest-trekking.webp'),
     title: 'Kudremukh & Tadiandamol Peaks',
     category: 'Heritage & Treks',
     alt: 'Golden hour mountain ridges and shola grasslands in Kudremukh Karnataka',
@@ -95,7 +96,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'gal-heritage',
-    src: '/images/dest-temple.webp',
+    src: assetUrl('images/dest-temple.webp'),
     title: 'Mysore Royal & Spiritual Circuits',
     category: 'Heritage & Treks',
     alt: 'Illuminated Mysore heritage skyline for spiritual and cultural tours',

@@ -165,5 +165,8 @@ Sitemap: ${siteUrl}/sitemap.xml
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 fs.writeFileSync(path.resolve('public', 'robots.txt'), robotsTxt, 'utf8');
 
-console.log(`Generated ${ROUTES.length} static SEO HTML routes, sitemap.xml, and robots.txt.`);
+// Copy root index.html to 404.html so SPA routes work on GitHub Pages refresh
+fs.copyFileSync(baseHtmlPath, path.join(distDir, '404.html'));
+
+console.log(`Generated ${ROUTES.length} static SEO HTML routes, 404.html, sitemap.xml, and robots.txt.`);
 
