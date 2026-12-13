@@ -5,7 +5,7 @@ import { FloatingWhatsApp } from './FloatingWhatsApp';
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1F2937]">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
@@ -13,4 +13,3 @@ export function Layout({ children }: { children: ReactNode }) {
     </div>
   );
 }
-

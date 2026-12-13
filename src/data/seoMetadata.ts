@@ -1,92 +1,87 @@
 import { SITE_CONFIG } from '../config/siteConfig';
+import { LANDING_PAGES } from './landingPages';
 
 export interface RouteSeoMeta {
   path: string;
   title: string;
   description: string;
-  keywords: string;
-  h1?: string;
 }
 
-export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
+const CORE_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
     path: '/',
-    title: 'TC Travels Mysore | Best Travel Agency, Car Rental & Tour Packages in Mysore',
+    title: 'TC Travels Mysuru | Chauffeur-Driven Car Rentals, Drivers & Tour Packages',
     description:
-      'Explore vehicles, hire professional drivers, and book customized Karnataka & South India tour packages with TC Travels in Mysore. Call or WhatsApp +91 9741422544.',
-    keywords:
-      'Travel agency in Mysore, Best travels in Mysore, Car rental in Mysore, Taxi service in Mysore, Vehicle rental in Mysore, Tempo Traveller in Mysore, Bus rental in Mysore, Driver service in Mysore',
+      'Chauffeur-driven car rentals, Innova Crysta, Tempo Travellers, tourist buses, acting drivers for your own car, and South India tour packages from Mysuru. No self-drive rentals.',
   },
   '/about': {
     path: '/about',
-    title: 'About TC Travels Mysore | Trusted Local & Outstation Travel Partner',
+    title: 'About TC Travels Mysuru | Chauffeur-Driven Fleet & Tour Partner',
     description:
-      'Learn about TC Travels in Mysore, Karnataka—our commitment to well-maintained vehicles, experienced chauffeurs, transparent bookings, and dedicated customer support.',
-    keywords:
-      'Best travels in Mysore, Travel agency in Mysore, Mysore outstation cab service, Trusted travels Mysore Karnataka',
+      'Learn about TC Travels in Mysuru, Karnataka—chauffeur-driven vehicle rentals, acting drivers for customer cars, and customized South India tour itineraries.',
   },
   '/vehicles': {
     path: '/vehicles',
-    title: 'Vehicle Rental in Mysore | Cars, Innova Crysta, Tempo Traveller & Bus Rental',
+    title: 'Chauffeur-Driven Vehicle Rental in Mysore | Cars, Innova, Tempo & Bus Hire',
     description:
-      'Book Hatchback, Sedan, SUV, MUV, Innova Crysta, 12/17/20-seater Tempo Traveller, Mini Bus, 30/40/50-seater Buses & Luxury Vehicles in Mysore with TC Travels.',
-    keywords:
-      'Car rental in Mysore, Vehicle rental in Mysore, Taxi service in Mysore, Tempo Traveller in Mysore, Bus rental in Mysore, Innova Crysta rental Mysore, Outstation cab service Mysore',
+      'Book Hatchback, Sedan, SUV, MUV, Innova, Innova Crysta, 12/17/20-seater Tempo Traveller, Mini Bus, 30/40/50-seater Buses & Luxury Vehicles in Mysuru with driver.',
   },
   '/driver-services': {
     path: '/driver-services',
     title: 'Driver Service in Mysore | Hire Local & Outstation Drivers for Your Car',
     description:
-      'Have your own car? Hire experienced, verified local and outstation drivers in Mysore for one-day city errands or multi-day South India journeys with TC Travels.',
-    keywords:
-      'Driver service in Mysore, Hire driver in Mysore, Acting driver Mysore, Outstation driver service Mysore, Car driver for hire Mysore',
+      'Have your own car? Hire experienced local and outstation drivers in Mysuru for one-day duties, multi-day trips, hill drives, and corporate travel.',
   },
   '/tour-packages': {
     path: '/tour-packages',
     title: 'Mysore Tour Packages | Temple, Honeymoon, Hill Station & Trekking Tours',
     description:
-      'Discover Mysore tour packages, Karnataka temple tours, Tirupati trips, Coorg & Ooty honeymoon packages, Munnar, Wayanad, Chikmagalur & Kudremukh trekking trips.',
-    keywords:
-      'Mysore tour packages, Karnataka temple tour packages, Honeymoon packages from Mysore, Trekking packages Karnataka, Family tour packages from Mysore, Mysore to Coorg taxi, Mysore to Ooty taxi',
+      'Explore Mysuru temple tours, Karnataka temple circuits, Coorg & Ooty honeymoon tours, Munnar, Wayanad, Chikmagalur & Kudremukh trekking trips with driver.',
   },
   '/custom-trip-planner': {
     path: '/custom-trip-planner',
-    title: 'Custom Trip Planner | Build Your Own Itinerary from Mysore – TC Travels',
+    title: 'Custom Trip Planner from Mysore | Personalized Itinerary – TC Travels',
     description:
-      'Design a personalized travel itinerary from Mysore by choosing your destinations, travel dates, passenger count, and vehicle preferences with TC Travels.',
-    keywords:
-      'Custom tour packages Mysore, Mysore to Coorg taxi, Mysore to Bangalore cab, Mysore airport taxi service, Outstation cab service Mysore',
+      'Design a personalized chauffeur-driven travel itinerary from Mysuru by selecting destinations, trip duration, passenger count, and vehicle category.',
   },
   '/gallery': {
     path: '/gallery',
-    title: 'Travel & Fleet Gallery | TC Travels Mysore Karnataka',
+    title: 'Travel & Fleet Class Gallery | TC Travels Mysuru Karnataka',
     description:
-      'View TC Travels Mysore fleet categories and scenic South India destinations including Mysore, Coorg, Ooty, Wayanad, Munnar, Kudremukh, and heritage temples.',
-    keywords:
-      'TC Travels Mysore photos, Tempo Traveller Mysore gallery, Mysore sightseeing places, South India road trips',
+      'View illustrative vehicle classes and scenic destinations covered by TC Travels across Mysuru, Coorg, Ooty, Wayanad, Munnar, Kudremukh, and heritage temples.',
   },
   '/contact': {
     path: '/contact',
-    title: 'Contact TC Travels Mysore | Book Cabs, Drivers & Packages (+91 9741422544)',
+    title: 'Contact TC Travels Mysuru | Request Travel Quote (+91 9741422544)',
     description:
-      'Reach TC Travels in Mysore, Karnataka for vehicle bookings, airport transfers, driver enquiries, and tour quotations. Call or WhatsApp +91 9741422544.',
-    keywords:
-      'TC Travels Mysore contact number, Taxi service in Mysore phone number, Mysore airport taxi service, Car rental in Mysore contact',
+      'Contact TC Travels in Mysuru, Karnataka for chauffeur-driven vehicles, airport transfers, driver services, and tour quotes. Call or WhatsApp +91 9741422544.',
   },
   '/privacy-policy': {
     path: '/privacy-policy',
-    title: 'Privacy Policy | TC Travels Mysore',
+    title: 'Privacy Policy | TC Travels Mysuru',
     description:
-      'Read how TC Travels Mysore collects, uses, and protects customer enquiry details submitted through our website booking forms and WhatsApp.',
-    keywords: 'TC Travels Mysore privacy policy',
+      'Read how TC Travels Mysuru collects, uses, and protects enquiry details submitted through our website booking forms and WhatsApp.',
   },
   '/terms-and-conditions': {
     path: '/terms-and-conditions',
-    title: 'Terms and Conditions | TC Travels Mysore',
+    title: 'Terms and Conditions | TC Travels Mysuru',
     description:
-      'Review booking enquiry guidelines, quotation confirmation, vehicle usage, and driver service terms for TC Travels Mysore.',
-    keywords: 'TC Travels Mysore terms and conditions',
+      'Review booking enquiry guidelines, our strictly chauffeur-driven (no self-drive) policy, and driver service terms for TC Travels Mysuru.',
   },
+};
+
+export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
+  ...CORE_ROUTE_SEO,
+  ...Object.fromEntries(
+    LANDING_PAGES.map((lp) => [
+      lp.path,
+      {
+        path: lp.path,
+        title: lp.metaTitle,
+        description: lp.metaDescription,
+      },
+    ]),
+  ),
 };
 
 export function getLocalBusinessSchema() {
@@ -95,8 +90,8 @@ export function getLocalBusinessSchema() {
     '@type': 'TravelAgency',
     name: SITE_CONFIG.businessName,
     description:
-      'Travel agency in Mysore, Karnataka offering car rentals, Innova Crysta, Tempo Travellers, tourist buses, driver services for customer vehicles, and South India tour packages.',
-    url: SITE_CONFIG.siteUrl,
+      'Chauffeur-driven travel agency in Mysuru, Karnataka offering car rentals with driver, Innova Crysta, Tempo Travellers, tourist buses, acting drivers for customer vehicles, and South India tour packages. No self-drive rentals.',
+    url: `${SITE_CONFIG.siteUrl}/`,
     telephone: SITE_CONFIG.phoneDisplay,
     areaServed: SITE_CONFIG.serviceRegions.map((region) => ({
       '@type': 'Place',
@@ -104,7 +99,7 @@ export function getLocalBusinessSchema() {
     })),
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Mysore',
+      addressLocality: 'Mysuru',
       addressRegion: 'Karnataka',
       addressCountry: 'IN',
       ...(SITE_CONFIG.streetAddress ? { streetAddress: SITE_CONFIG.streetAddress } : {}),
@@ -115,24 +110,24 @@ export function getLocalBusinessSchema() {
 
 export const HOME_FAQS = [
   {
-    question: 'What vehicle categories can I book with TC Travels in Mysore?',
+    question: 'Does TC Travels provide self-drive car rentals in Mysore?',
     answer:
-      'TC Travels offers 14 vehicle categories for local and outstation travel: Hatchback cars, Sedan cars, SUVs, MUVs, Innova & Innova Crysta, Tempo Travellers, 12-seater, 17-seater, and 20-seater vehicles, Mini Buses, 30-seater, 40-seater, and 50-seater buses, plus Luxury vehicles.',
+      'No. TC Travels strictly provides chauffeur-driven vehicle rentals—every vehicle comes with a professional driver. If you already have your own vehicle, you can hire an experienced driver through our Driver Services.',
+  },
+  {
+    question: 'What vehicle categories are available with a driver?',
+    answer:
+      'We arrange Hatchbacks, Sedans, SUVs, MUVs, Toyota Innova & Innova Crysta, Luxury Vehicles, 12/17/20-seater Tempo Travellers, Mini Buses, and 30/40/50-seater tourist buses—every vehicle includes a driver.',
   },
   {
     question: 'Can I hire only a driver in Mysore for my own car?',
     answer:
-      'Yes. TC Travels provides experienced local and outstation drivers for customer-owned vehicles for one-day Mysore trips or multi-day outstation tours.',
+      'Yes. We provide local Mysuru drivers and outstation drivers for customer-owned vehicles for one-day or multi-day journeys.',
   },
   {
-    question: 'How do I get a quotation and confirm my booking?',
+    question: 'How do quotations and booking confirmations work?',
     answer:
-      'Submit your travel details through our Booking Enquiry form. Once your enquiry is saved with a unique Enquiry ID, you can continue directly on WhatsApp (+91 9741422544) with all your trip details pre-filled to receive availability and pricing confirmation.',
-  },
-  {
-    question: 'Do you provide Mysore to Bangalore Airport and Coorg / Ooty cabs?',
-    answer:
-      'Yes, we arrange reliable pickups and drops between Mysore and Kempegowda International Airport (BLR), Mysore Airport (MYQ), Coorg, Ooty, Wayanad, Chikmagalur, Tirupati, Munnar, and across South India.',
+      'Submit your trip details in our two-step Booking Enquiry form. Once saved with a unique Enquiry ID, continue on WhatsApp (+91 9741422544) to receive confirmed vehicle availability and a clear quotation.',
   },
 ];
 
@@ -150,4 +145,3 @@ export function getFaqSchema() {
     })),
   };
 }
-

@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+dist-ssr/
 
 # Environment variables (never commit live credentials or deployment secrets)
 .env

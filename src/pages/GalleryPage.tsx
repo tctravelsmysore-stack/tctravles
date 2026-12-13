@@ -1,14 +1,15 @@
-import { assetUrl } from '../utils/assets';
 import { useState } from 'react';
 import { X, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 interface GalleryPhoto {
   id: string;
   src: string;
   title: string;
-  category: 'Fleet & Chauffeurs' | 'Hills & Nature' | 'Heritage & Treks';
+  category: 'Fleet Classes & Chauffeurs' | 'Hills & Nature' | 'Heritage & Treks';
   alt: string;
   caption: string;
 }
@@ -17,58 +18,58 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-mysore',
     src: assetUrl('images/fleet-innova.webp'),
-    title: 'Innova Crysta & Mysore Palace Fleet',
-    category: 'Fleet & Chauffeurs',
-    alt: 'White luxury Innova Crysta near Mysore Palace at golden hour',
-    caption: 'Executive MPV touring service starting from Mysore heritage hub.',
+    title: 'Innova & Innova Crysta Class',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative Innova Crysta touring MPV category near Mysore Palace',
+    caption: 'Illustrative MPV class for chauffeur-driven family and outstation tours from Mysuru.',
   },
   {
     id: 'gal-sedan',
     src: assetUrl('images/fleet-sedan.webp'),
-    title: 'Sedan & Airport Transfer Fleet',
-    category: 'Fleet & Chauffeurs',
-    alt: 'Modern touring sedan for Mysore and Bangalore airport transfers',
-    caption: 'Clean AC sedans ready for Kempegowda Airport & local Mysore rides.',
+    title: 'Sedan Class (Airport & City)',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative touring sedan class for Mysuru and Bangalore airport transfers',
+    caption: 'Illustrative sedan category for chauffeur-driven Kempegowda Airport & city rides.',
   },
   {
     id: 'gal-suv',
     src: assetUrl('images/fleet-suv.webp'),
-    title: 'SUV & MUV Hill Touring Fleet',
-    category: 'Fleet & Chauffeurs',
-    alt: 'Modern white SUV ready for Coorg, Ooty, and Wayanad ghat drives',
-    caption: 'Spacious SUVs and MUVs tailored for family vacations and ghat highways.',
+    title: 'SUV & MUV Hill Touring Class',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative white SUV class for Coorg, Ooty, and Wayanad ghat drives',
+    caption: 'Illustrative SUV category suited for family vacations and Western Ghats drives.',
   },
   {
     id: 'gal-tempo',
     src: assetUrl('images/fleet-tempo.webp'),
     title: '12, 17 & 20-Seater Tempo Travellers',
-    category: 'Fleet & Chauffeurs',
-    alt: 'White Tempo Traveller on Western Ghats mountain highway',
-    caption: 'Comfortable pushback-seat Tempo Travellers for family & pilgrimage groups.',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative Tempo Traveller class on Western Ghats mountain highway',
+    caption: 'Illustrative group Tempo Traveller category arranged with experienced chauffeurs.',
   },
   {
     id: 'gal-bus',
     src: assetUrl('images/fleet-bus.webp'),
     title: 'Mini Bus & 30/40/50-Seater Coaches',
-    category: 'Fleet & Chauffeurs',
-    alt: 'White luxury AC tourist coach bus on Western Ghats highway',
-    caption: 'Tourist buses for weddings, corporate offsites, and institutional tours.',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative tourist coach bus class on Western Ghats highway',
+    caption: 'Illustrative tourist bus class for weddings, corporate events, and institutional tours.',
   },
   {
     id: 'gal-luxury',
     src: assetUrl('images/fleet-luxury.webp'),
-    title: 'Executive & Luxury Fleet',
-    category: 'Fleet & Chauffeurs',
-    alt: 'Luxury Mercedes-Benz executive car available for VIP bookings in Mysore',
-    caption: 'Premium luxury sedans for weddings, VIP guests, and corporate protocol.',
+    title: 'Executive & Luxury Fleet Class',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Illustrative luxury executive sedan category arranged on enquiry in Mysuru',
+    caption: 'Illustrative executive sedan category arranged with uniformed chauffeurs on request.',
   },
   {
     id: 'gal-driver',
     src: assetUrl('images/driver-service.webp'),
-    title: 'Dedicated Chauffeur Services',
-    category: 'Fleet & Chauffeurs',
-    alt: 'Courteous uniformed TC Travels driver opening passenger car door',
-    caption: 'Trained local and outstation drivers for TC Travels fleet and customer-owned cars.',
+    title: 'Professional Chauffeur Services',
+    category: 'Fleet Classes & Chauffeurs',
+    alt: 'Courteous uniformed driver opening passenger car door',
+    caption: 'Dedicated drivers for TC Travels bookings and customer-owned cars in Mysuru.',
   },
   {
     id: 'gal-coorg',
@@ -92,21 +93,21 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Kudremukh & Tadiandamol Peaks',
     category: 'Heritage & Treks',
     alt: 'Golden hour mountain ridges and shola grasslands in Kudremukh Karnataka',
-    caption: 'Weekend trekking base transfers across Chikmagalur and Kodagu.',
+    caption: 'Weekend trekking trailhead transfers across Chikmagalur and Kodagu.',
   },
   {
     id: 'gal-heritage',
     src: assetUrl('images/dest-temple.webp'),
-    title: 'Mysore Royal & Spiritual Circuits',
+    title: 'Mysuru Royal & Spiritual Circuits',
     category: 'Heritage & Treks',
-    alt: 'Illuminated Mysore heritage skyline for spiritual and cultural tours',
-    caption: 'Mysore temple circuits, Srirangapatna, Tirupati, and Dharmasthala trips.',
+    alt: 'Illuminated Mysuru heritage skyline for spiritual and cultural tours',
+    caption: 'Mysuru temple circuits, Srirangapatna, Tirupati, and Dharmasthala trips.',
   },
 ];
 
 const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
   'All',
-  'Fleet & Chauffeurs',
+  'Fleet Classes & Chauffeurs',
   'Hills & Nature',
   'Heritage & Treks',
 ];
@@ -122,15 +123,15 @@ export function GalleryPage() {
     <>
       <SeoHead path="/gallery" />
 
-      <section className="bg-[#0F3D3E] text-white py-12 sm:py-16">
+      <section className="bg-[#32135B] text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-            Fleet &amp; Destinations Showcase
+          <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
+            Illustrative Vehicle Classes &amp; South India Destinations
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">Travel Gallery</h1>
-          <p className="text-slate-200 max-w-2xl text-sm sm:text-base leading-relaxed">
-            Explore our travel vehicles, chauffeur service standards, and scenic destinations across
-            Mysore, Coorg, Ooty, Wayanad, Munnar, and Karnataka’s Western Ghats.
+          <p className="text-[#EFE8F8] max-w-2xl text-sm sm:text-base leading-relaxed">
+            Preview our chauffeur-driven vehicle classes and popular destinations across Mysuru,
+            Coorg, Ooty, Wayanad, Munnar, and Karnataka’s Western Ghats.
           </p>
         </div>
       </section>
@@ -144,8 +145,8 @@ export function GalleryPage() {
               onClick={() => setFilter(cat)}
               className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                 filter === cat
-                  ? 'bg-[#0F3D3E] text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-amber-50'
+                  ? 'bg-[#32135B] text-white'
+                  : 'bg-white border border-slate-200 text-[#1F2937] hover:bg-[#EFE8F8]'
               }`}
             >
               {cat}
@@ -159,7 +160,7 @@ export function GalleryPage() {
               key={photo.id}
               type="button"
               onClick={() => setActivePhoto(photo)}
-              className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer"
+              className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all cursor-pointer"
             >
               <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
                 <img
@@ -172,10 +173,12 @@ export function GalleryPage() {
                 />
               </div>
               <div className="p-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">
                   {photo.category}
                 </span>
-                <h2 className="font-display text-lg font-bold text-slate-900 mt-0.5">{photo.title}</h2>
+                <h2 className="font-display text-lg font-bold text-[#1F2937] mt-0.5">
+                  {photo.title}
+                </h2>
                 <p className="text-xs text-slate-600 mt-1 line-clamp-2">{photo.caption}</p>
               </div>
             </button>
@@ -183,7 +186,6 @@ export function GalleryPage() {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
       {activePhoto && (
         <div
           role="dialog"
@@ -213,10 +215,10 @@ export function GalleryPage() {
             </div>
             <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
                   {activePhoto.category}
                 </span>
-                <h3 className="font-display text-xl font-bold text-slate-900">{activePhoto.title}</h3>
+                <h3 className="font-display text-xl font-bold text-[#1F2937]">{activePhoto.title}</h3>
                 <p className="text-sm text-slate-600 mt-1">{activePhoto.caption}</p>
               </div>
               <a
@@ -224,11 +226,13 @@ export function GalleryPage() {
                   buildWhatsAppMessage({
                     travelType: 'Gallery Trip Enquiry',
                     destination: activePhoto.title,
-                    pickupLocation: 'Mysore',
+                    pickupLocation: 'Mysuru',
+                    driverRequired: 'Included (No Self-Drive)',
                   }),
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { context: 'gallery_lightbox' })}
                 className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold px-4 py-2.5 rounded-xl text-sm shrink-0"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -241,4 +245,3 @@ export function GalleryPage() {
     </>
   );
 }
-

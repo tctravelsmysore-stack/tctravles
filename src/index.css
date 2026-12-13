@@ -2,11 +2,12 @@
 
 @layer base {
   :root {
-    --brand-primary: #0f3d3e;
-    --brand-primary-dark: #092829;
-    --brand-accent: #d97706;
-    --brand-accent-light: #fef3c7;
+    --brand-primary: #32135b;
+    --brand-secondary: #6d28d9;
+    --brand-gold: #d6af62;
+    --brand-lavender: #efe8f8;
     --surface-ivory: #faf8f5;
+    --text-dark: #1f2937;
     --whatsapp-green: #16a34a;
   }
 
@@ -18,7 +19,7 @@
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--surface-ivory);
-    color: #0f172a;
+    color: var(--text-dark);
     overflow-x: hidden;
   }
 
@@ -40,17 +41,14 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .animate-fade-up {
-    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .animate-float-slow {
-    animation: floatSlow 4s ease-in-out infinite;
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -58,13 +56,17 @@
   }
 }
 
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-4px);
+  .animate-fade-up {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
-

@@ -1,7 +1,8 @@
 import { SITE_CONFIG } from '../config/siteConfig';
 import { LeadFormPayload, LeadSubmissionResult } from '../types/booking';
+import { getLeadAttribution } from '../utils/analytics';
 
-const DUPLICATE_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
+const DUPLICATE_COOLDOWN_MS = 10 * 60 * 1000;
 const STORAGE_KEY = 'tc_travels_recent_leads_v1';
 const memoryDedupStore = new Map<string, { timestamp: number; enquiryId: string }>();
 
@@ -19,9 +20,6 @@ export interface ValidationErrors {
   passengers?: string;
 }
 
-/**
- * Strips formatting and validates Indian or international phone numbers.
- */
 export function normalizePhoneNumber(raw: string): string {
   const digits = raw.replace(/[^\d]/g, '');
   if (digits.length === 12 && digits.startsWith('91')) {
@@ -35,27 +33,41 @@ export function normalizePhoneNumber(raw: string): string {
 
 export function isValidPhoneNumber(raw: string): boolean {
   const digits = normalizePhoneNumber(raw);
-  // Reject repeated identical digits like 9999999999 or sequential 1234567890
   if (/^(\d)\1{9,}$/.test(digits) || digits === '1234567890' || digits === '0123456789') {
     return false;
   }
-  // Standard Indian 10-digit mobile (starts with 6-9) OR international 10-15 digits
   if (digits.length === 10) {
     return /^[6-9]\d{9}$/.test(digits);
   }
   return digits.length >= 10 && digits.length <= 15;
 }
 
-export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors {
+export function validateStepOne(payload: Pick<LeadFormPayload, 'customerName' | 'phoneNumber' | 'travelType' | 'destination'>): ValidationErrors {
   const errors: ValidationErrors = {};
 
   if (!payload.customerName || payload.customerName.trim().length < 2) {
-    errors.customerName = 'Please enter your full name (at least 2 characters).';
+    errors.customerName = 'Please enter your name (at least 2 characters).';
   }
 
   if (!payload.phoneNumber || !isValidPhoneNumber(payload.phoneNumber)) {
     errors.phoneNumber = 'Enter a valid 10-digit mobile number.';
   }
+
+  if (!payload.travelType || !payload.travelType.trim()) {
+    errors.travelType = 'Please choose a service.';
+  }
+
+  if (!payload.destination || payload.destination.trim().length < 2) {
+    errors.destination = 'Please enter your destination or route.';
+  }
+
+  return errors;
+}
+
+export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors {
+  const errors: ValidationErrors = {
+    ...validateStepOne(payload),
+  };
 
   if (!payload.whatsappNumber || !isValidPhoneNumber(payload.whatsappNumber)) {
     errors.whatsappNumber = 'Enter a valid WhatsApp number.';
@@ -68,33 +80,25 @@ export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors 
     }
   }
 
-  if (!payload.travelType || !payload.travelType.trim()) {
-    errors.travelType = 'Please select a travel type.';
-  }
-
-  if (!payload.vehicleType || !payload.vehicleType.trim()) {
-    errors.vehicleType = 'Please select a vehicle preference.';
+  if (payload.serviceMode === 'vehicle_with_driver' && (!payload.vehicleType || !payload.vehicleType.trim())) {
+    errors.vehicleType = 'Please select a vehicle category.';
   }
 
   if (!payload.pickupLocation || payload.pickupLocation.trim().length < 2) {
-    errors.pickupLocation = 'Please enter a pickup location.';
-  }
-
-  if (!payload.destination || payload.destination.trim().length < 2) {
-    errors.destination = 'Please enter your destination or tour area.';
+    errors.pickupLocation = 'Please enter your pickup location.';
   }
 
   if (!payload.journeyStartDate) {
-    errors.journeyStartDate = 'Please select your journey start date.';
+    errors.journeyStartDate = 'Please select your starting date.';
   }
 
   if (payload.journeyStartDate && payload.returnDate && payload.returnDate < payload.journeyStartDate) {
-    errors.returnDate = 'Return date cannot be earlier than the journey start date.';
+    errors.returnDate = 'Return date cannot be earlier than the starting date.';
   }
 
   const pax = Number(payload.passengers);
   if (!payload.passengers || !Number.isInteger(pax) || pax < 1 || pax > 200) {
-    errors.passengers = 'Enter a valid number of passengers (1–200).';
+    errors.passengers = 'Enter a valid passenger count (1–200).';
   }
 
   return errors;
@@ -103,6 +107,7 @@ export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors 
 export function createSubmissionFingerprint(payload: LeadFormPayload): string {
   return [
     normalizePhoneNumber(payload.phoneNumber),
+    payload.serviceMode,
     payload.travelType.trim().toLowerCase(),
     payload.vehicleType.trim().toLowerCase(),
     payload.pickupLocation.trim().toLowerCase(),
@@ -153,7 +158,7 @@ function getRecentRecord(fingerprint: string): { timestamp: number; enquiryId: s
       }
     }
   } catch {
-    // Ignore storage read errors in restricted browsers
+    // Ignore storage read errors in restricted contexts
   }
   return null;
 }
@@ -190,14 +195,14 @@ export interface SubmitLeadOptions {
 }
 
 /**
- * Submits a validated lead to Google Apps Script Web App.
- * Guarantees that a success status is ONLY returned when the server confirms persistence.
+ * Submits a validated lead to Google Apps Script Web App with all 24 columns.
+ * Guarantees that a success status is ONLY returned when Google Apps Script
+ * confirms a successful write.
  */
 export async function submitLeadToGoogleSheets(
   payload: LeadFormPayload,
   options: SubmitLeadOptions = {},
 ): Promise<LeadSubmissionResult> {
-  // 1. Spam honeypot check
   if (payload.websiteTrap && payload.websiteTrap.trim().length > 0) {
     return {
       success: false,
@@ -205,7 +210,12 @@ export async function submitLeadToGoogleSheets(
     };
   }
 
-  // 2. Client-side field validation
+  // Enforce No Self-Drive policy on payload level
+  const normalizedDriverPolicy =
+    payload.serviceMode === 'driver_for_own_car'
+      ? 'Yes (Driver for Customer Own Vehicle)'
+      : 'Yes (Chauffeur-Driven — No Self-Drive)';
+
   const validationErrors = validateLeadPayload(payload);
   if (Object.keys(validationErrors).length > 0) {
     const firstError = Object.values(validationErrors)[0];
@@ -215,7 +225,6 @@ export async function submitLeadToGoogleSheets(
     };
   }
 
-  // 3. Duplicate submission guard
   const fingerprint = createSubmissionFingerprint(payload);
   const recent = getRecentRecord(fingerprint);
   if (recent) {
@@ -223,20 +232,20 @@ export async function submitLeadToGoogleSheets(
       success: false,
       isDuplicate: true,
       enquiryId: recent.enquiryId,
-      message: `We already received this exact enquiry (Ref: ${recent.enquiryId}). Please use WhatsApp or modify your trip details to submit a new request.`,
+      message: `We already received this enquiry (Ref: ${recent.enquiryId}). You can continue on WhatsApp or update your dates to send a new request.`,
     };
   }
 
-  // 4. Verify Google Apps Script endpoint is configured
   const endpointUrl = (options.endpointUrl ?? SITE_CONFIG.googleAppsScriptUrl).trim();
   if (!endpointUrl) {
     return {
       success: false,
       message:
-        'Booking lead storage is not yet connected to Google Sheets. Please call or WhatsApp +91 9741422544 directly, or configure VITE_GOOGLE_SCRIPT_URL.',
+        'Lead storage is not yet connected (VITE_GOOGLE_SCRIPT_URL is not configured). Your enquiry was NOT saved—please call or WhatsApp +91 9741422544 directly.',
     };
   }
 
+  const attribution = getLeadAttribution();
   const enquiryId = generateEnquiryId();
   const enquiryDate = formatEnquiryDateTime();
 
@@ -248,26 +257,33 @@ export async function submitLeadToGoogleSheets(
     whatsappNumber: normalizePhoneNumber(payload.whatsappNumber),
     email: payload.email.trim(),
     travelType: payload.travelType.trim(),
-    vehicleType: payload.vehicleType.trim(),
-    driverRequired: payload.driverRequired,
+    vehicleType:
+      payload.serviceMode === 'driver_for_own_car'
+        ? 'Customer Own Vehicle (Driver Only)'
+        : payload.vehicleType.trim(),
+    driverRequired: normalizedDriverPolicy,
     pickupLocation: payload.pickupLocation.trim(),
     destination: payload.destination.trim(),
     journeyStartDate: payload.journeyStartDate,
     returnDate: payload.returnDate || '',
     passengers: String(payload.passengers).trim(),
-    packageName: payload.packageName.trim(),
+    packageName:
+      payload.serviceMode === 'driver_for_own_car' ? '' : payload.packageName.trim(),
     additionalRequirements: payload.additionalRequirements.trim(),
     leadSource: payload.leadSource || 'TC Travels Website',
     bookingStatus: 'New Lead',
     followUpDate: '',
-    fingerprint,
+    landingPageUrl: payload.landingPageUrl || attribution.landingPageUrl,
+    utmSource: payload.utmSource ?? attribution.utmSource,
+    utmMedium: payload.utmMedium ?? attribution.utmMedium,
+    utmCampaign: payload.utmCampaign ?? attribution.utmCampaign,
+    deviceCategory: payload.deviceCategory || attribution.deviceCategory,
     websiteTrap: '',
   };
 
   const fetchFn = options.fetchImpl ?? fetch;
 
   try {
-    // Use text/plain to avoid CORS preflight OPTIONS requests on Google Apps Script Web Apps
     const response = await fetchFn(endpointUrl, {
       method: 'POST',
       headers: {
@@ -279,7 +295,7 @@ export async function submitLeadToGoogleSheets(
     if (!response.ok) {
       return {
         success: false,
-        message: `Could not save your enquiry (server returned status ${response.status}). Please retry or reach us on WhatsApp.`,
+        message: `Could not save your enquiry (server returned status ${response.status}). Please retry or contact us on WhatsApp.`,
       };
     }
 
@@ -309,14 +325,13 @@ export async function submitLeadToGoogleSheets(
       success: true,
       enquiryId: confirmedId,
       enquiryDate: data.enquiryDate || enquiryDate,
-      message: `Enquiry ${confirmedId} saved successfully! Continue on WhatsApp to receive availability and your quotation.`,
+      message: `Enquiry ${confirmedId} saved! Continue on WhatsApp to confirm availability and receive your quotation.`,
     };
   } catch {
     return {
       success: false,
       message:
-        'Network error while saving your enquiry. Your details were not submitted—please try again or contact +91 9741422544 on WhatsApp.',
+        'Network error while saving your enquiry. Your details were NOT saved—please retry or contact +91 9741422544 on WhatsApp.',
     };
   }
 }
-

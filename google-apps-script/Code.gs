@@ -4,6 +4,10 @@
  * Spreadsheet Name: TC Travels – Customer Leads
  * Sheet Tab Name: Leads
  *
+ * Supports:
+ *   1. Bound spreadsheet (Extensions -> Apps Script inside your Google Sheet) OR
+ *   2. Explicit SPREADSHEET_ID stored in Script Properties (Project Settings -> Script Properties)
+ *
  * Deploy as Web App:
  *   Execute as: Me
  *   Who has access: Anyone
@@ -24,14 +28,19 @@ var HEADERS = [
   'Driver Required',
   'Pickup Location',
   'Destination',
-  'Journey Start Date',
+  'Start Date',
   'Return Date',
-  'Number of Passengers',
+  'Passengers',
   'Package Name',
   'Additional Requirements',
   'Lead Source',
   'Booking Status',
   'Follow-up Date',
+  'Landing Page URL',
+  'UTM Source',
+  'UTM Medium',
+  'UTM Campaign',
+  'Device Category',
 ];
 
 function doGet() {
@@ -39,6 +48,7 @@ function doGet() {
     success: true,
     service: 'TC Travels Lead Capture Endpoint',
     spreadsheet: SPREADSHEET_TITLE,
+    columns: HEADERS.length,
     timestamp: new Date().toISOString(),
   });
 }
@@ -61,18 +71,20 @@ function doPost(e) {
 
     var payload = JSON.parse(e.postData.contents);
 
-    // Basic spam protection (honeypot must remain blank)
+    // 1. Honeypot spam protection
     if (payload.websiteTrap && String(payload.websiteTrap).trim() !== '') {
       return jsonResponse({ success: false, message: 'Spam submission rejected.' });
     }
 
-    // Validate required fields
+    // 2. Validate required fields & enforce No Self-Drive policy
     var customerName = sanitizeCell(payload.customerName);
     var phone = normalizePhone(payload.phoneNumber);
     var whatsapp = normalizePhone(payload.whatsappNumber);
     var pickup = sanitizeCell(payload.pickupLocation);
     var destination = sanitizeCell(payload.destination);
     var startDate = sanitizeCell(payload.journeyStartDate);
+    var returnDate = sanitizeCell(payload.returnDate);
+    var driverPolicy = sanitizeCell(payload.driverRequired);
 
     if (customerName.length < 2) {
       return jsonResponse({ success: false, message: 'Valid customer name is required.' });
@@ -83,13 +95,36 @@ function doPost(e) {
     if (!pickup || !destination || !startDate) {
       return jsonResponse({
         success: false,
-        message: 'Pickup location, destination, and journey start date are required.',
+        message: 'Pickup location, destination, and starting date are required.',
+      });
+    }
+    if (returnDate && returnDate < startDate) {
+      return jsonResponse({
+        success: false,
+        message: 'Return date cannot be earlier than the starting date.',
+      });
+    }
+    if (driverPolicy.toLowerCase() === 'no') {
+      return jsonResponse({
+        success: false,
+        message: 'TC Travels does not offer self-drive rentals. All vehicles include a driver.',
+      });
+    }
+
+    // 3. Per-phone rate limiting (max 3 submissions per 5 minutes)
+    var cache = CacheService.getScriptCache();
+    var rateKey = 'rate_' + phone;
+    var recentHits = Number(cache.get(rateKey) || '0');
+    if (recentHits >= 3) {
+      return jsonResponse({
+        success: false,
+        message: 'Too many enquiries submitted briefly. Please wait a few minutes or message us on WhatsApp.',
       });
     }
 
     var sheet = getOrCreateLeadsSheet();
 
-    // Prevent accidental duplicate submissions within 10 minutes
+    // 4. Duplicate submission check within 10 minutes
     var duplicateInfo = findRecentDuplicate(sheet, phone, destination, startDate);
     if (duplicateInfo) {
       return jsonResponse({
@@ -116,20 +151,26 @@ function doPost(e) {
       sanitizeCell(payload.email),
       sanitizeCell(payload.travelType),
       sanitizeCell(payload.vehicleType),
-      sanitizeCell(payload.driverRequired) || 'Yes',
+      driverPolicy || 'Yes (Chauffeur-Driven — No Self-Drive)',
       pickup,
       destination,
       startDate,
-      sanitizeCell(payload.returnDate),
+      returnDate,
       sanitizeCell(payload.passengers),
       sanitizeCell(payload.packageName),
       sanitizeCell(payload.additionalRequirements),
       sanitizeCell(payload.leadSource) || 'Website',
       'New Lead',
       '',
+      sanitizeCell(payload.landingPageUrl),
+      sanitizeCell(payload.utmSource),
+      sanitizeCell(payload.utmMedium),
+      sanitizeCell(payload.utmCampaign),
+      sanitizeCell(payload.deviceCategory),
     ];
 
     sheet.appendRow(row);
+    cache.put(rateKey, String(recentHits + 1), 300);
 
     return jsonResponse({
       success: true,
@@ -147,8 +188,21 @@ function doPost(e) {
   }
 }
 
+function getTargetSpreadsheet() {
+  var scriptProps = PropertiesService.getScriptProperties();
+  var configuredId = scriptProps.getProperty('SPREADSHEET_ID');
+  if (configuredId && configuredId.trim() !== '') {
+    return SpreadsheetApp.openById(configuredId.trim());
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function getOrCreateLeadsSheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getTargetSpreadsheet();
+  if (!ss) {
+    throw new Error('No bound spreadsheet found and SPREADSHEET_ID Script Property is not set.');
+  }
+
   if (ss.getName() !== SPREADSHEET_TITLE) {
     ss.rename(SPREADSHEET_TITLE);
   }
@@ -160,18 +214,29 @@ function getOrCreateLeadsSheet() {
 
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
-    headerRange
-      .setBackground('#0F3D3E')
-      .setFontColor('#FFFFFF')
-      .setFontWeight('bold')
-      .setVerticalAlignment('middle');
-    sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, HEADERS.length).createFilter();
-    sheet.autoResizeColumns(1, HEADERS.length);
+    styleHeaderRow(sheet);
+  } else if (sheet.getLastColumn() < HEADERS.length) {
+    // Safely append any newly added attribution header columns (20–24) without touching existing rows
+    var startCol = sheet.getLastColumn() + 1;
+    var extraHeaders = HEADERS.slice(startCol - 1);
+    sheet.getRange(1, startCol, 1, extraHeaders.length).setValues([extraHeaders]);
+    styleHeaderRow(sheet);
   }
 
   return sheet;
+}
+
+function styleHeaderRow(sheet) {
+  var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+  headerRange
+    .setBackground('#32135B')
+    .setFontColor('#FFFFFF')
+    .setFontWeight('bold')
+    .setVerticalAlignment('middle');
+  sheet.setFrozenRows(1);
+  if (!sheet.getFilter()) {
+    sheet.getRange(1, 1, 1, HEADERS.length).createFilter();
+  }
 }
 
 function findRecentDuplicate(sheet, phone, destination, startDate) {
@@ -196,7 +261,6 @@ function findRecentDuplicate(sheet, phone, destination, startDate) {
       rowDest === destination.toLowerCase() &&
       rowStart === startDate
     ) {
-      // Check timestamp proximity if parseable
       var rawDate = String(row[1] || '').replace(' IST', '');
       var parsedMs = Date.parse(rawDate);
       if (!isNaN(parsedMs) && nowMs - parsedMs < tenMinMs) {
@@ -223,8 +287,7 @@ function isValidPhone(digits) {
 
 function sanitizeCell(val) {
   var s = String(val || '').trim();
-  // Prevent formula injection in spreadsheets
-  if (/^[=+\-@]/.test(s)) {
+  if (/^[=+\-@\t\r]/.test(s)) {
     return "'" + s;
   }
   return s;
@@ -241,4 +304,3 @@ function jsonResponse(obj) {
     ContentService.MimeType.JSON,
   );
 }
-

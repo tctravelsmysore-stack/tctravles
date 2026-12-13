@@ -32,24 +32,25 @@ export function TourPackagesPage() {
     <>
       <SeoHead path="/tour-packages" />
 
-      <section className="bg-[#0F3D3E] text-white py-12 sm:py-16">
+      <section className="bg-[#32135B] text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-              Mysore &amp; South India Holiday Packages
+            <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
+              Chauffeur-Driven Tour Circuits from Mysuru
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">Tour Packages</h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
-              Explore Temple &amp; Spiritual Tours, Honeymoon Packages, Mountain &amp; Hill Station
-              Trips, Trekking &amp; Adventure Trips, and Family Holidays starting from Mysore.
+            <p className="text-[#EFE8F8] text-sm sm:text-base leading-relaxed">
+              Explore Temple &amp; Spiritual Tours, Honeymoon Tours, Hill-Station &amp; Mountain
+              Trips, Trekking &amp; Adventure, and Family, Group &amp; Corporate Tours. Every package
+              includes a dedicated driver (no self-drive).
             </p>
           </div>
           <Link
             to="/custom-trip-planner"
-            className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl text-sm shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 bg-[#D6AF62] hover:bg-[#c99e4c] text-[#1F2937] font-bold px-5 py-3 rounded-xl text-sm shrink-0 transition-colors"
           >
             <Sparkles className="w-4 h-4" />
-            Create Custom Travel Package
+            Custom Trip Planner
           </Link>
         </div>
       </section>
@@ -64,8 +65,8 @@ export function TourPackagesPage() {
             onClick={() => setSelectedCategory('All')}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
               selectedCategory === 'All'
-                ? 'bg-[#0F3D3E] text-white shadow-sm'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-amber-50'
+                ? 'bg-[#32135B] text-white shadow-sm'
+                : 'bg-white border border-slate-200 text-[#1F2937] hover:bg-[#EFE8F8]'
             }`}
           >
             All Categories ({TOUR_PACKAGES.length})
@@ -81,8 +82,8 @@ export function TourPackagesPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F3D3E] text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-amber-50'
+                    ? 'bg-[#32135B] text-white shadow-sm'
+                    : 'bg-white border border-slate-200 text-[#1F2937] hover:bg-[#EFE8F8]'
                 }`}
               >
                 {cat}
@@ -101,20 +102,20 @@ export function TourPackagesPage() {
         {/* Integrated Package Enquiry Form */}
         <div className="max-w-4xl mx-auto">
           <BookingEnquiryForm
-            defaultTravelType="Tour Package"
+            defaultServiceMode="vehicle_with_driver"
+            defaultTravelType="Vehicle with Driver — Tour Package"
             defaultDestination={selectedPackage?.destination || ''}
             defaultPackageName={selectedPackage?.title || ''}
             leadSource="Tour Packages Page"
             heading={
               selectedPackage
                 ? `Enquire: ${selectedPackage.title}`
-                : 'Request a Tour Package Quotation'
+                : 'Request a Tour Package Quote'
             }
-            subheading="All durations, sightseeing stops, and vehicle options can be customized to your dates."
+            subheading="Itineraries, durations, and vehicle options are customized to your dates. Quotations are confirmed directly on WhatsApp."
           />
         </div>
       </section>
     </>
   );
 }
-

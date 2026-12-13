@@ -6,7 +6,7 @@ export function TermsPage() {
     <>
       <SeoHead path="/terms-and-conditions" />
       <article className="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F3D3E] mb-3">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#32135B] mb-3">
           Terms and Conditions
         </h1>
         <p className="text-sm text-slate-500 mb-8">
@@ -15,47 +15,58 @@ export function TermsPage() {
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
           <section>
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
-              1. Enquiries vs. Confirmed Bookings
+            <h2 className="font-display text-xl font-bold text-[#1F2937] mb-2">
+              1. Strictly Chauffeur-Driven — No Self-Drive Rentals
             </h2>
             <p>
-              Submitting an enquiry form on this website or initiating a WhatsApp message generates
-              an Enquiry ID for quotation and availability verification. It does not constitute an
-              automatically confirmed vehicle or driver reservation until TC Travels confirms
-              availability, tariff terms, and booking confirmation directly with you.
+              TC Travels does <strong>not</strong> offer self-drive car or vehicle rentals. Every
+              vehicle booked through TC Travels includes a professional driver. Separately,
+              customers who already own a vehicle may book an acting driver through our Driver
+              Services.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
-              2. Quotations, Tolls, Parking &amp; State Permits
+            <h2 className="font-display text-xl font-bold text-[#1F2937] mb-2">
+              2. Enquiries vs. Confirmed Bookings
             </h2>
             <p>
-              Exact rental tariffs depend on vehicle category, season, distance, duration, AC/Non-AC
-              selection, toll gates, parking fees, interstate border taxes, and driver allowance, all
-              of which are clearly communicated in your quotation before trip commencement.
+              Submitting an enquiry form on this website or messaging on WhatsApp generates an
+              Enquiry ID for availability and quotation checking. Bookings are confirmed only after
+              TC Travels directly confirms vehicle/driver availability and quotation terms with you.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
-              3. Driver Services for Customer-Owned Vehicles
+            <h2 className="font-display text-xl font-bold text-[#1F2937] mb-2">
+              3. Quotations, Fleet Arrangement &amp; Applicable Charges
             </h2>
             <p>
-              For driver-only engagements, the customer’s vehicle must hold valid registration,
-              comprehensive insurance, PUC certificate, and be in roadworthy condition. Any traffic
-              rules or route feasibility conditions apply.
+              Depending on schedule and group size, vehicles are arranged from TC Travels or
+              verified partner fleet operators. Any applicable per-kilometre rate, minimum
+              kilometre rule, driver allowance, fuel, tolls, parking, interstate permit, taxes,
+              night charges, or waiting charges are communicated clearly in your confirmed
+              quotation before travel.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
-              4. Changes &amp; Cancellations
+            <h2 className="font-display text-xl font-bold text-[#1F2937] mb-2">
+              4. Driver Services for Customer-Owned Vehicles
             </h2>
             <p>
-              Please notify TC Travels as early as possible on {SITE_CONFIG.phoneDisplay} for any
-              date changes, itinerary updates, or cancellations so arrangements can be adjusted
-              smoothly.
+              For driver-only engagements, the customer’s vehicle must carry valid registration,
+              insurance, PUC certificate, and remain in safe roadworthy condition.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-bold text-[#1F2937] mb-2">
+              5. Changes &amp; Cancellations
+            </h2>
+            <p>
+              Please inform TC Travels as early as possible on {SITE_CONFIG.phoneDisplay} for date
+              changes, route updates, or cancellations.
             </p>
           </section>
         </div>
@@ -63,4 +74,3 @@ export function TermsPage() {
     </>
   );
 }
-

@@ -4,6 +4,7 @@ import { Menu, X, Phone, MessageCircle, Compass } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -33,8 +34,9 @@ export function Navbar() {
 
   const quickWaUrl = buildWhatsAppUrl(
     buildWhatsAppMessage({
-      travelType: 'Quick Enquiry',
-      pickupLocation: 'Mysore',
+      travelType: 'Quick Travel Enquiry',
+      pickupLocation: 'Mysuru',
+      driverRequired: 'Included (No Self-Drive)',
     }),
   );
 
@@ -43,33 +45,38 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80'
-            : 'bg-[#FAF8F5]/95 backdrop-blur-sm border-b border-amber-900/10'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#EFE8F8]'
+            : 'bg-white/95 backdrop-blur-sm border-b border-[#EFE8F8]'
         }`}
       >
-        {/* Top Utility Strip (Desktop & Tablet) */}
-        <div className="hidden sm:block bg-[#0F3D3E] text-amber-50 text-xs py-1.5 px-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+        {/* Top Utility Bar */}
+        <div className="hidden sm:block bg-[#32135B] text-[#FAF8F5] text-xs py-1.5 px-4">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <p className="font-medium tracking-wide">
-              Mysore, Karnataka &bull; Affordable Cars, Tempo Travellers, Buses &amp; Tour Packages
+              Mysuru, Karnataka &bull; Chauffeur-Driven Vehicles, Acting Drivers &amp; Tours (No
+              Self-Drive)
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 shrink-0">
               <a
                 href={SITE_CONFIG.telHref}
-                className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors font-semibold"
+                onClick={() => trackEvent('phone_call_click', { location: 'navbar_top' })}
+                className="inline-flex items-center gap-1.5 hover:text-[#D6AF62] transition-colors font-semibold"
               >
-                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                <Phone className="w-3.5 h-3.5 text-[#D6AF62]" aria-hidden="true" />
                 {SITE_CONFIG.phoneDisplay}
               </a>
-              <span className="text-teal-600">|</span>
+              <span className="text-[#6D28D9]" aria-hidden="true">
+                |
+              </span>
               <a
                 href={quickWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { context: 'navbar_top' })}
                 className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 transition-colors font-semibold"
               >
                 <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                WhatsApp Booking
+                WhatsApp
               </a>
             </div>
           </div>
@@ -83,17 +90,17 @@ export function Navbar() {
           <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="TC Travels Home">
             <img
               src={assetUrl('images/tc-travels-icon.webp')}
-              alt="TC Travels Mysore Logo"
+              alt="TC Travels Mysuru Logo"
               width={44}
               height={44}
-              className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 shadow-xs group-hover:scale-105 transition-transform"
+              className="h-11 w-auto rounded-lg object-contain bg-white border border-[#EFE8F8] p-0.5"
             />
             <div>
-              <span className="block font-display text-lg sm:text-xl font-bold tracking-tight text-[#0F3D3E] leading-none">
-                TC TRAVELS
+              <span className="block text-lg sm:text-xl font-extrabold tracking-tight text-[#32135B] leading-none">
+                TC travels..
               </span>
-              <span className="block text-[11px] font-semibold tracking-wider uppercase text-amber-700 mt-0.5">
-                Mysore &bull; Karnataka
+              <span className="block text-[10px] font-bold tracking-wider uppercase text-[#6D28D9] mt-1">
+                Mysuru &bull; Karnataka
               </span>
             </div>
           </Link>
@@ -108,8 +115,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#0F3D3E] text-white'
-                      : 'text-slate-700 hover:text-[#0F3D3E] hover:bg-amber-50'
+                      ? 'bg-[#32135B] text-white'
+                      : 'text-[#1F2937] hover:text-[#32135B] hover:bg-[#EFE8F8]'
                   }`
                 }
               >
@@ -124,7 +131,8 @@ export function Navbar() {
               href={quickWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm transition-all"
+              onClick={() => trackEvent('whatsapp_click', { context: 'navbar_button' })}
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-all min-h-[40px]"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Book on WhatsApp</span>
@@ -136,18 +144,18 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#EFE8F8] bg-white text-[#32135B] hover:bg-[#EFE8F8] transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile / Tablet Slide-Down Drawer */}
+        {/* Mobile / Tablet Drawer */}
         {mobileOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="lg:hidden bg-white border-t border-slate-200 shadow-xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="lg:hidden bg-white border-t border-[#EFE8F8] shadow-xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -157,8 +165,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `block px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#0F3D3E] text-white'
-                      : 'text-slate-800 hover:bg-amber-50 hover:text-[#0F3D3E]'
+                      ? 'bg-[#32135B] text-white'
+                      : 'text-[#1F2937] hover:bg-[#EFE8F8] hover:text-[#32135B]'
                   }`
                 }
               >
@@ -169,7 +177,8 @@ export function Navbar() {
             <div className="pt-3 mt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
               <a
                 href={SITE_CONFIG.telHref}
-                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#0F3D3E] text-[#0F3D3E] font-semibold text-sm"
+                onClick={() => trackEvent('phone_call_click', { location: 'mobile_drawer' })}
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#32135B] text-[#32135B] font-semibold text-sm min-h-[44px]"
               >
                 <Phone className="w-4 h-4" />
                 Call Now
@@ -178,7 +187,8 @@ export function Navbar() {
                 href={quickWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#16A34A] text-white font-semibold text-sm"
+                onClick={() => trackEvent('whatsapp_click', { context: 'mobile_drawer' })}
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#16A34A] text-white font-semibold text-sm min-h-[44px]"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp
@@ -189,26 +199,28 @@ export function Navbar() {
       </header>
 
       {/* Mobile & iPhone Bottom Action Bar (Safe-area aware) */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] pb-safe">
-        <div className="grid grid-cols-3 divide-x divide-slate-200">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EFE8F8] shadow-[0_-4px_20px_rgba(50,19,91,0.08)] pb-safe">
+        <div className="grid grid-cols-3 divide-x divide-[#EFE8F8]">
           <a
             href={SITE_CONFIG.telHref}
-            className="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-slate-800 active:bg-slate-100"
+            onClick={() => trackEvent('phone_call_click', { location: 'mobile_bottom_bar' })}
+            className="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-[#1F2937] active:bg-[#EFE8F8]"
           >
-            <Phone className="w-4 h-4 text-[#0F3D3E] mb-0.5" aria-hidden="true" />
+            <Phone className="w-4 h-4 text-[#32135B] mb-0.5" aria-hidden="true" />
             Call
           </a>
           <Link
             to="/contact#enquiry-form"
-            className="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-[#0F3D3E] active:bg-amber-50"
+            className="flex flex-col items-center justify-center py-2.5 text-xs font-semibold text-[#32135B] active:bg-[#EFE8F8]"
           >
-            <Compass className="w-4 h-4 text-amber-600 mb-0.5" aria-hidden="true" />
+            <Compass className="w-4 h-4 text-[#6D28D9] mb-0.5" aria-hidden="true" />
             Enquire
           </Link>
           <a
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { context: 'mobile_bottom_bar' })}
             className="flex flex-col items-center justify-center py-2.5 text-xs font-bold text-white bg-[#16A34A] active:bg-[#15803D]"
           >
             <MessageCircle className="w-4 h-4 mb-0.5" aria-hidden="true" />

@@ -47,23 +47,28 @@ function devHtmlEntryPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, '.', 'VITE_');
   return {
     base: env.VITE_BASE_PATH || '/',
     plugins: [devHtmlEntryPlugin(), react(), tailwindcss()],
-    build: {
-      outDir: 'dist',
-      sourcemap: false,
-      rollupOptions: {
-        input: 'index.dev.html',
-        output: {
-          manualChunks: {
-            vendor: ['react', 'react-dom', 'react-router-dom'],
-            icons: ['lucide-react'],
+    build: isSsrBuild
+      ? {
+          outDir: 'dist-ssr',
+          sourcemap: false,
+        }
+      : {
+          outDir: 'dist',
+          sourcemap: false,
+          rollupOptions: {
+            input: 'index.dev.html',
+            output: {
+              manualChunks: {
+                vendor: ['react', 'react-dom', 'react-router-dom'],
+                icons: ['lucide-react'],
+              },
+            },
           },
         },
-      },
-    },
   };
 });

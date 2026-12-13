@@ -17,31 +17,27 @@ export interface WhatsAppMessageParams {
 }
 
 /**
- * Generates a clean, structured WhatsApp message matching TC Travels requirements.
+ * Generates a structured WhatsApp message including all required booking fields.
+ * Never suggests self-drive options.
  */
 export function buildWhatsAppMessage(params: WhatsAppMessageParams = {}): string {
-  const travelDates = params.journeyStartDate
-    ? params.returnDate
-      ? `${params.journeyStartDate} to ${params.returnDate}`
-      : params.journeyStartDate
-    : '';
-
   const lines = [
-    'Hello TC Travels, I am interested in booking a trip.',
+    'Hello TC Travels, I would like to enquire about a trip.',
     '',
     ...(params.enquiryId ? [`Enquiry ID: ${params.enquiryId}`] : []),
-    `Name: ${params.name || 'Not specified'}`,
+    `Customer Name: ${params.name || 'Not specified'}`,
     `Travel Type: ${params.travelType || 'General Enquiry'}`,
-    `Pickup Location: ${params.pickupLocation || 'Mysore'}`,
+    `Pickup Location: ${params.pickupLocation || 'Mysuru'}`,
     `Destination: ${params.destination || 'To be discussed'}`,
-    `Travel Date: ${travelDates || 'Flexible'}`,
+    `Travel Date: ${params.journeyStartDate || 'Flexible'}`,
+    `Return Date: ${params.returnDate || 'Same day / One-way / Flexible'}`,
     `Passengers: ${params.passengers || 'To be confirmed'}`,
-    `Vehicle Required: ${params.vehicleRequired || 'Suggest best option'}`,
-    `Driver Required: ${params.driverRequired || 'Yes'}`,
-    ...(params.packageName ? [`Package Selected: ${params.packageName}`] : []),
-    ...(params.additionalRequirements ? [`Notes: ${params.additionalRequirements}`] : []),
+    `Vehicle Selection: ${params.vehicleRequired || 'Suggest best option (with driver)'}`,
+    `Driver Policy: ${params.driverRequired || 'Included (No Self-Drive)'}`,
+    `Package Name: ${params.packageName || 'Not specified'}`,
+    `Additional Details: ${params.additionalRequirements || 'None'}`,
     '',
-    'Please share the availability and quotation.',
+    'Please share availability and a quotation.',
   ];
 
   return lines.join('\n');
@@ -68,4 +64,3 @@ export function buildWhatsAppUrlFromLead(lead: LeadFormPayload, enquiryId?: stri
   });
   return buildWhatsAppUrl(msg);
 }
-

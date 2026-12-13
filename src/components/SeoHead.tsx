@@ -4,6 +4,8 @@ import { ROUTE_SEO } from '../data/seoMetadata';
 
 interface SeoHeadProps {
   path: string;
+  customTitle?: string;
+  customDescription?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -27,23 +29,25 @@ function upsertCanonicalLink(href: string) {
   el.setAttribute('href', href);
 }
 
-export function SeoHead({ path, schema }: SeoHeadProps) {
+export function SeoHead({ path, customTitle, customDescription, schema }: SeoHeadProps) {
   const meta = ROUTE_SEO[path] ?? ROUTE_SEO['/'];
+  const title = customTitle || meta.title;
+  const description = customDescription || meta.description;
   const canonicalUrl = `${SITE_CONFIG.siteUrl}${meta.path === '/' ? '/' : meta.path}`;
   const ogImageUrl = `${SITE_CONFIG.siteUrl}${SOCIAL_AND_SEO_DEFAULTS.ogImagePath}`;
 
   useEffect(() => {
-    document.title = meta.title;
-    upsertMetaTag('name', 'description', meta.description);
-    upsertMetaTag('name', 'keywords', meta.keywords);
+    document.title = title;
+    upsertMetaTag('name', 'description', description);
     upsertCanonicalLink(canonicalUrl);
 
-    upsertMetaTag('property', 'og:title', meta.title);
-    upsertMetaTag('property', 'og:description', meta.description);
+    upsertMetaTag('property', 'og:title', title);
+    upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:image', ogImageUrl);
-    upsertMetaTag('name', 'twitter:title', meta.title);
-    upsertMetaTag('name', 'twitter:description', meta.description);
+    upsertMetaTag('name', 'twitter:title', title);
+    upsertMetaTag('name', 'twitter:description', description);
+    upsertMetaTag('name', 'twitter:image', ogImageUrl);
 
     const existingScript = document.head.querySelector('script[data-tc-schema="true"]');
     if (existingScript) {
@@ -62,8 +66,7 @@ export function SeoHead({ path, schema }: SeoHeadProps) {
       const s = document.head.querySelector('script[data-tc-schema="true"]');
       if (s) s.remove();
     };
-  }, [meta.title, meta.description, meta.keywords, canonicalUrl, ogImageUrl, schema]);
+  }, [title, description, canonicalUrl, ogImageUrl, schema]);
 
   return null;
 }
-

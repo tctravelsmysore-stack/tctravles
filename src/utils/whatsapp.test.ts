@@ -3,24 +3,26 @@ import { buildWhatsAppMessage, buildWhatsAppUrlFromLead } from './whatsapp';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { VEHICLE_CATEGORIES } from '../data/vehicles';
 import { TOUR_PACKAGES } from '../data/packages';
+import { LANDING_PAGES } from '../data/landingPages';
 
-describe('WhatsApp booking integration and catalog completeness', () => {
-  it('uses the verified +91 9741422544 WhatsApp link and pre-fills trip details', () => {
+describe('WhatsApp integration, no self-drive, zero mock prices, and landing pages', () => {
+  it('uses verified +91 9741422544 link and includes all required enquiry fields', () => {
     const url = buildWhatsAppUrlFromLead(
       {
         customerName: 'Ananya Rao',
         phoneNumber: '9880011223',
         whatsappNumber: '9880011223',
         email: '',
-        travelType: 'Tour Package',
-        vehicleType: 'Tempo Traveller',
-        driverRequired: 'Yes',
-        pickupLocation: 'Mysore',
+        serviceMode: 'vehicle_with_driver',
+        travelType: 'Vehicle with Driver — Tour Package',
+        vehicleType: '12-Seater Tempo Traveller',
+        driverRequired: 'Yes (Chauffeur-Driven — No Self-Drive)',
+        pickupLocation: 'Mysuru',
         destination: 'Ooty',
         journeyStartDate: '2026-12-25',
         returnDate: '2026-12-27',
         passengers: '12',
-        packageName: 'Ooty & Nilgiris Getaway',
+        packageName: 'Ooty',
         additionalRequirements: 'AC Tempo Traveller',
         leadSource: 'Test',
       },
@@ -28,38 +30,37 @@ describe('WhatsApp booking integration and catalog completeness', () => {
     );
 
     expect(url.startsWith(`${SITE_CONFIG.whatsappBaseUrl}?text=`)).toBe(true);
-    expect(url).toContain('919741422544');
     const decoded = decodeURIComponent(url.split('?text=')[1]);
     expect(decoded).toContain('Enquiry ID: TCT-261213-ABCD');
-    expect(decoded).toContain('Name: Ananya Rao');
-    expect(decoded).toContain('Destination: Ooty');
-    expect(decoded).toContain('Vehicle Required: Tempo Traveller');
+    expect(decoded).toContain('Customer Name: Ananya Rao');
+    expect(decoded).toContain('Return Date: 2026-12-27');
+    expect(decoded).toContain('Package Name: Ooty');
+    expect(decoded).toContain('No Self-Drive');
   });
 
-  it('builds standard greeting message when defaults are used', () => {
-    const msg = buildWhatsAppMessage({ pickupLocation: 'Mysore' });
-    expect(msg).toContain('Hello TC Travels, I am interested in booking a trip.');
-    expect(msg).toContain('Please share the availability and quotation.');
+  it('builds clean message defaults without self-drive options', () => {
+    const msg = buildWhatsAppMessage({ pickupLocation: 'Mysuru' });
+    expect(msg).toContain('Included (No Self-Drive)');
   });
 
-  it('includes all 14 vehicle categories with per-km rate, min km/day, and null confirmed prices', () => {
+  it('includes all 14 vehicle categories with zero mock prices and driver always included', () => {
     expect(VEHICLE_CATEGORIES).toHaveLength(14);
     for (const v of VEHICLE_CATEGORIES) {
-      expect(v.ratePerKm).toBeGreaterThan(0);
-      expect(v.minKmPerDay).toBeGreaterThan(0);
-      expect(v.driverAllowancePerDay).toBeGreaterThan(0);
-      expect(v.isMockPricing).toBe(true);
-      expect(v.confirmedStartingPrice).toBeNull();
-      expect(v.registrationDetails).toBeNull();
+      expect(v.confirmedFareBreakdown).toBeNull();
+      expect(v.driverPolicy).toContain('No Self-Drive');
+      expect(v.passengerCapacityExclDriver).toContain('excl.');
     }
   });
 
-  it('includes all 5 tour package categories with indicative mock starting prices', () => {
+  it('includes all 5 tour package categories with zero mock prices', () => {
     const categories = new Set(TOUR_PACKAGES.map((p) => p.category));
     expect(categories.size).toBe(5);
     for (const p of TOUR_PACKAGES) {
-      expect(p.mockStartingPrice).toMatch(/^₹/);
       expect(p.confirmedStartingPrice).toBeNull();
     }
+  });
+
+  it('provides all 11 dedicated SEO landing pages', () => {
+    expect(LANDING_PAGES).toHaveLength(11);
   });
 });

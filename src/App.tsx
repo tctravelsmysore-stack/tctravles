@@ -1,22 +1,15 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { Layout } from './components/Layout';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { VehiclesPage } from './pages/VehiclesPage';
-import { DriverServicesPage } from './pages/DriverServicesPage';
-import { TourPackagesPage } from './pages/TourPackagesPage';
-import { CustomTripPlannerPage } from './pages/CustomTripPlannerPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { TermsPage } from './pages/TermsPage';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from './config/siteConfig';
+import { AppRoutes } from './routes';
+import { trackEvent } from './utils/analytics';
 
-function ScrollManager() {
+function ScrollAndPageViewTracker() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    trackEvent('page_view', { page_title: document.title });
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -43,7 +36,7 @@ function AnalyticsLoader() {
     document.head.appendChild(script);
 
     const inline = document.createElement('script');
-    inline.text = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${id}');`;
+    inline.text = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${id}', { send_page_view: false });`;
     document.head.appendChild(inline);
   }, []);
 
@@ -53,26 +46,11 @@ function AnalyticsLoader() {
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollManager />
+      <ScrollAndPageViewTracker />
       <AnalyticsLoader />
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/vehicles" element={<VehiclesPage />} />
-          <Route path="/driver-services" element={<DriverServicesPage />} />
-          <Route path="/tour-packages" element={<TourPackagesPage />} />
-          <Route path="/custom-trip-planner" element={<CustomTripPlannerPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/terms-and-conditions" element={<TermsPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </Layout>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
 
 export default App;
-
