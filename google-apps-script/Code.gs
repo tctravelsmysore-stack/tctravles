@@ -1,8 +1,9 @@
 /**
  * TC Travels – Customer Leads (Google Apps Script Web App)
  *
- * Spreadsheet Name: TC Travels – Customer Leads
- * Sheet Tab Name: Leads
+ * Install this inside the Google account that should OWN the leads. The website
+ * only needs the deployed Web App URL; it never gets access to that account.
+ * The spreadsheet can have any name. Leads go to a tab named: Leads
  *
  * Supports:
  *   1. Bound spreadsheet (Extensions -> Apps Script inside your Google Sheet) OR
@@ -14,7 +15,6 @@
  */
 
 var SHEET_TAB_NAME = 'Leads';
-var SPREADSHEET_TITLE = 'TC Travels – Customer Leads';
 
 var HEADERS = [
   'Enquiry ID',
@@ -43,11 +43,20 @@ var HEADERS = [
   'Device Category',
 ];
 
+/**
+ * Run this once from the Apps Script editor (select it, then click Run).
+ * It asks for permission and creates the Leads tab with its header row.
+ */
+function setupLeadsSheet() {
+  var sheet = getOrCreateLeadsSheet();
+  Logger.log('Ready. Leads will be saved to the "' + sheet.getName() + '" tab.');
+}
+
 function doGet() {
   return jsonResponse({
     success: true,
     service: 'TC Travels Lead Capture Endpoint',
-    spreadsheet: SPREADSHEET_TITLE,
+    version: 2,
     columns: HEADERS.length,
     timestamp: new Date().toISOString(),
   });
@@ -79,7 +88,7 @@ function doPost(e) {
     // 2. Validate required fields & enforce No Self-Drive policy
     var customerName = sanitizeCell(payload.customerName);
     var phone = normalizePhone(payload.phoneNumber);
-    var whatsapp = normalizePhone(payload.whatsappNumber);
+    var whatsapp = normalizePhone(payload.whatsappNumber) || phone;
     var pickup = sanitizeCell(payload.pickupLocation);
     var destination = sanitizeCell(payload.destination);
     var startDate = sanitizeCell(payload.journeyStartDate);
@@ -92,13 +101,8 @@ function doPost(e) {
     if (!isValidPhone(phone) || !isValidPhone(whatsapp)) {
       return jsonResponse({ success: false, message: 'Valid phone and WhatsApp numbers are required.' });
     }
-    if (!pickup || !destination || !startDate) {
-      return jsonResponse({
-        success: false,
-        message: 'Pickup location, destination, and starting date are required.',
-      });
-    }
-    if (returnDate && returnDate < startDate) {
+    // Trip details are optional: the website popup only asks for a name and number.
+    if (returnDate && startDate && returnDate < startDate) {
       return jsonResponse({
         success: false,
         message: 'Return date cannot be earlier than the starting date.',
@@ -203,10 +207,6 @@ function getOrCreateLeadsSheet() {
     throw new Error('No bound spreadsheet found and SPREADSHEET_ID Script Property is not set.');
   }
 
-  if (ss.getName() !== SPREADSHEET_TITLE) {
-    ss.rename(SPREADSHEET_TITLE);
-  }
-
   var sheet = ss.getSheetByName(SHEET_TAB_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_TAB_NAME);
@@ -235,7 +235,7 @@ function styleHeaderRow(sheet) {
     .setVerticalAlignment('middle');
   sheet.setFrozenRows(1);
   if (!sheet.getFilter()) {
-    sheet.getRange(1, 1, 1, HEADERS.length).createFilter();
+    sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).createFilter();
   }
 }
 
@@ -254,21 +254,43 @@ function findRecentDuplicate(sheet, phone, destination, startDate) {
     var rowId = String(row[0] || '');
     var rowPhone = normalizePhone(String(row[3] || ''));
     var rowDest = String(row[10] || '').trim().toLowerCase();
-    var rowStart = String(row[11] || '').trim();
+    var rowStart = toIsoDate(row[11], sheet);
 
     if (
       rowPhone === phone &&
       rowDest === destination.toLowerCase() &&
       rowStart === startDate
     ) {
-      var rawDate = String(row[1] || '').replace(' IST', '');
-      var parsedMs = Date.parse(rawDate);
-      if (!isNaN(parsedMs) && nowMs - parsedMs < tenMinMs) {
+      var savedMs = parseEnquiryDateMs(row[1]);
+      if (!isNaN(savedMs) && nowMs - savedMs < tenMinMs) {
         return { enquiryId: rowId };
       }
     }
   }
   return null;
+}
+
+/** Sheets converts 'yyyy-MM-dd' text into a Date cell, so convert it back before comparing. */
+function toIsoDate(val, sheet) {
+  if (val && typeof val.getTime === 'function') {
+    var tz = sheet.getParent().getSpreadsheetTimeZone();
+    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
+  }
+  return String(val || '').trim();
+}
+
+/** Enquiry Date is always written in IST, whatever time zone the script project uses. */
+function parseEnquiryDateMs(val) {
+  if (val && typeof val.getTime === 'function') return val.getTime();
+  try {
+    return Utilities.parseDate(
+      String(val || '').replace(' IST', ''),
+      'Asia/Kolkata',
+      'dd-MMM-yyyy hh:mm:ss a',
+    ).getTime();
+  } catch (err) {
+    return NaN;
+  }
 }
 
 function normalizePhone(val) {

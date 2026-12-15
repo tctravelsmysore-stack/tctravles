@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SITE_CONFIG, SOCIAL_AND_SEO_DEFAULTS } from '../config/siteConfig';
+import { SITE_CONFIG, SOCIAL_AND_SEO_DEFAULTS, canonicalUrl as getCanonicalUrl } from '../config/siteConfig';
 import { ROUTE_SEO } from '../data/seoMetadata';
 
 interface SeoHeadProps {
@@ -33,7 +33,7 @@ export function SeoHead({ path, customTitle, customDescription, schema }: SeoHea
   const meta = ROUTE_SEO[path] ?? ROUTE_SEO['/'];
   const title = customTitle || meta.title;
   const description = customDescription || meta.description;
-  const canonicalUrl = `${SITE_CONFIG.siteUrl}${meta.path === '/' ? '/' : meta.path}`;
+  const canonicalUrl = getCanonicalUrl(meta.path);
   const ogImageUrl = `${SITE_CONFIG.siteUrl}${SOCIAL_AND_SEO_DEFAULTS.ogImagePath}`;
 
   useEffect(() => {
@@ -49,10 +49,8 @@ export function SeoHead({ path, customTitle, customDescription, schema }: SeoHea
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImageUrl);
 
-    const existingScript = document.head.querySelector('script[data-tc-schema="true"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
+    // Prerendered pages can contain several schema blocks; leaving any behind would duplicate them.
+    document.head.querySelectorAll('script[data-tc-schema="true"]').forEach((el) => el.remove());
 
     if (schema) {
       const script = document.createElement('script');

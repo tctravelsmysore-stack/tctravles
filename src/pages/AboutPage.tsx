@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, MapPin, Users, Car, Compass, ArrowRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { PageHero } from '../components/PageHero';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { getLocalBusinessSchema } from '../data/seoMetadata';
 import { assetUrl } from '../utils/assets';
@@ -20,21 +21,12 @@ export function AboutPage() {
     <>
       <SeoHead path="/about" schema={getLocalBusinessSchema()} />
 
-      <section className="bg-[#32135B] text-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-            About TC Travels &bull; Mysuru, Karnataka
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">
-            {SITE_CONFIG.brandTagline}
-          </h1>
-          <p className="text-[#EFE8F8] text-base sm:text-lg leading-relaxed max-w-2xl">
-            {SITE_CONFIG.supportingTagline} Based in Mysuru, Karnataka, TC Travels provides
-            chauffeur-driven vehicle rentals, experienced drivers for customer-owned cars, and
-            customized South India tour packages.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Travel agency in Mysore, Karnataka" title="About TC Travels">
+        <p>
+          {SITE_CONFIG.supportingTagline} We provide cars, Tempo Travellers and buses with drivers,
+          drivers for your own car, and tour packages across South India.
+        </p>
+      </PageHero>
 
       <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-5">
@@ -59,7 +51,7 @@ export function AboutPage() {
           </p>
           <p className="text-slate-700 leading-relaxed">
             Depending on availability and group size, we coordinate vehicles from our own fleet and
-            verified partner operators. We never show placeholder pricing—every enquiry receives an
+            partner operators. We never show placeholder pricing—every enquiry receives an
             accurate, confirmed quotation before your trip begins.
           </p>
 
@@ -68,8 +60,8 @@ export function AboutPage() {
               <Car className="w-5 h-5 text-[#32135B] mb-2" />
               <h3 className="font-bold text-[#1F2937] text-sm">Chauffeur-Driven Fleet</h3>
               <p className="text-xs text-slate-600 mt-1">
-                Hatchbacks, Sedans, SUVs, Innova Crystas, Tempo Travellers, and 30/40/50-seater
-                buses with drivers.
+                Etios, Swift, Innova, Innova Crysta, Ertiga, Tavera, Tempo Traveller, Force Urbania,
+                and 20, 24 and 50 seater buses, all with drivers.
               </p>
             </div>
             <div className="bg-white rounded-xl border border-slate-200 p-4">
@@ -101,7 +93,7 @@ export function AboutPage() {
           <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-[16/10]">
             <img
               src={assetUrl('images/hero-mysore.webp')}
-              alt="TC Travels chauffeur-driven touring vehicle near Mysuru heritage avenue"
+              alt="White Innova Crysta on the road to Mysore Palace at sunset"
               width={1408}
               height={792}
               loading="lazy"

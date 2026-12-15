@@ -2,127 +2,181 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tctravelsmysore-stack.github.io/tctravles/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/about</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/vehicles</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/about/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/driver-services</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/vehicles/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/tour-packages</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/driver-services/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/custom-trip-planner</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/gallery</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/contact</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/tour-packages/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/privacy-policy</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/custom-trip-planner/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/gallery/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/contact/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/photo-credits/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/terms-and-conditions</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/privacy-policy/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/car-rental-in-mysore-with-driver</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/terms-and-conditions/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/car-rental-in-mysore-with-driver/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/innova-crysta-rental-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/innova-crysta-rental-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/tempo-traveller-rental-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/tempo-traveller-rental-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/bus-rental-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/bus-rental-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/driver-for-own-car-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/driver-for-own-car-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-coorg-cab</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-coorg-cab/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-ooty-taxi</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-ooty-taxi/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-bangalore-airport-cab</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-bangalore-airport-cab/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-temple-tour-packages</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-temple-tour-packages/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/honeymoon-packages-from-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/honeymoon-packages-from-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tctravelsmysore-stack.github.io/tctravles/karnataka-trekking-tours-from-mysore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/karnataka-trekking-tours-from-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/taxi-service-in-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-sightseeing-cab/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/outstation-cabs-from-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-bangalore-taxi/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-wayanad-cab/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-chikmagalur-taxi/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/mysore-to-tirupati-cab/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tctravelsmysore-stack.github.io/tctravles/wedding-car-rental-mysore/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

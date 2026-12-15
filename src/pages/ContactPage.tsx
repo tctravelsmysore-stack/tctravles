@@ -1,5 +1,6 @@
 import { Phone, MessageCircle, MapPin, Navigation, Clock, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { PageHero } from '../components/PageHero';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { getLocalBusinessSchema } from '../data/seoMetadata';
@@ -19,23 +20,12 @@ export function ContactPage() {
     <>
       <SeoHead path="/contact" schema={getLocalBusinessSchema()} />
 
-      <section className="bg-[#32135B] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-            Mysuru Booking &amp; Support Desk
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">
-            Contact TC Travels
-          </h1>
-          <p className="text-[#EFE8F8] max-w-2xl text-sm sm:text-base leading-relaxed">
-            Reach us for chauffeur-driven cars, Tempo Travellers, buses, acting drivers for your
-            own car, airport cabs, and customized tour packages from Mysuru.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Mysore, Karnataka" title="Contact TC Travels">
+        <p>Call, WhatsApp, or leave your number and we will call you back about your trip.</p>
+      </PageHero>
 
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
             <h2 className="font-display text-2xl font-bold text-[#32135B]">Direct Contact</h2>
 
@@ -145,18 +135,14 @@ export function ContactPage() {
                 <p className="font-semibold text-[#32135B] mb-1">
                   Service-Area Business in Mysuru, Karnataka
                 </p>
-                <p>
-                  Doorstep pickup is provided across Mysuru. If a customer-facing office address
-                  and verified Google Maps embed are added in <code>src/config/siteConfig.ts</code>,
-                  the interactive map will display here automatically.
-                </p>
+                <p>We pick you up from your home, hotel or station anywhere in Mysuru.</p>
               </div>
             )}
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <BookingEnquiryForm leadSource="Contact Page Two-Step Form" />
+        <div className="lg:col-span-7 order-1 lg:order-2">
+          <BookingEnquiryForm leadSource="Contact Page" />
         </div>
       </section>
     </>

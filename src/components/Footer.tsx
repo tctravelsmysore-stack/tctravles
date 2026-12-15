@@ -143,7 +143,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/bus-rental-mysore" className="hover:text-white transition-colors">
-                  Bus Rental Mysore (Mini to 50-Seater)
+                  Bus Rental Mysore (20 to 50 Seater)
                 </Link>
               </li>
               <li>
@@ -164,6 +164,16 @@ export function Footer() {
               <li>
                 <Link to="/mysore-to-bangalore-airport-cab" className="hover:text-white transition-colors">
                   Mysore to Bangalore Airport Cab
+                </Link>
+              </li>
+              <li>
+                <Link to="/taxi-service-in-mysore" className="hover:text-white transition-colors">
+                  Taxi Service in Mysore
+                </Link>
+              </li>
+              <li>
+                <Link to="/outstation-cabs-from-mysore" className="hover:text-white transition-colors">
+                  Outstation Cabs from Mysore
                 </Link>
               </li>
             </ul>
@@ -196,8 +206,8 @@ export function Footer() {
                 Enquiry Desk
               </p>
               <p className="text-xs text-slate-200 mb-3">
-                Submit an enquiry online first to receive your Enquiry ID, then continue on
-                WhatsApp for availability and a confirmed quote.
+                Leave your name and number and we will call you with vehicle options and a
+                quote.
               </p>
               <Link
                 to="/contact#enquiry-form"
@@ -207,6 +217,9 @@ export function Footer() {
               </Link>
             </div>
             <div className="flex flex-wrap gap-4 text-xs text-slate-300">
+              <Link to="/photo-credits" className="hover:text-white transition-colors">
+                Photo Credits
+              </Link>
               <Link to="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>

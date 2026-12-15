@@ -39,6 +39,38 @@ export function trackEvent(
   }
 }
 
+const ATTRIBUTION_KEY = 'tc_travels_attribution_v1';
+
+interface StoredAttribution {
+  landingPageUrl: string;
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+}
+
+/**
+ * Remembers the first page (and its UTM tags) of this visit. Without this, a visitor
+ * who arrives from an ad and then opens another page loses the ad's UTM tags.
+ */
+export function captureLandingAttribution(): StoredAttribution {
+  const params = new URLSearchParams(window.location.search);
+  const current: StoredAttribution = {
+    landingPageUrl: window.location.href,
+    utmSource: params.get('utm_source') || '',
+    utmMedium: params.get('utm_medium') || '',
+    utmCampaign: params.get('utm_campaign') || '',
+  };
+  try {
+    const stored = window.sessionStorage.getItem(ATTRIBUTION_KEY);
+    // A new tagged link replaces the earlier one; otherwise keep the first page.
+    if (stored && !current.utmSource) return JSON.parse(stored) as StoredAttribution;
+    window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(current));
+  } catch {
+    // Storage unavailable (private mode): fall back to the current page
+  }
+  return current;
+}
+
 export function getLeadAttribution() {
   if (typeof window === 'undefined') {
     return {
@@ -50,15 +82,8 @@ export function getLeadAttribution() {
     };
   }
 
-  const params = new URLSearchParams(window.location.search);
   const width = window.innerWidth;
   const deviceCategory = width < 640 ? 'mobile' : width < 1024 ? 'tablet' : 'desktop';
 
-  return {
-    landingPageUrl: window.location.href,
-    utmSource: params.get('utm_source') || '',
-    utmMedium: params.get('utm_medium') || '',
-    utmCampaign: params.get('utm_campaign') || '',
-    deviceCategory,
-  };
+  return { ...captureLandingAttribution(), deviceCategory };
 }

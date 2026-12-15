@@ -1,3 +1,4 @@
+import { photo } from '../utils/assets';
 import { Clock, Users, MapPin, Car, Check, MessageCircle } from 'lucide-react';
 import { TourPackageItem } from '../data/packages';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
@@ -23,7 +24,7 @@ export function PackageCard({ pkg, onSelectForEnquiry }: PackageCardProps) {
     <article className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col">
       <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
         <img
-          src={pkg.image}
+          {...photo(pkg.image, '(min-width: 1024px) 33vw, 100vw')}
           alt={pkg.imageAlt}
           width={1200}
           height={750}

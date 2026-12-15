@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { PageHero } from '../components/PageHero';
+import { assetUrl } from '../utils/assets';
 import { PackageCard } from '../components/PackageCard';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import {
@@ -32,28 +34,23 @@ export function TourPackagesPage() {
     <>
       <SeoHead path="/tour-packages" />
 
-      <section className="bg-[#32135B] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-              Chauffeur-Driven Tour Circuits from Mysuru
-            </p>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">Tour Packages</h1>
-            <p className="text-[#EFE8F8] text-sm sm:text-base leading-relaxed">
-              Explore Temple &amp; Spiritual Tours, Honeymoon Tours, Hill-Station &amp; Mountain
-              Trips, Trekking &amp; Adventure, and Family, Group &amp; Corporate Tours. Every package
-              includes a dedicated driver (no self-drive).
-            </p>
-          </div>
-          <Link
-            to="/custom-trip-planner"
-            className="inline-flex items-center gap-2 bg-[#D6AF62] hover:bg-[#c99e4c] text-[#1F2937] font-bold px-5 py-3 rounded-xl text-sm shrink-0 transition-colors"
-          >
-            <Sparkles className="w-4 h-4" />
-            Custom Trip Planner
-          </Link>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Private trips from Mysore with a driver"
+        title="Tour Packages from Mysore"
+        image={{ src: assetUrl('images/place-munnar.webp'), alt: 'Green tea gardens in Munnar' }}
+      >
+        <p>
+          Temple tours, honeymoon trips, hill stations, treks and group outings. Pick one you like and
+          we will shape it around your dates.
+        </p>
+        <Link
+          to="/custom-trip-planner"
+          className="inline-flex items-center gap-2 min-h-[48px] mt-5 rounded-xl bg-[#32135B] hover:bg-[#4C1D95] px-5 py-3 font-bold text-white transition-colors"
+        >
+          <Sparkles className="w-4 h-4" aria-hidden="true" />
+          Plan my own trip
+        </Link>
+      </PageHero>
 
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Category Tabs */}
@@ -109,10 +106,9 @@ export function TourPackagesPage() {
             leadSource="Tour Packages Page"
             heading={
               selectedPackage
-                ? `Enquire: ${selectedPackage.title}`
-                : 'Request a Tour Package Quote'
+                ? `Get a Quote: ${selectedPackage.title}`
+                : 'Get a Tour Package Quote'
             }
-            subheading="Itineraries, durations, and vehicle options are customized to your dates. Quotations are confirmed directly on WhatsApp."
           />
         </div>
       </section>

@@ -43,7 +43,7 @@ export function TermsPage() {
             </h2>
             <p>
               Depending on schedule and group size, vehicles are arranged from TC Travels or
-              verified partner fleet operators. Any applicable per-kilometre rate, minimum
+              partner fleet operators. Outstation trips are counted at 300 km per day. Any applicable per-kilometre rate, minimum
               kilometre rule, driver allowance, fuel, tolls, parking, interstate permit, taxes,
               night charges, or waiting charges are communicated clearly in your confirmed
               quotation before travel.

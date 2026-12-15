@@ -1,9 +1,11 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { AppRoutes } from './routes';
-import { ROUTE_SEO, getFaqSchema, getLocalBusinessSchema } from './data/seoMetadata';
+import { ROUTE_SEO, getFaqSchema, getLandingSchemas, getLocalBusinessSchema } from './data/seoMetadata';
 import { LANDING_PAGES } from './data/landingPages';
-import { SITE_CONFIG } from './config/siteConfig';
+
+/** Every public page. The build script uses this for prerendering and the sitemap. */
+export const ROUTE_PATHS = Object.keys(ROUTE_SEO);
 
 export function renderRoute(routePath: string, baseUrl = '/'): {
   appHtml: string;
@@ -27,30 +29,7 @@ export function renderRoute(routePath: string, baseUrl = '/'): {
   } else if (routePath === '/about' || routePath === '/contact') {
     schemas.push(getLocalBusinessSchema());
   } else if (landing) {
-    schemas.push(
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.siteUrl}/` },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: landing.breadcrumbLabel,
-            item: `${SITE_CONFIG.siteUrl}${landing.path}`,
-          },
-        ],
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: landing.faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer },
-        })),
-      },
-    );
+    schemas.push(...getLandingSchemas(landing));
   }
 
   return {

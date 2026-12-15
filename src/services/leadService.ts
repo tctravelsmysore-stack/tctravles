@@ -11,11 +11,6 @@ export interface ValidationErrors {
   phoneNumber?: string;
   whatsappNumber?: string;
   email?: string;
-  travelType?: string;
-  vehicleType?: string;
-  pickupLocation?: string;
-  destination?: string;
-  journeyStartDate?: string;
   returnDate?: string;
   passengers?: string;
 }
@@ -42,63 +37,35 @@ export function isValidPhoneNumber(raw: string): boolean {
   return digits.length >= 10 && digits.length <= 15;
 }
 
-export function validateStepOne(payload: Pick<LeadFormPayload, 'customerName' | 'phoneNumber' | 'travelType' | 'destination'>): ValidationErrors {
+/** Only name and mobile number are required, so customers can enquire in seconds. */
+export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors {
   const errors: ValidationErrors = {};
 
-  if (!payload.customerName || payload.customerName.trim().length < 2) {
-    errors.customerName = 'Please enter your name (at least 2 characters).';
+  if (payload.customerName.trim().length < 2) {
+    errors.customerName = 'Please enter your name.';
   }
 
-  if (!payload.phoneNumber || !isValidPhoneNumber(payload.phoneNumber)) {
+  if (!isValidPhoneNumber(payload.phoneNumber)) {
     errors.phoneNumber = 'Enter a valid 10-digit mobile number.';
   }
 
-  if (!payload.travelType || !payload.travelType.trim()) {
-    errors.travelType = 'Please choose a service.';
-  }
-
-  if (!payload.destination || payload.destination.trim().length < 2) {
-    errors.destination = 'Please enter your destination or route.';
-  }
-
-  return errors;
-}
-
-export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors {
-  const errors: ValidationErrors = {
-    ...validateStepOne(payload),
-  };
-
-  if (!payload.whatsappNumber || !isValidPhoneNumber(payload.whatsappNumber)) {
+  if (payload.whatsappNumber && !isValidPhoneNumber(payload.whatsappNumber)) {
     errors.whatsappNumber = 'Enter a valid WhatsApp number.';
   }
 
-  if (payload.email && payload.email.trim().length > 0) {
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email.trim());
-    if (!emailOk) {
-      errors.email = 'Please enter a valid email address or leave it blank.';
-    }
-  }
-
-  if (payload.serviceMode === 'vehicle_with_driver' && (!payload.vehicleType || !payload.vehicleType.trim())) {
-    errors.vehicleType = 'Please select a vehicle category.';
-  }
-
-  if (!payload.pickupLocation || payload.pickupLocation.trim().length < 2) {
-    errors.pickupLocation = 'Please enter your pickup location.';
-  }
-
-  if (!payload.journeyStartDate) {
-    errors.journeyStartDate = 'Please select your starting date.';
+  if (payload.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email.trim())) {
+    errors.email = 'Please enter a valid email address or leave it blank.';
   }
 
   if (payload.journeyStartDate && payload.returnDate && payload.returnDate < payload.journeyStartDate) {
     errors.returnDate = 'Return date cannot be earlier than the starting date.';
   }
 
-  const pax = Number(payload.passengers);
-  if (!payload.passengers || !Number.isInteger(pax) || pax < 1 || pax > 200) {
-    errors.passengers = 'Enter a valid passenger count (1–200).';
+  if (payload.passengers) {
+    const pax = Number(payload.passengers);
+    if (!Number.isInteger(pax) || pax < 1 || pax > 200) {
+      errors.passengers = 'Enter a passenger count between 1 and 200.';
+    }
   }
 
   return errors;
@@ -241,7 +208,7 @@ export async function submitLeadToGoogleSheets(
     return {
       success: false,
       message:
-        'Lead storage is not yet connected (VITE_GOOGLE_SCRIPT_URL is not configured). Your enquiry was NOT saved—please call or WhatsApp +91 9741422544 directly.',
+        'Our online enquiry form is temporarily unavailable. Please send these details on WhatsApp or call +91 9741422544.',
     };
   }
 
@@ -254,7 +221,7 @@ export async function submitLeadToGoogleSheets(
     enquiryDate,
     customerName: payload.customerName.trim(),
     phoneNumber: normalizePhoneNumber(payload.phoneNumber),
-    whatsappNumber: normalizePhoneNumber(payload.whatsappNumber),
+    whatsappNumber: normalizePhoneNumber(payload.whatsappNumber || payload.phoneNumber),
     email: payload.email.trim(),
     travelType: payload.travelType.trim(),
     vehicleType:
@@ -325,7 +292,7 @@ export async function submitLeadToGoogleSheets(
       success: true,
       enquiryId: confirmedId,
       enquiryDate: data.enquiryDate || enquiryDate,
-      message: `Enquiry ${confirmedId} saved! Continue on WhatsApp to confirm availability and receive your quotation.`,
+      message: 'We have your details and will contact you with availability and a quotation.',
     };
   } catch {
     return {

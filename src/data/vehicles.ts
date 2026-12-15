@@ -1,315 +1,174 @@
 import { assetUrl } from '../utils/assets';
 
-export interface ConfirmedFareBreakdown {
-  ratePerKm: string;
-  minKmPerDay: string;
-  driverAllowance: string;
-  fuelInclusion: string;
-  tollAndParking: string;
-  interstatePermit: string;
-  taxes: string;
-  nightCharges: string;
-  waitingCharges: string;
-  extraExpenses: string;
-}
-
-export type VehicleSectionGroup =
-  | 'Cars'
-  | 'SUV and MUV'
-  | 'Premium Vehicles'
-  | 'Tempo Travellers'
-  | 'Buses';
+export type VehicleSectionGroup = 'Cars' | 'Tempo Traveller and Urbania' | 'Buses';
 
 export interface VehicleCategoryItem {
   id: string;
   sectionGroup: VehicleSectionGroup;
   categoryName: string;
-  representativeModels: string;
-  fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)';
-  passengerCapacityExclDriver: string;
-  acOption: string;
-  luggageCapacity: string;
-  suitableTravelPurpose: string;
-  driverPolicy: 'Professional Driver Included (No Self-Drive)';
-  availabilityStatus: string;
-  image: string;
-  imageAlt: string;
-  /**
-   * Keep null until the business owner supplies confirmed tariffs.
-   * When populated, VehicleCard displays the complete transparent fare breakdown.
-   */
-  confirmedFareBreakdown: ConfirmedFareBreakdown | null;
+  /** Seating as given by the business owner. */
+  seats: string;
+  /** Starting rates in rupees, confirmed by the owner. Toll, parking and permits are extra. */
+  ratePerKm: number;
+  driverPerDay: number;
+  /** Rough guide only. */
+  luggage: string;
+  suitableFor: string;
   description: string;
+  /** Null until there is a photo of this exact model; a neutral panel is shown instead. */
+  image: string | null;
+  imageAlt: string;
 }
 
 export const VEHICLE_SECTION_GROUPS: VehicleSectionGroup[] = [
   'Cars',
-  'SUV and MUV',
-  'Premium Vehicles',
-  'Tempo Travellers',
+  'Tempo Traveller and Urbania',
   'Buses',
 ];
 
+/** The complete fleet. Only vehicles TC Travels actually offers belong here. */
 export const VEHICLE_CATEGORIES: VehicleCategoryItem[] = [
-  // Cars
   {
-    id: 'hatchback',
+    id: 'etios',
     sectionGroup: 'Cars',
-    categoryName: 'Hatchback',
-    representativeModels: 'Swift / i20 / Baleno Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: 'Up to 4 Passengers (excl. driver)',
-    acOption: 'AC Available',
-    luggageCapacity: 'Confirmed on Enquiry (compact boot)',
-    suitableTravelPurpose: 'Mysuru local sightseeing, city travel & short day trips',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-hatchback.webp'),
-    imageAlt: 'Compact AC hatchback car category for chauffeur-driven travel in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Practical, comfortable AC hatchbacks with a dedicated driver for Mysuru city sightseeing and short regional visits.',
+    categoryName: 'Etios',
+    seats: '4 Seater',
+    ratePerKm: 13,
+    driverPerDay: 350,
+    luggage: '2 to 3 suitcases',
+    suitableFor: 'Airport drops, outstation trips',
+    description: 'A comfortable sedan for small families and business travel.',
+    image: assetUrl('images/fleet-etios.webp'),
+    imageAlt: 'White Toyota Etios, a 4 seater car for hire with driver in Mysore',
   },
   {
-    id: 'sedan',
+    id: 'swift',
     sectionGroup: 'Cars',
-    categoryName: 'Sedan',
-    representativeModels: 'Dzire / Etios / City Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: 'Up to 4 Passengers (excl. driver)',
-    acOption: 'AC Available',
-    luggageCapacity: 'Confirmed on Enquiry (sedan boot space)',
-    suitableTravelPurpose: 'Mysore to Bangalore Airport (BLR), corporate & outstation trips',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-sedan.webp'),
-    imageAlt: 'Chauffeur-driven AC sedan taxi category for Mysuru airport and outstation travel',
-    confirmedFareBreakdown: null,
-    description:
-      'Smooth highway ride with generous luggage boot space—suited for Kempegowda Airport transfers and small family trips.',
+    categoryName: 'Swift',
+    seats: '4 Seater',
+    ratePerKm: 12,
+    driverPerDay: 350,
+    luggage: '1 to 2 small suitcases',
+    suitableFor: 'City travel, short day trips',
+    description: 'A compact car that is easy to take around Mysore city.',
+    image: assetUrl('images/fleet-swift.webp'),
+    imageAlt: 'White Swift, a 4 seater car for hire with driver in Mysore',
   },
-
-  // SUV and MUV
-  {
-    id: 'suv',
-    sectionGroup: 'SUV and MUV',
-    categoryName: 'SUV',
-    representativeModels: 'XUV700 / Scorpio / Safari Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '6 to 7 Passengers (excl. driver, model dependent)',
-    acOption: 'Full AC / Multi-Zone Climate',
-    luggageCapacity: 'Confirmed on Enquiry (roof carrier on request)',
-    suitableTravelPurpose: 'Coorg, Ooty, Wayanad ghat roads & family outstation tours',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-suv.webp'),
-    imageAlt: 'Chauffeur-driven SUV vehicle category for Coorg and Ooty hill drives from Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'High ground clearance and comfortable suspension suited for Western Ghats hill drives and family road journeys.',
-  },
-  {
-    id: 'muv',
-    sectionGroup: 'SUV and MUV',
-    categoryName: 'MUV',
-    representativeModels: 'Ertiga / Rumion Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '6 to 7 Passengers (excl. driver, model dependent)',
-    acOption: 'AC Available',
-    luggageCapacity: 'Confirmed on Enquiry',
-    suitableTravelPurpose: 'Family vacations, temple circuits & multi-day South India tours',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-muv.webp'),
-    imageAlt: 'Chauffeur-driven MUV family car category available from TC Travels Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Versatile 3-row family touring vehicles driven by experienced chauffeurs for comfortable multi-day travel.',
-  },
-
-  // Premium Vehicles
   {
     id: 'innova',
-    sectionGroup: 'Premium Vehicles',
+    sectionGroup: 'Cars',
     categoryName: 'Innova',
-    representativeModels: 'Toyota Innova Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '6 or 7 Passengers (excl. driver)',
-    acOption: 'Dual-Row AC',
-    luggageCapacity: 'Confirmed on Enquiry (roof carrier option on request)',
-    suitableTravelPurpose: 'Long-distance family tours, pilgrimage circuits & airport pickups',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
+    seats: '7 Seater',
+    ratePerKm: 19,
+    driverPerDay: 450,
+    luggage: '3 to 4 suitcases, fewer when all 7 seats are used',
+    suitableFor: 'Family tours, temple trips',
+    description: 'A roomy family car that is well suited to long drives.',
     image: assetUrl('images/fleet-innova.webp'),
-    imageAlt: 'Chauffeur-driven Toyota Innova touring MPV category in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Trusted long-distance touring MPV offering balanced legroom, smooth suspension, and a seasoned highway driver.',
+    imageAlt: 'Silver Toyota Innova 7 seater for hire with driver in Mysore',
   },
   {
     id: 'innova-crysta',
-    sectionGroup: 'Premium Vehicles',
+    sectionGroup: 'Cars',
     categoryName: 'Innova Crysta',
-    representativeModels: 'Toyota Innova Crysta Class (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '6 or 7 Passengers (excl. driver)',
-    acOption: 'Automatic Dual-Zone AC',
-    luggageCapacity: 'Confirmed on Enquiry',
-    suitableTravelPurpose: 'Executive travel, premium family tours & multi-state itineraries',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/hero-mysore.webp'),
-    imageAlt: 'Premium Innova Crysta chauffeur-driven MPV near Mysuru heritage avenue',
-    confirmedFareBreakdown: null,
-    description:
-      'Premium captain-seat cabin, quiet highway cruising, and spacious legroom for executive guests and family holidays.',
+    seats: '7 Seater',
+    ratePerKm: 19,
+    driverPerDay: 450,
+    luggage: '3 to 4 suitcases, fewer when all 7 seats are used',
+    suitableFor: 'Family holidays, weddings, business travel',
+    description: 'More comfort and legroom for long trips and special occasions.',
+    image: assetUrl('images/fleet-innova-crysta.webp'),
+    imageAlt: 'White Innova Crysta 7 seater for hire with driver in Mysore',
   },
   {
-    id: 'luxury-vehicles',
-    sectionGroup: 'Premium Vehicles',
-    categoryName: 'Luxury Vehicles',
-    representativeModels: 'Executive & Luxury Sedans / SUVs (partner-arranged on enquiry)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '4 to 6 Passengers (excl. driver, model dependent)',
-    acOption: 'Multi-Zone Climate Control',
-    luggageCapacity: 'Confirmed on Enquiry',
-    suitableTravelPurpose: 'VIP airport transfers, weddings, corporate protocol & luxury tours',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-luxury.webp'),
-    imageAlt: 'Luxury chauffeur-driven executive car category available on enquiry in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Curated executive and luxury vehicles arranged with uniformed chauffeurs for weddings, VIP delegates, and private events.',
+    id: 'ertiga',
+    sectionGroup: 'Cars',
+    categoryName: 'Ertiga',
+    seats: '7 Seater',
+    ratePerKm: 16,
+    driverPerDay: 400,
+    luggage: 'Small bags when all 7 seats are used',
+    suitableFor: 'Families, weekend trips',
+    description: 'A practical three-row car for families travelling together.',
+    image: assetUrl('images/fleet-ertiga.webp'),
+    imageAlt: 'Silver Ertiga 7 seater for hire with driver in Mysore',
   },
-
-  // Tempo Travellers
   {
-    id: '12-seater-tempo',
-    sectionGroup: 'Tempo Travellers',
-    categoryName: '12-Seater Tempo Traveller',
-    representativeModels: '12-Seater Pushback Tempo Traveller (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '12 Passengers (excl. driver)',
-    acOption: 'AC / Non-AC Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (rear / carrier storage)',
-    suitableTravelPurpose: 'Joint family holidays, Coorg/Ooty trips & trekking groups',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
+    id: 'tavera',
+    sectionGroup: 'Cars',
+    categoryName: 'Tavera',
+    seats: '7 Seater',
+    ratePerKm: 16,
+    driverPerDay: 400,
+    luggage: 'Small bags when all 7 seats are used',
+    suitableFor: 'Group trips, outstation travel',
+    description: 'A simple, spacious vehicle for family and group trips.',
+    image: assetUrl('images/fleet-tavera.webp'),
+    imageAlt: 'White Tavera 7 seater for hire with driver in Mysore',
+  },
+  {
+    id: 'tempo-traveller',
+    sectionGroup: 'Tempo Traveller and Urbania',
+    categoryName: 'Tempo Traveller',
+    seats: '13 Seater',
+    ratePerKm: 22,
+    driverPerDay: 500,
+    luggage: 'About 1 bag each',
+    suitableFor: 'Joint families, group tours',
+    description: 'Keeps the whole group together in one vehicle.',
     image: assetUrl('images/fleet-tempo.webp'),
-    imageAlt: '12-seater chauffeur-driven Tempo Traveller for group tours from Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Comfortable group travel for up to twelve passengers with pushback seating and dedicated luggage arrangement.',
+    imageAlt: 'White 13 seater Tempo Traveller for hire in Mysore',
   },
   {
-    id: '17-seater-tempo',
-    sectionGroup: 'Tempo Travellers',
-    categoryName: '17-Seater Tempo Traveller',
-    representativeModels: '17-Seater Executive Tempo Traveller (illustrative)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '17 Passengers (excl. driver)',
-    acOption: 'AC / Non-AC Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (dedicated luggage compartment)',
-    suitableTravelPurpose: 'Wedding parties, college outings, temple tours & team retreats',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-tempo.webp'),
-    imageAlt: '17-seater Tempo Traveller with driver for Mysuru outstation group tours',
-    confirmedFareBreakdown: null,
-    description:
-      'Balanced seating capacity for mid-sized family reunions, wedding guest shuttles, and corporate team getaways.',
+    id: 'force-urbania',
+    sectionGroup: 'Tempo Traveller and Urbania',
+    categoryName: 'Force Urbania',
+    seats: '10, 13 or 17 Seater',
+    ratePerKm: 25,
+    driverPerDay: 550,
+    luggage: 'About 1 bag each',
+    suitableFor: 'Group holidays, weddings, corporate travel',
+    description: 'A modern van in three sizes. Tell us how many people are travelling.',
+    image: assetUrl('images/fleet-urbania.webp'),
+    imageAlt: 'White Force Urbania van for hire with driver in Mysore',
   },
   {
-    id: '20-seater-tempo',
-    sectionGroup: 'Tempo Travellers',
-    categoryName: '20-Seater Tempo Traveller',
-    representativeModels: '20-Seater Traveller Coach (partner-arranged / fleet)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '20 Passengers (excl. driver)',
-    acOption: 'AC / Non-AC Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (large luggage bay)',
-    suitableTravelPurpose: 'Large family groups, Tirupati/South India pilgrimages & tours',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-tempo.webp'),
-    imageAlt: '20-seater Tempo Traveller group vehicle with driver in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Keep twenty travellers together in one coordinated chauffeur-driven coach without splitting into multiple cabs.',
-  },
-
-  // Buses
-  {
-    id: 'mini-bus',
+    id: 'bus-20',
     sectionGroup: 'Buses',
-    categoryName: 'Mini Bus',
-    representativeModels: '21 to 27 Seater Mini Coach (partner-arranged / fleet)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '21 to 27 Passengers (excl. crew, variant based)',
-    acOption: 'AC / Non-AC Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (boot & overhead racks)',
-    suitableTravelPurpose: 'Corporate outings, school/college excursions & wedding transport',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-bus.webp'),
-    imageAlt: 'Chauffeur-driven tourist mini bus category in Mysuru Karnataka',
-    confirmedFareBreakdown: null,
-    description:
-      'Coach-style mini buses operated by licensed heavy-vehicle crew for Mysuru event shuttles and Karnataka tours.',
+    categoryName: 'Bus (20 Seater)',
+    seats: '20 Seater',
+    ratePerKm: 28,
+    driverPerDay: 600,
+    luggage: 'About 1 bag each',
+    suitableFor: 'Family functions, small groups',
+    description: 'A small bus for groups that are too large for a van.',
+    image: assetUrl('images/fleet-bus-20.webp'),
+    imageAlt: 'Tourist bus for hire in Mysore',
   },
   {
-    id: '30-seater-bus',
+    id: 'bus-24',
     sectionGroup: 'Buses',
-    categoryName: '30-Seater Bus',
-    representativeModels: '30-Seater Tourist Bus (partner-arranged / fleet)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '30 Passengers (excl. crew)',
-    acOption: 'AC / Non-AC Coach Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (under-floor luggage bay)',
-    suitableTravelPurpose: 'Corporate offsites, educational tours & multi-day pilgrimages',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-bus.webp'),
-    imageAlt: '30-seater chauffeur-driven tourist bus hire in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Spacious 30-seater coach suited for comfortable highway travel, reclining seats, and group luggage storage.',
+    categoryName: 'Bus (24 Seater)',
+    seats: '24 Seater',
+    ratePerKm: 32,
+    driverPerDay: 650,
+    luggage: 'About 1 bag each',
+    suitableFor: 'Office outings, temple tours',
+    description: 'A mid-size bus for office, college and pilgrimage groups.',
+    image: assetUrl('images/fleet-bus-24.webp'),
+    imageAlt: 'Tourist bus for group tours from Mysore',
   },
   {
-    id: '40-seater-bus',
+    id: 'bus-50',
     sectionGroup: 'Buses',
-    categoryName: '40-Seater Bus',
-    representativeModels: '40-Seater Deluxe / Luxury Bus (partner-arranged / fleet)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '40 Passengers (excl. crew)',
-    acOption: 'AC / Non-AC Coach Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (full under-body bay)',
-    suitableTravelPurpose: 'Large wedding contingents, institutional trips & conferences',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-bus.webp'),
-    imageAlt: '40-seater tourist bus booking with crew in Mysuru',
-    confirmedFareBreakdown: null,
-    description:
-      'Coordinated 40-seater bus hire with experienced highway crew for weddings, institutions, and large group circuits.',
-  },
-  {
-    id: '50-seater-bus',
-    sectionGroup: 'Buses',
-    categoryName: '50-Seater Bus',
-    representativeModels: '50-Seater Tourist Coach (partner-arranged / fleet)',
-    fleetArrangement: 'TC Travels / Verified Partner Fleet (Confirmed on Enquiry)',
-    passengerCapacityExclDriver: '50 Passengers (excl. crew)',
-    acOption: 'AC / Non-AC Coach Options (Confirm on Enquiry)',
-    luggageCapacity: 'Confirmed on Enquiry (high-volume under-floor bay)',
-    suitableTravelPurpose: 'Convention delegates, university trips & mega group events',
-    driverPolicy: 'Professional Driver Included (No Self-Drive)',
-    availabilityStatus: 'Availability on Enquiry',
-    image: assetUrl('images/fleet-bus.webp'),
-    imageAlt: '50-seater coach bus rental with driver in Mysuru Karnataka',
-    confirmedFareBreakdown: null,
-    description:
-      'Full-scale 50-seater tourist coach arranged with certified commercial crew for large events and multi-day tours.',
+    categoryName: 'Bus (50 Seater)',
+    seats: '50 Seater',
+    ratePerKm: 52,
+    driverPerDay: 900,
+    luggage: 'About 1 bag each',
+    suitableFor: 'Weddings, college trips, large groups',
+    description: 'A full-size bus for weddings, colleges and big group tours.',
+    image: assetUrl('images/fleet-bus-50.webp'),
+    imageAlt: '50 seater bus for wedding and college trips from Mysore',
   },
 ];

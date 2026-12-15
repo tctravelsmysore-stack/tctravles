@@ -48,7 +48,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '1 Day (Customizable)',
     idealGroupSize: '2 – 20+ Travellers',
     pickupLocation: 'Mysuru City / Railway Station / Hotel',
-    availableVehicles: 'Hatchback, Sedan, Innova Crysta, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Swift, Etios, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Chamundeshwari Temple Darshan',
       'Srirangapatna Ranganathaswamy Temple',
@@ -56,8 +56,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Dedicated Driver (No Self-Drive)',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'Mysuru heritage architecture and temple tour route with TC Travels',
+    image: assetUrl('images/place-chamundi.webp'),
+    imageAlt: 'Temple tower and gardens in Mysore',
     featured: true,
   },
   {
@@ -70,7 +70,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 – 5 Days (Customizable)',
     idealGroupSize: 'Families & Pilgrimage Groups',
     pickupLocation: 'Mysuru / Bengaluru',
-    availableVehicles: 'Sedan, MUV, Innova Crysta, Tempo Traveller, Tourist Bus',
+    availableVehicles: 'Etios, Ertiga, Innova Crysta, Tempo Traveller, Force Urbania, 20, 24 or 50 seater bus',
     highlights: [
       'Belur & Halebidu Temples',
       'Sringeri & Horanadu Circuit',
@@ -78,8 +78,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Doorstep Pickup & Drop',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'Karnataka temple tour transport service from Mysuru',
+    image: assetUrl('images/place-belur.webp'),
+    imageAlt: 'Chennakeshava Temple at Belur',
   },
   {
     id: 'south-india-temple-tour',
@@ -91,7 +91,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '5 – 10 Days (Customizable)',
     idealGroupSize: '4 – 50 Travellers',
     pickupLocation: 'Mysuru / Mysuru Region',
-    availableVehicles: 'Innova, Innova Crysta, 12/17/20-Seater Tempo, 30/40/50-Seater Bus',
+    availableVehicles: 'Innova, Innova Crysta, Tempo Traveller, Force Urbania, 20, 24 or 50 seater bus',
     highlights: [
       'Multi-State Pilgrimage Route',
       'Coordinated Group Vehicles',
@@ -99,8 +99,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Flexible Custom Stops',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'South India pilgrimage temple circuit from Mysuru',
+    image: assetUrl('images/place-tirupati.webp'),
+    imageAlt: 'Tirumala Venkateswara temple entrance',
   },
   {
     id: 'tirupati-tour',
@@ -112,7 +112,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: '2 – 20+ Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, Tempo Traveller, Mini Bus',
+    availableVehicles: 'Etios, Innova Crysta, Tempo Traveller, Force Urbania, 20 or 24 seater bus',
     highlights: [
       'Direct Mysuru–Tirupati Transfer',
       'Padmavathi Temple Access',
@@ -120,8 +120,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Professional Highway Chauffeur',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'Mysuru to Tirupati chauffeur-driven pilgrimage vehicle service',
+    image: assetUrl('images/place-tirupati.webp'),
+    imageAlt: 'Tirumala Venkateswara temple entrance',
   },
   {
     id: 'dharmasthala-kukke-tour',
@@ -131,9 +131,9 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     description:
       'Comfortable ghat-route pilgrimage travel from Mysuru to Kukke Subramanya and Dharmasthala.',
     duration: '2 Days (Customizable)',
-    idealGroupSize: '2 – 30 Travellers',
+    idealGroupSize: '2 – 24 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, MUV, Innova, Innova Crysta, Tempo Traveller, Mini Bus',
+    availableVehicles: 'Etios, Ertiga, Innova, Innova Crysta, Tempo Traveller, Force Urbania, 20 or 24 seater bus',
     highlights: [
       'Kukke Subramanya Darshan Transit',
       'Sri Kshetra Dharmasthala Transit',
@@ -141,8 +141,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Custom Family Pacing',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'Dharmasthala and Kukke Subramanya temple trip from Mysuru',
+    image: assetUrl('images/place-belur.webp'),
+    imageAlt: 'Chennakeshava Temple at Belur',
   },
 
   // 2. Honeymoon Tours
@@ -156,7 +156,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 Days / 2 Nights (Customizable)',
     idealGroupSize: 'Couples (Private Car with Driver)',
     pickupLocation: 'Mysuru City / Airport / Station',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, Luxury Sedan',
+    availableVehicles: 'Etios, Innova Crysta',
     highlights: [
       'Raja’s Seat & Abbey Falls Route',
       'Mandalpatti Approach Transfers',
@@ -164,8 +164,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Flexible Resort Pickup & Drop',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Misty Coorg hills for private honeymoon travel from Mysuru',
+    image: assetUrl('images/place-coorg.webp'),
+    imageAlt: 'Abbey Falls near Madikeri in Coorg',
     featured: true,
   },
   {
@@ -178,7 +178,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 – 4 Days (Customizable)',
     idealGroupSize: 'Couples (Private Car with Driver)',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, Luxury Sedan',
+    availableVehicles: 'Etios, Innova Crysta',
     highlights: [
       'Bandipur Forest Transit',
       'Coonoor Tea Valley Drives',
@@ -186,8 +186,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Private Chauffeur Throughout',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Ooty and Coonoor tea plantations for honeymoon trips from Mysuru',
+    image: assetUrl('images/place-ooty.webp'),
+    imageAlt: 'Rows of tea bushes near Ooty in the Nilgiris',
   },
   {
     id: 'munnar-honeymoon',
@@ -199,7 +199,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '4 – 5 Days (Customizable)',
     idealGroupSize: 'Couples (Private Car with Driver)',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, Innova, Innova Crysta',
+    availableVehicles: 'Etios, Innova, Innova Crysta',
     highlights: [
       'Top Station & Mattupetty Drives',
       'Tea Estate Scenic Routes',
@@ -207,8 +207,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Unhurried Sightseeing Schedule',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Munnar rolling tea estates for Kerala honeymoon road trips',
+    image: assetUrl('images/place-munnar.webp'),
+    imageAlt: 'Green tea gardens in Munnar',
   },
   {
     id: 'wayanad-honeymoon',
@@ -220,7 +220,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: 'Couples (Private Car with Driver)',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Hatchback, Sedan, SUV, Innova Crysta',
+    availableVehicles: 'Swift, Etios, Innova Crysta',
     highlights: [
       'Banasura Sagar & Pookode Lake',
       'Lakkidi Ghat Viewpoint',
@@ -228,8 +228,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Private Chauffeur Service',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Wayanad green hills for romantic weekend trips from Mysuru',
+    image: assetUrl('images/place-wayanad.webp'),
+    imageAlt: 'Tea plantation in the Wayanad hills',
   },
   {
     id: 'kerala-honeymoon',
@@ -241,7 +241,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '5 – 7 Days (Customizable)',
     idealGroupSize: 'Couples (Private Car with Driver)',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, Innova, Innova Crysta',
+    availableVehicles: 'Etios, Innova, Innova Crysta',
     highlights: [
       'Munnar Tea & Misty Hills',
       'Thekkady Scenic Transit',
@@ -249,8 +249,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Single Dedicated Chauffeur',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Scenic Kerala valleys for private honeymoon road journeys',
+    image: assetUrl('images/place-munnar.webp'),
+    imageAlt: 'Green tea gardens in Munnar',
   },
 
   // 3. Hill-Station and Mountain Trips
@@ -264,7 +264,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: '2 – 20+ Travellers',
     pickupLocation: 'Mysuru City / Railway Station',
-    availableVehicles: 'Sedan, SUV, MUV, Innova Crysta, Tempo Traveller',
+    availableVehicles: 'Etios, Ertiga, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Abbey Falls & Raja’s Seat',
       'Kushalnagar Golden Temple',
@@ -272,8 +272,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Chauffeur-Driven Comfort',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Coorg coffee plantations accessible with TC Travels Mysuru',
+    image: assetUrl('images/place-coorg.webp'),
+    imageAlt: 'Abbey Falls near Madikeri in Coorg',
     featured: true,
   },
   {
@@ -284,9 +284,9 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     description:
       'Classic Nilgiri hill getaway from Mysuru via Bandipur with drivers skilled on hairpin ghats.',
     duration: '2 – 4 Days (Customizable)',
-    idealGroupSize: '2 – 30 Travellers',
+    idealGroupSize: '2 – 24 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, Tempo Traveller, Mini Bus',
+    availableVehicles: 'Etios, Innova Crysta, Tempo Traveller, Force Urbania, 20 or 24 seater bus',
     highlights: [
       'Bandipur & Mudumalai Transit',
       'Doddabetta & Botanical Gardens',
@@ -294,8 +294,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Hill-Experienced Driver Included',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Ooty Nilgiri hills accessible by taxi from Mysuru',
+    image: assetUrl('images/place-ooty.webp'),
+    imageAlt: 'Rows of tea bushes near Ooty in the Nilgiris',
   },
   {
     id: 'hill-chikmagalur',
@@ -307,7 +307,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: '2 – 20 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Etios, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Mullayanagiri Approach',
       'Baba Budangiri Range',
@@ -315,8 +315,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Dedicated Outstation Driver',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Chikmagalur green mountain ridges from Mysuru',
+    image: assetUrl('images/place-chikmagalur.webp'),
+    imageAlt: 'Mullayanagiri hills in Chikmagalur',
   },
   {
     id: 'hill-munnar',
@@ -328,7 +328,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 – 5 Days (Customizable)',
     idealGroupSize: '2 – 17 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, Innova, Innova Crysta, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Etios, Innova, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Eravikulam & Top Station Views',
       'Kundala & Mattupetty Routes',
@@ -336,8 +336,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Experienced Long-Route Driver',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Munnar mountain tea gardens accessible from Mysuru',
+    image: assetUrl('images/place-munnar.webp'),
+    imageAlt: 'Green tea gardens in Munnar',
   },
   {
     id: 'hill-wayanad',
@@ -349,7 +349,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: '2 – 20 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Hatchback, Sedan, SUV, MUV, Innova Crysta, Tempo Traveller',
+    availableVehicles: 'Swift, Etios, Ertiga, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Edakkal Caves & Chembra Base',
       'Banasura Sagar Dam',
@@ -357,8 +357,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Driver Included (No Self-Drive)',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Wayanad forest road and hill trip from Mysuru',
+    image: assetUrl('images/place-wayanad.webp'),
+    imageAlt: 'Tea plantation in the Wayanad hills',
   },
   {
     id: 'hill-kodaikanal',
@@ -370,7 +370,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 – 5 Days (Customizable)',
     idealGroupSize: '4 – 20 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Sedan, SUV, Innova Crysta, Tempo Traveller',
+    availableVehicles: 'Etios, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Coaker’s Walk & Pillar Rocks',
       'Kodai Lake & Pine Forest',
@@ -378,8 +378,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Flexible Custom Dates',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Kodaikanal hills accessible with Mysuru outstation vehicles',
+    image: assetUrl('images/place-kodaikanal.webp'),
+    imageAlt: 'Night view from Vattakanal, Kodaikanal',
   },
 
   // 4. Trekking and Adventure
@@ -393,7 +393,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 Days (Customizable)',
     idealGroupSize: '4 – 20 Trekkers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'SUV, MUV, Innova, 12/17/20-Seater Tempo Traveller',
+    availableVehicles: 'Ertiga, Innova, Tempo Traveller, Force Urbania',
     highlights: [
       'Early Morning Trail Drops',
       'Backpack & Gear Capacity',
@@ -401,8 +401,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Driver Stays Ready at Base',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Coorg Western Ghats ridge trekking transport from Mysuru',
+    image: assetUrl('images/place-tadiandamol.webp'),
+    imageAlt: 'View from the top of Tadiandamol in Coorg',
     featured: true,
   },
   {
@@ -415,7 +415,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days (Customizable)',
     idealGroupSize: '4 – 20 Trekkers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'SUV, Innova, 12/17/20-Seater Tempo Traveller',
+    availableVehicles: 'Ertiga, Innova, Tempo Traveller, Force Urbania',
     highlights: [
       'Overnight Departure Options',
       'Homestay / Base Transfers',
@@ -423,8 +423,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Group Seating Together',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Kudremukh shola grassland trails in Karnataka',
+    image: assetUrl('images/place-kudremukh.webp'),
+    imageAlt: 'Grassy Kudremukh hills in the Western Ghats',
   },
   {
     id: 'trek-tadiandamol',
@@ -436,7 +436,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '1 – 2 Days (Customizable)',
     idealGroupSize: '4 – 17 Trekkers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'SUV, MUV, Innova Crysta, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Ertiga, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Nalknad Palace Base Drop',
       'Weekend-Friendly Schedule',
@@ -444,8 +444,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Driver Included Throughout',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Tadiandamol peak trekking transport from Mysuru',
+    image: assetUrl('images/place-tadiandamol.webp'),
+    imageAlt: 'View from the top of Tadiandamol in Coorg',
   },
   {
     id: 'trek-skandagiri',
@@ -457,7 +457,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '1 Day / Overnight Drive',
     idealGroupSize: '4 – 20 Trekkers',
     pickupLocation: 'Mysuru / Bengaluru',
-    availableVehicles: 'Sedan, SUV, Innova, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Etios, Innova, Tempo Traveller, Force Urbania',
     highlights: [
       'Punctual Night Pickups',
       'Safe Highway Chauffeur',
@@ -465,8 +465,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Group Vehicle Options',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Skandagiri sunrise trek transport service',
+    image: assetUrl('images/place-chikmagalur.webp'),
+    imageAlt: 'Mullayanagiri hills in Chikmagalur',
   },
   {
     id: 'trek-adventure-camping',
@@ -476,9 +476,9 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     description:
       'Chauffeur-driven group transport for outdoor camping, river trips, and Western Ghats adventure camps.',
     duration: '2 – 3 Days (Customizable)',
-    idealGroupSize: '6 – 40 Travellers',
+    idealGroupSize: '6 – 24 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'SUV, Tempo Traveller, Mini Bus, 30/40-Seater Bus',
+    availableVehicles: 'Tempo Traveller, Force Urbania, 20 or 24 seater bus',
     highlights: [
       'Camp & Rafting Site Transfers',
       'Space for Outdoor Gear',
@@ -486,8 +486,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Flexible Custom Stops',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Western Ghats adventure and camping transport from Mysuru',
+    image: assetUrl('images/place-kudremukh.webp'),
+    imageAlt: 'Grassy Kudremukh hills in the Western Ghats',
   },
 
   // 5. Family, Group and Corporate Tours
@@ -501,7 +501,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 6 Days (Customizable)',
     idealGroupSize: '4 – 20 Family Members',
     pickupLocation: 'Mysuru Doorstep Pickup',
-    availableVehicles: 'MUV, Innova, Innova Crysta, 12/17-Seater Tempo Traveller',
+    availableVehicles: 'Ertiga, Innova, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Senior & Child Friendly Pace',
       'Doorstep Pickup in Mysuru',
@@ -509,8 +509,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Professional Driver Included',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/fleet-innova.webp'),
-    imageAlt: 'Family holiday vehicle tour from Mysuru with TC Travels',
+    image: assetUrl('images/fleet-innova-crysta.webp'),
+    imageAlt: 'White Toyota Innova Crysta, 7 seater with driver',
     featured: true,
   },
   {
@@ -523,7 +523,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '2 – 3 Days',
     idealGroupSize: '2 – 17 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'Hatchback, Sedan, SUV, Innova Crysta, Tempo Traveller',
+    availableVehicles: 'Swift, Etios, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Short Drive Radius from Mysuru',
       'Early Morning Departures',
@@ -531,8 +531,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Chauffeur-Driven Fleet',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Weekend getaway drive from Mysuru',
+    image: assetUrl('images/place-wayanad.webp'),
+    imageAlt: 'Tea plantation in the Wayanad hills',
   },
   {
     id: 'group-tours',
@@ -540,11 +540,11 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     category: 'Family, Group and Corporate Tours',
     destination: 'Karnataka, Kerala & Tamil Nadu Circuits',
     description:
-      'Unified Tempo Traveller and 30/40/50-seater coach transport for large associations and family reunions.',
+      'One plan and one contact for large groups, with a Tempo Traveller, Force Urbania or a 20, 24 or 50 seater bus.',
     duration: '2 – 8 Days (Customizable)',
     idealGroupSize: '12 – 50 Travellers',
     pickupLocation: 'Mysuru City',
-    availableVehicles: '12/17/20-Seater Tempo Traveller, Mini Bus, 30/40/50-Seater Bus',
+    availableVehicles: 'Tempo Traveller, Force Urbania, 20, 24 or 50 seater bus',
     highlights: [
       'Coordinated Group Seating',
       'Generous Luggage Bays',
@@ -553,7 +553,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     ],
     confirmedStartingPrice: null,
     image: assetUrl('images/fleet-tempo.webp'),
-    imageAlt: 'Group tour Tempo Traveller and bus transport in Mysuru',
+    imageAlt: 'White 13 seater Tempo Traveller with driver',
   },
   {
     id: 'friends-trips',
@@ -565,7 +565,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     duration: '3 – 5 Days (Customizable)',
     idealGroupSize: '5 – 20 Friends',
     pickupLocation: 'Mysuru City',
-    availableVehicles: 'SUV, MUV, Innova Crysta, 12/17/20-Seater Tempo Traveller',
+    availableVehicles: 'Ertiga, Innova Crysta, Tempo Traveller, Force Urbania',
     highlights: [
       'Coastal & Hill Road Trips',
       'Everyone Travels Together',
@@ -573,8 +573,8 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Custom Pit Stops',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Road trip with friends from Mysuru across South India',
+    image: assetUrl('images/place-chikmagalur.webp'),
+    imageAlt: 'Mullayanagiri hills in Chikmagalur',
   },
   {
     id: 'corporate-trips',
@@ -582,11 +582,11 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
     category: 'Family, Group and Corporate Tours',
     destination: 'Mysuru, Bengaluru, Coorg & Kabini Resorts',
     description:
-      'Punctual executive sedans, Innova Crystas, and multi-bus shuttles for corporate offsites and conferences.',
+      'Cars, vans and buses with drivers for office outings, meetings and conferences.',
     duration: '1 – 4 Days (Customizable)',
     idealGroupSize: '4 – 50+ Delegates',
     pickupLocation: 'Mysuru / Bengaluru Airport (BLR)',
-    availableVehicles: 'Sedan, Innova Crysta, Luxury Vehicles, Tempo Traveller, 30/40/50-Seater Bus',
+    availableVehicles: 'Etios, Innova Crysta, Tempo Traveller, Force Urbania, 20, 24 or 50 seater bus',
     highlights: [
       'Punctual Executive Reporting',
       'Airport & Resort Transfers',
@@ -594,7 +594,7 @@ export const TOUR_PACKAGES: TourPackageItem[] = [
       'Professional Chauffeur Conduct',
     ],
     confirmedStartingPrice: null,
-    image: assetUrl('images/driver-service.webp'),
-    imageAlt: 'Corporate chauffeur-driven fleet service in Mysuru',
+    image: assetUrl('images/fleet-bus-50.webp'),
+    imageAlt: 'White 50 seater tourist coach',
   },
 ];

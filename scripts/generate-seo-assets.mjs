@@ -23,37 +23,19 @@ if (!fs.existsSync(ssrEntryPath)) {
   process.exit(1);
 }
 
-const { renderRoute } = await import(pathToFileURL(ssrEntryPath).href);
+const { renderRoute, ROUTE_PATHS } = await import(pathToFileURL(ssrEntryPath).href);
 
 const DEFAULT_SITE_URL = 'https://tctravelsmysore-stack.github.io/tctravles';
 const siteUrl = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 const basePath = process.env.VITE_BASE_PATH || '/';
 const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
 
-const ROUTES = [
-  { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: '/about', priority: '0.8', changefreq: 'monthly' },
-  { path: '/vehicles', priority: '0.9', changefreq: 'weekly' },
-  { path: '/driver-services', priority: '0.9', changefreq: 'weekly' },
-  { path: '/tour-packages', priority: '0.9', changefreq: 'weekly' },
-  { path: '/custom-trip-planner', priority: '0.8', changefreq: 'monthly' },
-  { path: '/gallery', priority: '0.7', changefreq: 'monthly' },
-  { path: '/contact', priority: '0.9', changefreq: 'monthly' },
-  { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-  { path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
-  // 11 Dedicated SEO Service & Route Landing Pages
-  { path: '/car-rental-in-mysore-with-driver', priority: '0.9', changefreq: 'weekly' },
-  { path: '/innova-crysta-rental-mysore', priority: '0.9', changefreq: 'weekly' },
-  { path: '/tempo-traveller-rental-mysore', priority: '0.9', changefreq: 'weekly' },
-  { path: '/bus-rental-mysore', priority: '0.9', changefreq: 'weekly' },
-  { path: '/driver-for-own-car-mysore', priority: '0.9', changefreq: 'weekly' },
-  { path: '/mysore-to-coorg-cab', priority: '0.9', changefreq: 'weekly' },
-  { path: '/mysore-to-ooty-taxi', priority: '0.9', changefreq: 'weekly' },
-  { path: '/mysore-to-bangalore-airport-cab', priority: '0.9', changefreq: 'weekly' },
-  { path: '/mysore-temple-tour-packages', priority: '0.9', changefreq: 'weekly' },
-  { path: '/honeymoon-packages-from-mysore', priority: '0.9', changefreq: 'weekly' },
-  { path: '/karnataka-trekking-tours-from-mysore', priority: '0.9', changefreq: 'weekly' },
-];
+const LOW_PRIORITY = ['/privacy-policy', '/terms-and-conditions', '/photo-credits'];
+const ROUTES = ROUTE_PATHS.map((routePath) => ({
+  path: routePath,
+  priority: routePath === '/' ? '1.0' : LOW_PRIORITY.includes(routePath) ? '0.3' : '0.9',
+  changefreq: LOW_PRIORITY.includes(routePath) ? 'yearly' : 'weekly',
+}));
 
 function escapeHtml(str) {
   return str
@@ -67,7 +49,7 @@ const ogImageUrl = `${siteUrl}/images/hero-mysore.webp`;
 
 for (const route of ROUTES) {
   const { appHtml, title, description, schemas } = renderRoute(route.path, basePath);
-  const canonical = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
+  const canonical = `${siteUrl}${route.path === '/' ? '/' : `${route.path}/`}`;
   const schemaTags = schemas
     .map(
       (s) =>
@@ -137,7 +119,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${ROUTES.map(
   (r) => `  <url>
-    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>
+    <loc>${siteUrl}${r.path === '/' ? '/' : `${r.path}/`}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>

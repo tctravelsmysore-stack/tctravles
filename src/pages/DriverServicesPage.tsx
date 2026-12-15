@@ -1,5 +1,6 @@
 import { ShieldCheck, MapPin, Calendar, Clock, CheckCircle2, MessageCircle, Briefcase } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { PageHero } from '../components/PageHero';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
@@ -9,7 +10,7 @@ const DRIVER_FEATURES = [
   {
     icon: ShieldCheck,
     title: 'Driver for Customer-Owned Cars',
-    desc: 'Own a hatchback, sedan, SUV, or luxury car? Sit back while our verified driver takes the wheel.',
+    desc: 'Own any car, manual or automatic? Sit back while our driver takes the wheel.',
   },
   {
     icon: MapPin,
@@ -47,54 +48,34 @@ export function DriverServicesPage() {
     <>
       <SeoHead path="/driver-services" />
 
-      <section className="bg-[#32135B] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-              Acting Driver Service in Mysuru &bull; Local &amp; Outstation
-            </p>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">
-              Have Your Own Vehicle? Let Our Driver Take You There!
-            </h1>
-            <p className="text-[#EFE8F8] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
-              Need an experienced driver for your own car? TC Travels provides trustworthy local and
-              outstation drivers in Mysuru for one-day duties, multi-day family tours, hill drives,
-              and corporate cars. (Note: This service is strictly for customer-owned vehicles; TC
-              Travels never rents self-drive cars.)
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="#enquiry-form"
-                className="inline-flex items-center justify-center bg-[#D6AF62] hover:bg-[#c99e4c] text-[#1F2937] font-bold px-6 py-3 rounded-xl transition-colors text-sm sm:text-base"
-              >
-                Hire a Driver Now
-              </a>
-              <a
-                href={waDriverUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('whatsapp_click', { context: 'driver_services_hero' })}
-                className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-6 py-3 rounded-xl transition-colors text-sm sm:text-base"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Enquire on WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[16/10]">
-              <img
-                src={assetUrl('images/driver-service.webp')}
-                alt="Professional driver service in Mysuru for customer-owned vehicles"
-                width={1200}
-                height={750}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+      <PageHero
+        eyebrow="Local and outstation drivers in Mysore"
+        title="Hire a Driver for Your Own Car"
+        image={{ src: assetUrl('images/driver-service.webp'), alt: 'Driver standing beside a car outside a home in Mysore' }}
+      >
+        <p>
+          Have a car but do not want to drive? Book an experienced driver for a day in the city, a family
+          trip, hill roads or office travel.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-5">
+          <a
+            href="#enquiry-form"
+            className="inline-flex items-center justify-center min-h-[48px] rounded-xl bg-[#32135B] hover:bg-[#4C1D95] px-6 py-3 font-bold text-white transition-colors"
+          >
+            Hire a driver
+          </a>
+          <a
+            href={waDriverUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { context: 'driver_services_hero' })}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#15803D] hover:bg-[#166534] px-6 py-3 font-bold text-white transition-colors"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            WhatsApp
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
@@ -146,7 +127,6 @@ export function DriverServicesPage() {
               defaultTravelType="Driver Only (Customer Own Vehicle)"
               leadSource="Driver Services Page"
               heading="Book a Driver for Your Own Car"
-              subheading="Share your route and car details—your enquiry saves to our desk before opening WhatsApp."
             />
           </div>
         </div>

@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { captureLandingAttribution } from './utils/analytics';
+
+captureLandingAttribution();
 
 const container = document.getElementById('root')!;
 const app = (

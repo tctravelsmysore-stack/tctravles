@@ -3,7 +3,6 @@ import {
   isValidPhoneNumber,
   normalizePhoneNumber,
   validateLeadPayload,
-  validateStepOne,
   submitLeadToGoogleSheets,
   clearDuplicateCacheForTesting,
 } from './leadService';
@@ -47,20 +46,42 @@ describe('leadService validation, no self-drive enforcement, and 24-column submi
     expect(isValidPhoneNumber('1234567890')).toBe(false);
   });
 
-  it('validates step 1 fields cleanly', () => {
-    const errors = validateStepOne({
-      customerName: 'A',
-      phoneNumber: '123',
-      travelType: '',
+  it('requires only a name and a valid mobile number', () => {
+    const blank: LeadFormPayload = {
+      ...BASE_VALID_LEAD,
+      whatsappNumber: '',
+      email: '',
+      vehicleType: '',
+      pickupLocation: '',
       destination: '',
-    });
-    expect(errors.customerName).toBeDefined();
-    expect(errors.phoneNumber).toBeDefined();
-    expect(errors.travelType).toBeDefined();
-    expect(errors.destination).toBeDefined();
+      journeyStartDate: '',
+      returnDate: '',
+      passengers: '',
+      packageName: '',
+      additionalRequirements: '',
+    };
+    expect(validateLeadPayload(blank)).toEqual({});
+
+    const errors = validateLeadPayload({ ...blank, customerName: 'A', phoneNumber: '123' });
+    expect(Object.keys(errors).sort()).toEqual(['customerName', 'phoneNumber']);
   });
 
-  it('validates step 2 date ranges and passenger counts', () => {
+  it('uses the mobile number for WhatsApp when none is given', async () => {
+    let sent: Record<string, unknown> = {};
+    await submitLeadToGoogleSheets(
+      { ...BASE_VALID_LEAD, whatsappNumber: '' },
+      {
+        endpointUrl: 'https://mock.local/exec',
+        fetchImpl: async (_input, init) => {
+          sent = JSON.parse(String(init?.body));
+          return new Response(JSON.stringify({ success: true }), { status: 200 });
+        },
+      },
+    );
+    expect(sent.whatsappNumber).toBe('9845012345');
+  });
+
+  it('checks optional date ranges and passenger counts when filled in', () => {
     const errors = validateLeadPayload({
       ...BASE_VALID_LEAD,
       returnDate: '2026-12-18',

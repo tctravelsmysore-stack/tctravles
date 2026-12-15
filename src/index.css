@@ -70,3 +70,14 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Lead popup: slides up but never fades, so it stays readable on slow phones */
+.lead-popup[open] {
+  animation: popupUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popupUp {
+  from {
+    transform: translateY(24px);
+  }
+}

@@ -1,78 +1,62 @@
-# Google Sheets & Apps Script Setup Guide – TC Travels
+# Save website leads to your Google Sheet
 
-This guide connects your TC Travels website two-step booking forms directly to a Google Sheet named **TC Travels – Customer Leads** (`Leads` tab) with all 24 columns.
+Do steps 1–3 signed in to the **Gmail account that should own the leads** (tctravelsmysore@gmail.com). It does not
+need to be the account that owns the website or GitHub. The website only receives the
+link from step 3; it never gets that account's password or access to its files.
 
----
+Tip: if several Google accounts are signed in to your browser, use an Incognito window
+with only the leads account. Apps Script often fails when accounts are mixed.
 
-## Step 1: Create the Google Sheet
+## 1. Create the sheet
 
-1. Sign in to Google Drive with your TC Travels Google account.
-2. Create a new Google Sheet and name it:
-   **TC Travels – Customer Leads**
-3. Leave the sheet blank—the Apps Script automatically creates the `Leads` tab and formats all 24 columns on the first enquiry:
-   1. `Enquiry ID`
-   2. `Enquiry Date`
-   3. `Customer Name`
-   4. `Phone Number`
-   5. `WhatsApp Number`
-   6. `Email`
-   7. `Travel Type`
-   8. `Vehicle Type`
-   9. `Driver Required`
-   10. `Pickup Location`
-   11. `Destination`
-   12. `Start Date`
-   13. `Return Date`
-   14. `Passengers`
-   15. `Package Name`
-   16. `Additional Requirements`
-   17. `Lead Source`
-   18. `Booking Status` (`New Lead`)
-   19. `Follow-up Date`
-   20. `Landing Page URL`
-   21. `UTM Source`
-   22. `UTM Medium`
-   23. `UTM Campaign`
-   24. `Device Category`
+1. Open <https://sheets.new> and give the sheet any name, e.g. `TC Travels Leads`.
+2. Open **Extensions → Apps Script**.
 
----
+## 2. Add the script
 
-## Step 2: Add the Google Apps Script
+1. Delete the code shown there, paste all of [`google-apps-script/Code.gs`](../google-apps-script/Code.gs), and click **Save**.
+2. In the toolbar, choose the function **setupLeadsSheet** and click **Run**.
+3. Google asks for permission. Choose the leads account and allow it. Because this is your own
+   private script, Google may say it is not verified: choose **Advanced → Go to (project name)**.
+4. Go back to the sheet. There is now a **Leads** tab with 24 column headings.
 
-1. Inside **TC Travels – Customer Leads**, open **Extensions → Apps Script**.
-2. Replace any starter code in `Code.gs` with the full contents of `google-apps-script/Code.gs`.
-3. Optional (Standalone Script Mode): If deploying as a standalone script rather than bound to the sheet, open **Project Settings → Script Properties** and add `SPREADSHEET_ID` with your Google Sheet ID.
-4. Click **Save** and name the project **TC Travels Lead Handler**.
+## 3. Publish it and copy the link
 
----
+1. Click **Deploy → New deployment**, then the gear icon → **Web app**.
+2. Set **Execute as** to `Me` and **Who has access** to `Anyone`.
+   (`Anyone with a Google account` will not work: customers are not signed in.)
+3. Click **Deploy** and copy the **Web app URL**. It ends in `/exec`.
+4. Open that URL in a new tab. It should show `"success":true`.
 
-## Step 3: Deploy as a Web App
+`Anyone` only lets the website **add** leads. Nobody can read your sheet with this link.
 
-1. Click **Deploy → New deployment**.
-2. Select type: **Web app**.
-3. Configure:
-   - **Execute as**: `Me`
-   - **Who has access**: `Anyone`
-4. Click **Deploy**, authorize access, and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+## 4. Connect the website
 
----
+1. Paste the URL into `DEFAULT_GOOGLE_SCRIPT_URL` in `src/config/siteConfig.ts`.
+2. Build and publish (PowerShell):
 
-## Step 4: Connect the Live Website (`VITE_GOOGLE_SCRIPT_URL`)
+   ```powershell
+   $env:VITE_BASE_PATH='/tctravles/'; npm run build; node scripts/sync-gh-pages-root.mjs
+   ```
 
-### For GitHub Pages (`tctravelsmysore-stack/tctravles`)
-1. Open **GitHub → Settings → Secrets and variables → Actions → Variables**.
-2. Add variable:
-   - Name: `VITE_GOOGLE_SCRIPT_URL`
-   - Value: your copied Apps Script Web App URL
-3. Re-run **Actions → Deploy TC Travels to GitHub Pages** (and if using branch deploy, rebuild locally with `VITE_GOOGLE_SCRIPT_URL` set in `.env` and push).
+3. Commit and push to `main`.
 
-### For Local Development
-Copy `.env.example` to `.env` and paste your `VITE_GOOGLE_SCRIPT_URL`.
+## 5. Test
 
----
+Submit one enquiry on the live website. It should show a `TCT-...` reference, and the same
+reference should appear as a new row in the **Leads** tab. Delete the test row afterwards.
 
-## Step 5: Test & Verify
+## Changing the script later
 
-1. Open your Apps Script Web App URL in a browser tab—confirm it returns `"success": true` and `"columns": 24`.
-2. Submit a real test enquiry on the website.
-3. Verify a new row appears in **TC Travels – Customer Leads → Leads** with `Booking Status = New Lead` and all 24 columns populated, and verify the website displays your `TCT-...` Enquiry ID before opening WhatsApp.
+Saving is not enough. Use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
+This keeps the same URL. A *new deployment* creates a different URL and the website must be updated.
+
+## What gets saved
+
+Enquiry ID, Enquiry Date, Customer Name, Phone Number, WhatsApp Number, Email, Travel Type,
+Vehicle Type, Driver Required, Pickup Location, Destination, Start Date, Return Date, Passengers,
+Package Name, Additional Requirements, Lead Source, Booking Status, Follow-up Date,
+Landing Page URL, UTM Source, UTM Medium, UTM Campaign, Device Category.
+
+Only the enquiry form saves leads. People who tap a WhatsApp or Call button directly are not recorded.
+Do not reorder or delete columns; add your own columns after the last one.

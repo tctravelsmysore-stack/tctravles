@@ -1,5 +1,7 @@
 import { ServiceMode } from '../types/booking';
 import { assetUrl } from '../utils/assets';
+import { LANDING_EXTRAS } from './landingExtras';
+import { MORE_LANDING_PAGES } from './landingPagesMore';
 
 export interface LandingPageConfig {
   slug: string;
@@ -18,42 +20,39 @@ export interface LandingPageConfig {
   defaultDestination: string;
   defaultPackageName: string;
   highlights: string[];
-  vehicleOptions: string[];
   routeOrServiceNotes: string[];
   faqs: Array<{ question: string; answer: string }>;
   relatedLinks: Array<{ to: string; label: string }>;
 }
 
-export const LANDING_PAGES: LandingPageConfig[] = [
+const BASE_LANDING_PAGES: LandingPageConfig[] = [
   {
     slug: 'car-rental-in-mysore-with-driver',
     path: '/car-rental-in-mysore-with-driver',
     metaTitle: 'Car Rental in Mysore with Driver | Chauffeur-Driven Cabs – TC Travels',
     metaDescription:
-      'Book chauffeur-driven car rentals in Mysuru for local sightseeing, outstation trips, and airport transfers. Hatchbacks, Sedans, SUVs, and Innova Crysta with driver. No self-drive rentals.',
+      'Car rental in Mysore with an experienced driver. Etios, Swift, Ertiga, Tavera, Innova and Crysta for local and outstation trips. Get a free quote today.',
     breadcrumbLabel: 'Car Rental in Mysore with Driver',
-    eyebrow: 'Chauffeur-Driven Cars • No Self-Drive Rentals',
-    h1: 'Car Rental in Mysore with Professional Driver',
-    intro:
-      'Explore Mysuru city and South India comfortably in clean, chauffeur-driven Hatchbacks, Sedans, SUVs, and MUVs. Every TC Travels car rental includes an experienced driver—we do not offer self-drive cars.',
-    image: assetUrl('images/fleet-sedan.webp'),
-    imageAlt: 'Chauffeur-driven AC sedan car rental in Mysuru with TC Travels',
+    eyebrow: 'Cars and cabs, always with a driver',
+    h1: 'Car Rental in Mysore with Driver',
+    intro: 'Hire an Etios, Swift, Ertiga, Tavera, Innova or Innova Crysta with an experienced driver for city travel, airport drops and trips across South India.',
+    image: assetUrl('images/fleet-innova-crysta.webp'),
+    imageAlt: 'White Toyota Innova Crysta, 7 seater with driver',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Outstation Trip',
-    defaultVehicleType: 'Sedan',
-    defaultDestination: 'Mysuru Local / Outstation',
+    defaultVehicleType: '',
+    defaultDestination: '',
     defaultPackageName: '',
     highlights: [
       'Every car booking includes a trained local & highway chauffeur (No self-drive)',
       'Doorstep pickup across Mysuru, railway station & Mysuru Airport (MYQ)',
-      'Hatchbacks, Sedans, SUVs, MUVs, Innova & Innova Crysta available on enquiry',
+      'Etios and Swift for 4 people; Innova, Crysta, Ertiga and Tavera for 7',
       'Confirmed availability and clear quotation shared directly on WhatsApp',
     ],
-    vehicleOptions: ['Hatchback', 'Sedan', 'SUV', 'MUV', 'Innova', 'Innova Crysta', 'Luxury Vehicles'],
     routeOrServiceNotes: [
       'Local Mysuru half-day/full-day sightseeing (Mysore Palace, Chamundi Hills, Brindavan Gardens)',
       'Outstation trips to Coorg, Ooty, Wayanad, Chikmagalur, Bengaluru, and Tirupati',
-      'Vehicles are arranged from TC Travels or verified partner fleet depending on your schedule',
+      'Vehicles are arranged from TC Travels or partner fleet depending on your schedule',
     ],
     faqs: [
       {
@@ -64,7 +63,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       {
         question: 'How do I receive pricing for a car with driver in Mysore?',
         answer:
-          'Submit your dates and route in the two-step enquiry form below. Once your Enquiry ID is generated, continue on WhatsApp for confirmed availability and a complete fare breakdown.',
+          'Send your name and number in the form on this page. We will contact you with availability and a complete fare breakdown.',
       },
     ],
     relatedLinks: [
@@ -78,18 +77,17 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     path: '/innova-crysta-rental-mysore',
     metaTitle: 'Innova Crysta Rental Mysore | Chauffeur-Driven Family & VIP MPV – TC Travels',
     metaDescription:
-      'Hire a chauffeur-driven Toyota Innova or Innova Crysta in Mysuru for family vacations, corporate guests, and South India tours. No self-drive. Request a quote from TC Travels.',
+      'Hire an Innova or Innova Crysta in Mysore with driver. 7 seater cars for family trips, airport drops and outstation travel. Get a free quote today.',
     breadcrumbLabel: 'Innova Crysta Rental Mysore',
-    eyebrow: 'Premium Chauffeur-Driven MPV • 6–7 Passengers',
-    h1: 'Innova & Innova Crysta Rental in Mysore',
-    intro:
-      'Travel in spacious captain-seat comfort across Karnataka, Tamil Nadu, and Kerala with a seasoned chauffeur. Ideal for 6 to 7 passengers (excluding driver) on family holidays and executive trips.',
-    image: assetUrl('images/hero-mysore.webp'),
-    imageAlt: 'Toyota Innova Crysta chauffeur-driven rental in Mysuru near Mysore Palace',
+    eyebrow: 'Comfortable 7 seater cars',
+    h1: 'Innova Crysta Rental in Mysore with Driver',
+    intro: 'Roomy seats, strong AC and a smooth ride for family holidays, airport trips and long drives across Karnataka, Tamil Nadu and Kerala.',
+    image: assetUrl('images/fleet-innova-crysta.webp'),
+    imageAlt: 'White Toyota Innova Crysta, 7 seater with driver',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Outstation Trip',
     defaultVehicleType: 'Innova Crysta',
-    defaultDestination: 'Outstation Tour from Mysuru',
+    defaultDestination: '',
     defaultPackageName: '',
     highlights: [
       '6 or 7 passenger configurations (excluding driver) with automatic climate control',
@@ -97,7 +95,6 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       'Experienced outstation chauffeur included (No self-drive)',
       'Roof luggage carrier option available on request during enquiry',
     ],
-    vehicleOptions: ['Innova', 'Innova Crysta', 'SUV', 'MUV'],
     routeOrServiceNotes: [
       'Popular routes: Mysuru to Coorg, Ooty, Munnar, Chikmagalur, Tirupati, and BLR Airport',
       'Images represent vehicle class; exact fleet assignment is confirmed upon enquiry',
@@ -106,7 +103,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       {
         question: 'How many passengers fit comfortably in an Innova Crysta?',
         answer:
-          'Innova and Innova Crysta vehicles accommodate 6 or 7 passengers excluding the driver, depending on whether you prefer 6-seater captain seats or 7-seater bench layout.',
+          'Our Innova and Innova Crysta are both 7 seaters. With a lot of luggage, fewer passengers will be more comfortable.',
       },
       {
         question: 'Is a driver included with Innova Crysta bookings?',
@@ -123,37 +120,35 @@ export const LANDING_PAGES: LandingPageConfig[] = [
   {
     slug: 'tempo-traveller-rental-mysore',
     path: '/tempo-traveller-rental-mysore',
-    metaTitle: 'Tempo Traveller Rental Mysore | 12, 17 & 20-Seater with Driver – TC Travels',
+    metaTitle: 'Tempo Traveller Rental Mysore | With Driver',
     metaDescription:
-      'Book 12-seater, 17-seater, and 20-seater Tempo Travellers in Mysuru with experienced drivers for family tours, weddings, pilgrimages, and corporate outings.',
+      'Hire a 13 seater Tempo Traveller or a 10, 13 or 17 seater Force Urbania in Mysore with driver for family tours, weddings and office trips. Get a free quote.',
     breadcrumbLabel: 'Tempo Traveller Rental Mysore',
-    eyebrow: 'Group Travel with Chauffeur • 12, 17 & 20 Seaters',
-    h1: 'Tempo Traveller Rental in Mysore (12, 17 & 20-Seater)',
-    intro:
-      'Keep your whole family, trekking group, or wedding party together in one comfortable Tempo Traveller driven by an experienced commercial chauffeur.',
+    eyebrow: 'One vehicle for the whole group',
+    h1: 'Tempo Traveller and Force Urbania Rental in Mysore',
+    intro: 'Keep your family, friends or wedding guests together in a 13 seater Tempo Traveller or a 10, 13 or 17 seater Force Urbania, with an experienced driver.',
     image: assetUrl('images/fleet-tempo.webp'),
-    imageAlt: 'Chauffeur-driven Tempo Traveller rental in Mysuru for group tours',
+    imageAlt: 'White 13 seater Tempo Traveller with driver',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Outstation Trip',
-    defaultVehicleType: '12-Seater Tempo Traveller',
+    defaultVehicleType: 'Tempo Traveller',
     defaultDestination: 'Group Tour from Mysuru',
     defaultPackageName: 'Group Tours',
     highlights: [
-      '12-seater, 17-seater, and 20-seater options (capacities exclude driver)',
+      'Tempo Traveller with 13 seats; Force Urbania with 10, 13 or 17 seats',
       'AC and Non-AC variants confirmed based on availability',
       'Pushback seating and dedicated rear/carrier luggage space',
       'Professional group-tour chauffeur included (No self-drive)',
     ],
-    vehicleOptions: ['12-Seater Tempo Traveller', '17-Seater Tempo Traveller', '20-Seater Tempo Traveller', 'Mini Bus'],
     routeOrServiceNotes: [
       'Frequently booked for Tirupati, Dharmasthala, Coorg, Ooty, Munnar, and Kudremukh',
-      'Arranged via TC Travels and verified partner fleet operators',
+      'Arranged via TC Travels and partner fleet operators',
     ],
     faqs: [
       {
-        question: 'Can I choose between 12, 17, and 20-seater Tempo Travellers?',
+        question: 'What sizes of van do you have?',
         answer:
-          'Yes. Select your preferred seating capacity in the enquiry form, and our Mysuru desk will confirm availability and quotation for your dates.',
+          'The Tempo Traveller is a 13 seater. The Force Urbania is available as a 10, 13 or 17 seater. Tell us your group size and we will confirm what is free on your dates.',
       },
       {
         question: 'Are AC and Non-AC Tempo Travellers both available?',
@@ -162,7 +157,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       },
     ],
     relatedLinks: [
-      { to: '/bus-rental-mysore', label: 'Mini Bus & 30/40/50-Seater Bus Rental' },
+      { to: '/bus-rental-mysore', label: '20, 24 and 50 seater bus rental' },
       { to: '/mysore-temple-tour-packages', label: 'Temple Tour Packages' },
       { to: '/karnataka-trekking-tours-from-mysore', label: 'Trekking Tours from Mysore' },
     ],
@@ -170,35 +165,33 @@ export const LANDING_PAGES: LandingPageConfig[] = [
   {
     slug: 'bus-rental-mysore',
     path: '/bus-rental-mysore',
-    metaTitle: 'Bus Rental Mysore | Mini Bus, 30, 40 & 50-Seater Coach Hire – TC Travels',
+    metaTitle: 'Bus Rental Mysore | With Driver',
     metaDescription:
-      'Hire Mini Bus, 30-seater, 40-seater, and 50-seater tourist buses with experienced crew in Mysuru for weddings, corporate trips, college tours, and pilgrimages.',
+      'Hire a 20, 24 or 50 seater bus in Mysore with driver for weddings, office outings, college trips and temple tours. Get a free quote from TC Travels.',
     breadcrumbLabel: 'Bus Rental Mysore',
-    eyebrow: 'Tourist Coaches with Crew • Mini Bus to 50-Seater',
-    h1: 'Bus Rental in Mysore (Mini Bus, 30, 40 & 50-Seater)',
-    intro:
-      'Coordinated tourist coaches for weddings, corporate conferences, institutional excursions, and multi-day South India tours—operated by licensed commercial bus crew.',
-    image: assetUrl('images/fleet-bus.webp'),
-    imageAlt: 'Chauffeur-driven tourist coach bus rental in Mysuru Karnataka',
+    eyebrow: '20, 24 and 50 seater buses',
+    h1: 'Bus Rental in Mysore',
+    intro: 'Hire a bus with crew for weddings, college trips, office outings and group tours across South India.',
+    image: assetUrl('images/fleet-bus-50.webp'),
+    imageAlt: 'White 50 seater tourist coach',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Corporate / Event Travel',
-    defaultVehicleType: '30-Seater Bus',
+    defaultVehicleType: '',
     defaultDestination: 'Group Bus Tour from Mysuru',
     defaultPackageName: 'Group Tours',
     highlights: [
-      'Mini Bus (21–27), 30-Seater, 40-Seater, and 50-Seater coaches (excl. crew)',
+      'Three sizes: 20, 24 and 50 seats',
       'AC and Non-AC coach options confirmed on enquiry',
       'Under-floor / dedicated luggage bays for multi-day tours',
       'Experienced heavy-vehicle driver & crew included',
     ],
-    vehicleOptions: ['Mini Bus', '30-Seater Bus', '40-Seater Bus', '50-Seater Bus'],
     routeOrServiceNotes: [
       'Ideal for Mysuru marriage shuttles, educational trips, and corporate offsites',
       'Interstate permits and route details confirmed transparently in your quotation',
     ],
     faqs: [
       {
-        question: 'How early should we enquire for a 40-seater or 50-seater bus in Mysore?',
+        question: 'How early should we book a bus in Mysore?',
         answer:
           'For weddings, holidays, and weekend group tours, we recommend submitting an enquiry as early as possible so coach availability can be confirmed.',
       },
@@ -216,16 +209,15 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     metaDescription:
       'Have your own car in Mysuru? Hire experienced local and outstation acting drivers for one-day city duties, family trips, hill drives, and corporate travel.',
     breadcrumbLabel: 'Driver for Own Car Mysore',
-    eyebrow: 'Acting Driver Service • Customer-Owned Vehicles',
-    h1: 'Hire a Professional Driver for Your Own Car in Mysore',
-    intro:
-      'Have your own vehicle? Let our driver take you there! TC Travels supplies verified local and outstation drivers in Mysuru for one-day errands, multi-day trips, hill routes, and corporate cars.',
+    eyebrow: 'You bring the car, we bring the driver',
+    h1: 'Hire a Driver in Mysore for Your Own Car',
+    intro: 'Book an experienced driver for a day in the city, a family function, hill roads or a trip of several days in your own car.',
     image: assetUrl('images/driver-service.webp'),
     imageAlt: 'Acting driver service in Mysuru for customer-owned vehicles',
     serviceMode: 'driver_for_own_car',
     defaultTravelType: 'Driver Only (Customer Own Vehicle)',
     defaultVehicleType: 'Customer Own Vehicle (Driver Only)',
-    defaultDestination: 'Mysuru Local / Outstation',
+    defaultDestination: '',
     defaultPackageName: '',
     highlights: [
       'Local Mysuru drivers for errands, hospitals, weddings & full-day duties',
@@ -233,9 +225,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       'One-day and multi-day driver bookings tailored to your schedule',
       'Note: Separate from vehicle rental; strictly for your own insured car',
     ],
-    vehicleOptions: ['Customer Own Vehicle (Manual / Automatic)'],
     routeOrServiceNotes: [
-      'Please specify your car model and Manual/Automatic transmission in Additional Requirements',
+      'Please tell us your car model and whether it is manual or automatic',
       'Customer vehicles must have valid RC, insurance, and PUC',
     ],
     faqs: [
@@ -260,14 +251,13 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     path: '/mysore-to-coorg-cab',
     metaTitle: 'Mysore to Coorg Cab with Driver | Weekend & Honeymoon Trips – TC Travels',
     metaDescription:
-      'Book a chauffeur-driven cab from Mysuru to Coorg (Madikeri). Sedan, SUV, Innova Crysta & Tempo Traveller with hill-experienced drivers. No self-drive rentals.',
+      'Book a chauffeur-driven cab from Mysuru to Coorg (Madikeri). Etios, Ertiga, Innova Crysta & Tempo Traveller with hill-experienced drivers. No self-drive rentals.',
     breadcrumbLabel: 'Mysore to Coorg Cab',
-    eyebrow: 'Mysuru → Coorg (~120 km) • Hill-Route Chauffeurs',
-    h1: 'Mysore to Coorg Cab with Professional Driver',
-    intro:
-      'Enjoy a relaxed 3-hour scenic drive from Mysuru to Coorg (Madikeri) in a chauffeur-driven Sedan, SUV, Innova Crysta, or Tempo Traveller.',
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Misty Coorg hills reachable by Mysuru to Coorg cab with driver',
+    eyebrow: 'Coffee hills, about 3 hours away',
+    h1: 'Mysore to Coorg Cab with Driver',
+    intro: 'Travel to Madikeri and the coffee estates with a driver who knows the hill roads. Stop wherever you like on the way.',
+    image: assetUrl('images/place-coorg.webp'),
+    imageAlt: 'Abbey Falls near Madikeri in Coorg',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Outstation Trip',
     defaultVehicleType: 'Innova Crysta',
@@ -279,7 +269,6 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       'Options for couples, families, and groups up to 20+ travellers',
       'Driver included on every booking (No self-drive)',
     ],
-    vehicleOptions: ['Sedan', 'SUV', 'MUV', 'Innova Crysta', '12-Seater Tempo Traveller'],
     routeOrServiceNotes: [
       'Pickup from Mysuru city, railway station, hotel, or Mysuru Airport (MYQ)',
       'Custom 2-day, 3-day, or multi-destination Coorg + Wayanad itineraries',
@@ -288,7 +277,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       {
         question: 'Which vehicles are best for a Mysore to Coorg trip?',
         answer:
-          'Sedans work well for 2–4 passengers, while SUVs, MUVs, and Innova Crystas offer extra space and comfort for families on Coorg hill roads. Groups can book a Tempo Traveller.',
+          'An Etios works well for up to four people. Families can choose an Ertiga, Innova or Innova Crysta, and groups can book a Tempo Traveller or Force Urbania.',
       },
     ],
     relatedLinks: [
@@ -302,14 +291,13 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     path: '/mysore-to-ooty-taxi',
     metaTitle: 'Mysore to Ooty Taxi with Driver | Bandipur & Coonoor Route – TC Travels',
     metaDescription:
-      'Book a chauffeur-driven Mysuru to Ooty taxi via Bandipur and Mudumalai. Sedans, SUVs, Innova Crysta & Tempo Travellers with experienced ghat drivers. No self-drive.',
+      'Book a chauffeur-driven Mysuru to Ooty taxi via Bandipur and Mudumalai. Etios, Ertiga, Innova Crysta & Tempo Traveller with experienced ghat drivers. No self-drive.',
     breadcrumbLabel: 'Mysore to Ooty Taxi',
-    eyebrow: 'Mysuru → Ooty (~125 km) • Nilgiri Ghat Chauffeurs',
-    h1: 'Mysore to Ooty Taxi with Experienced Ghat Driver',
-    intro:
-      'Travel smoothly from Mysuru to Ooty and Coonoor across Bandipur and the Nilgiri hairpin bends with drivers experienced on mountain roads.',
-    image: assetUrl('images/dest-ooty-kerala.webp'),
-    imageAlt: 'Ooty tea estates accessible by Mysuru to Ooty taxi with driver',
+    eyebrow: 'Through Bandipur to the Nilgiris',
+    h1: 'Mysore to Ooty Taxi with Driver',
+    intro: 'Ride through the Bandipur forest and up to Ooty and Coonoor with a driver who is used to the hairpin bends.',
+    image: assetUrl('images/place-ooty.webp'),
+    imageAlt: 'Rows of tea bushes near Ooty in the Nilgiris',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Outstation Trip',
     defaultVehicleType: 'Innova Crysta',
@@ -321,7 +309,6 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       'Interstate permit details and quote confirmed transparently before departure',
       'Chauffeur-driven only (No self-drive)',
     ],
-    vehicleOptions: ['Sedan', 'SUV', 'MUV', 'Innova Crysta', '12-Seater Tempo Traveller', 'Mini Bus'],
     routeOrServiceNotes: [
       'Forest highway transit through Bandipur/Mudumalai follows forest department gate timings',
       'Extendable to Coonoor, Pykara, or Wayanad on custom itineraries',
@@ -344,28 +331,26 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     path: '/mysore-to-bangalore-airport-cab',
     metaTitle: 'Mysore to Bangalore Airport Cab (BLR) | Punctual Transfers – TC Travels',
     metaDescription:
-      'Reliable chauffeur-driven Mysuru to Kempegowda International Airport (BLR) and Bangalore cabs. Sedans, Innova Crysta & Tempo Travellers for flight pickups & drops.',
+      'Reliable chauffeur-driven Mysuru to Kempegowda International Airport (BLR) and Bangalore cabs. Etios, Ertiga, Innova Crysta & Tempo Traveller for flight pickups & drops.',
     breadcrumbLabel: 'Mysore to Bangalore Airport Cab',
-    eyebrow: 'Mysuru ↔ Kempegowda Airport (BLR) • 24/7 Flight Transfers',
-    h1: 'Mysore to Bangalore Airport Cab Service (with Driver)',
-    intro:
-      'Punctual, stress-free chauffeur-driven pickups and drops between Mysuru and Kempegowda International Airport (BLR) or Bengaluru city via the expressway.',
-    image: assetUrl('images/fleet-sedan.webp'),
-    imageAlt: 'Mysuru to Bangalore Kempegowda Airport chauffeur-driven sedan cab',
+    eyebrow: 'Doorstep to Kempegowda Airport',
+    h1: 'Mysore to Bangalore Airport Cab',
+    intro: 'Book a cab from your door in Mysore to Bangalore Airport (BLR), or a pickup from arrivals back home, timed around your flight.',
+    image: assetUrl('images/place-airport.webp'),
+    imageAlt: 'Kempegowda International Airport, Bangalore',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Airport Transfer',
-    defaultVehicleType: 'Sedan',
+    defaultVehicleType: '',
     defaultDestination: 'Kempegowda International Airport (BLR)',
     defaultPackageName: '',
     highlights: [
       'Early-morning and late-night flight pickups/drops coordinated on enquiry',
-      'Spacious boot space in Sedans, MUVs, and Innova Crystas for flight luggage',
+      'Room for flight luggage in the Etios, Ertiga and Innova Crysta',
       'One-way airport drops and round-trip family pickups available',
       'Professional driver included (No self-drive)',
     ],
-    vehicleOptions: ['Hatchback', 'Sedan', 'MUV', 'Innova Crysta', '12-Seater Tempo Traveller'],
     routeOrServiceNotes: [
-      'Share your flight number and arrival/departure time in Additional Requirements',
+      'Share your flight number and arrival or departure time',
       'Also available for Mysuru Airport (MYQ) and Mysuru Railway Station transfers',
     ],
     faqs: [
@@ -387,12 +372,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     metaDescription:
       'Chauffeur-driven Mysuru temple tours, Karnataka temple circuits, Tirupati, Dharmasthala & Kukke Subramanya pilgrimage trips with TC Travels.',
     breadcrumbLabel: 'Mysore Temple Tour Packages',
-    eyebrow: 'Spiritual & Pilgrimage Travel • Mysuru & South India',
-    h1: 'Mysore & South India Temple Tour Packages',
-    intro:
-      'Peaceful, unhurried spiritual travel covering Mysuru local temples, Tirupati, Dharmasthala, Kukke Subramanya, Karnataka heritage shrines, and South India temple circuits.',
-    image: assetUrl('images/dest-temple.webp'),
-    imageAlt: 'Mysuru heritage temple circuit transport from TC Travels',
+    eyebrow: 'Pilgrimage trips by car, Tempo Traveller or bus',
+    h1: 'Temple Tour Packages from Mysore',
+    intro: 'Visit Tirupati, Dharmasthala, Kukke Subramanya and the temples around Mysore at an easy pace, with a vehicle and driver for your family.',
+    image: assetUrl('images/place-belur.webp'),
+    imageAlt: 'Chennakeshava Temple at Belur',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Tour Package',
     defaultVehicleType: 'Innova Crysta',
@@ -401,19 +385,18 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     highlights: [
       'Covers Mysuru, Tirupati, Dharmasthala, Kukke Subramanya & Karnataka circuits',
       'Senior-citizen friendly pacing with doorstep Mysuru pickups',
-      'Cars, Innova Crysta, Tempo Travellers, and 30/40/50-seater buses with drivers',
-      'Note: Vehicle & driver transport arranged; temple darshan tickets not pre-claimed',
+      'Cars, Tempo Traveller, Force Urbania and 20, 24 or 50 seater buses with drivers',
+      'We arrange the vehicle and driver; darshan tickets are booked separately',
     ],
-    vehicleOptions: ['Sedan', 'MUV', 'Innova Crysta', '12/17/20-Seater Tempo Traveller', '30/40/50-Seater Bus'],
     routeOrServiceNotes: [
       'Choose 1-day Mysuru temple tour or 2–10 day Karnataka & South India circuits',
-      'No fabricated package prices or hotel claims—custom quote provided on enquiry',
+      'Every trip is planned and quoted for your dates and group size',
     ],
     faqs: [
       {
         question: 'Can large family groups book a Tempo Traveller or bus for Tirupati or Dharmasthala?',
         answer:
-          'Yes, 12, 17, and 20-seater Tempo Travellers as well as 30, 40, and 50-seater buses are available on enquiry with experienced crew.',
+          'Yes. We have a 13 seater Tempo Traveller, a 10, 13 or 17 seater Force Urbania, and 20, 24 and 50 seater buses, all with drivers.',
       },
     ],
     relatedLinks: [
@@ -429,15 +412,14 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     metaDescription:
       'Private chauffeur-driven honeymoon car tours from Mysuru to Coorg, Ooty, Wayanad, Munnar, and Kerala. Request a custom itinerary and quote from TC Travels.',
     breadcrumbLabel: 'Honeymoon Packages from Mysore',
-    eyebrow: 'Private Chauffeur-Driven Escapes for Couples',
+    eyebrow: 'A private car and driver for two',
     h1: 'Honeymoon Packages from Mysore',
-    intro:
-      'Enjoy complete privacy and comfort with a dedicated chauffeur-driven Sedan, SUV, or Innova Crysta to Coorg, Ooty, Wayanad, Munnar, and Kerala.',
-    image: assetUrl('images/dest-coorg-hills.webp'),
-    imageAlt: 'Misty Coorg and Wayanad hills for honeymoon packages from Mysuru',
+    intro: 'Spend a few quiet days in Coorg, Ooty, Wayanad or Munnar. We plan the route and the driving, and you enjoy the trip.',
+    image: assetUrl('images/place-munnar.webp'),
+    imageAlt: 'Green tea gardens in Munnar',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Tour Package',
-    defaultVehicleType: 'Sedan',
+    defaultVehicleType: '',
     defaultDestination: 'Coorg / Ooty / Wayanad Honeymoon',
     defaultPackageName: 'Coorg Honeymoon',
     highlights: [
@@ -446,9 +428,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       'Routes: Coorg, Ooty, Wayanad, Munnar, and Kerala circuits',
       'Pickup from Mysuru railway station, hotel, or airport',
     ],
-    vehicleOptions: ['Sedan', 'SUV', 'Innova Crysta', 'Luxury Vehicles'],
     routeOrServiceNotes: [
-      'Packages are tailored around your preferred dates and stays—we do not invent hotel inclusions',
+      'Trips are planned around your dates and the hotel you choose',
     ],
     faqs: [
       {
@@ -470,24 +451,22 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     metaDescription:
       'Book chauffeur-driven group vehicles from Mysuru for Coorg trekking, Kudremukh, Tadiandamol, Skandagiri, and Karnataka camping trips.',
     breadcrumbLabel: 'Karnataka Trekking Tours',
-    eyebrow: 'Group Trailhead & Adventure Transport • Western Ghats',
-    h1: 'Karnataka Trekking & Adventure Tours from Mysore',
-    intro:
-      'Reliable group transport from Mysuru to Kudremukh, Tadiandamol, Coorg ridges, Skandagiri, and camping destinations—so your team rests comfortably after the trek.',
-    image: assetUrl('images/dest-trekking.webp'),
-    imageAlt: 'Kudremukh Western Ghats mountain trails in Karnataka',
+    eyebrow: 'Group transport to the Western Ghats',
+    h1: 'Trekking Trips from Mysore',
+    intro: 'Travel to Kudremukh, Tadiandamol and the Coorg hills with your group, and let a driver bring you home after the trek.',
+    image: assetUrl('images/place-tadiandamol.webp'),
+    imageAlt: 'View from the top of Tadiandamol in Coorg',
     serviceMode: 'vehicle_with_driver',
     defaultTravelType: 'Vehicle with Driver — Tour Package',
-    defaultVehicleType: '12-Seater Tempo Traveller',
+    defaultVehicleType: 'Tempo Traveller',
     defaultDestination: 'Kudremukh / Coorg Trek Base',
     defaultPackageName: 'Kudremukh Trekking',
     highlights: [
       'Early-morning & overnight departures to trailheads',
-      'SUVs, 12/17/20-seater Tempo Travellers & Mini Buses with drivers',
+      'Cars, Tempo Traveller, Force Urbania and 20 or 24 seater buses with drivers',
       'Rested chauffeur drives you safely back after your trek',
       'Note: Forest trek permits & guides are arranged separately per official rules',
     ],
-    vehicleOptions: ['SUV', 'MUV', 'Innova', '12-Seater Tempo Traveller', '17-Seater Tempo Traveller', 'Mini Bus'],
     routeOrServiceNotes: [
       'Covers Coorg Trekking, Kudremukh, Tadiandamol, Skandagiri, Sakleshpur & Dandeli',
     ],
@@ -499,8 +478,12 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       },
     ],
     relatedLinks: [
-      { to: '/tempo-traveller-rental-mysore', label: '12/17/20-Seater Tempo Travellers' },
+      { to: '/tempo-traveller-rental-mysore', label: 'Tempo Traveller and Force Urbania' },
       { to: '/tour-packages', label: 'All Tour Packages' },
     ],
   },
 ];
+
+export const LANDING_PAGES: LandingPageConfig[] = [...BASE_LANDING_PAGES, ...MORE_LANDING_PAGES].map(
+  (page) => ({ ...page, metaTitle: LANDING_EXTRAS[page.slug].metaTitle ?? page.metaTitle }),
+);

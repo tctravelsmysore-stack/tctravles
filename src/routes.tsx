@@ -9,6 +9,7 @@ import { CustomTripPlannerPage } from './pages/CustomTripPlannerPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { PhotoCreditsPage } from './pages/PhotoCreditsPage';
 import { TermsPage } from './pages/TermsPage';
 import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { LANDING_PAGES } from './data/landingPages';
@@ -27,6 +28,7 @@ export function AppRoutes() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />
+        <Route path="/photo-credits" element={<PhotoCreditsPage />} />
 
         {LANDING_PAGES.map((lp) => (
           <Route

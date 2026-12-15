@@ -6,6 +6,15 @@
 
 export const DEFAULT_PRODUCTION_SITE_URL = 'https://tctravelsmysore-stack.github.io/tctravles';
 
+/**
+ * Paste the Apps Script Web App URL (https://script.google.com/macros/s/.../exec) here.
+ * It is public by design: it can only add leads, never read them. Keeping it in the
+ * repo means every build (local or GitHub Actions) is connected to the Google Sheet.
+ * VITE_GOOGLE_SCRIPT_URL overrides it when set.
+ */
+export const DEFAULT_GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycby7WhdfIuwj0MXNMHAky6oDZRYaf0uKwg4hs2vMJA0JsN5qyxtFBnR6Nr5NGHTPFYBd/exec';
+
 export const SITE_CONFIG = {
   businessName: 'TC Travels',
   legalName: 'TC Travels Mysuru',
@@ -51,12 +60,19 @@ export const SITE_CONFIG = {
   /**
    * Google Apps Script Web App URL deployed from google-apps-script/Code.gs.
    */
-  googleAppsScriptUrl: (import.meta.env.VITE_GOOGLE_SCRIPT_URL as string | undefined)?.trim() || '',
+  googleAppsScriptUrl:
+    (import.meta.env.VITE_GOOGLE_SCRIPT_URL as string | undefined)?.trim() ||
+    DEFAULT_GOOGLE_SCRIPT_URL,
   /**
    * Optional Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX).
    */
   ga4MeasurementId: (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.trim() || '',
 } as const;
+
+/** The address Google should index. Pages are folders, so every path ends in a slash. */
+export function canonicalUrl(path: string): string {
+  return `${SITE_CONFIG.siteUrl}${path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`}`;
+}
 
 export const SOCIAL_AND_SEO_DEFAULTS = {
   ogImagePath: '/images/hero-mysore.webp',

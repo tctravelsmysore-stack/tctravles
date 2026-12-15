@@ -8,3 +8,11 @@ export function assetUrl(path: string): string {
   const normalizedPath = path.replace(/^\/+/, '');
   return `${normalizedBase}${normalizedPath}`;
 }
+
+/**
+ * `src`, `srcSet` and `sizes` for a photo. Phones load the small `-640` copy made by
+ * `scripts/make-small-images.py`, which keeps pages quick on mobile data.
+ */
+export function photo(url: string, sizes: string) {
+  return { src: url, srcSet: `${url.replace(/\.webp$/, '-640.webp')} 640w, ${url} 1200w`, sizes };
+}

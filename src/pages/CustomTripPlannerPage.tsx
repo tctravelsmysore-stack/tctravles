@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, MapPin, Compass, ShieldCheck } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { PageHero } from '../components/PageHero';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import { VEHICLE_CATEGORIES } from '../data/vehicles';
 import { trackEvent } from '../utils/analytics';
@@ -45,20 +46,9 @@ export function CustomTripPlannerPage() {
     <>
       <SeoHead path="/custom-trip-planner" />
 
-      <section className="bg-[#32135B] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-            Chauffeur-Driven Custom Itineraries &bull; No Self-Drive
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">
-            Custom Trip Planner
-          </h1>
-          <p className="text-[#EFE8F8] text-sm sm:text-base leading-relaxed">
-            Build your own travel itinerary from Mysuru by choosing destinations, duration, trip
-            style, and preferred vehicle with driver. Submit your plan to get a tailored quotation.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Your route, your dates, our driver" title="Plan Your Own Trip from Mysore">
+        <p>Tap the places you want to visit, choose your days and vehicle, and we will send you a plan and price.</p>
+      </PageHero>
 
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-5 space-y-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
@@ -159,7 +149,7 @@ export function CustomTripPlannerPage() {
                 htmlFor="plannerVehicle"
                 className="block text-xs font-semibold text-slate-700 mb-1"
               >
-                Preferred Vehicle Category (Driver Included)
+                Vehicle (driver included)
               </label>
               <select
                 id="plannerVehicle"
@@ -169,7 +159,7 @@ export function CustomTripPlannerPage() {
               >
                 {VEHICLE_CATEGORIES.map((v) => (
                   <option key={v.id} value={v.categoryName}>
-                    {v.categoryName} ({v.passengerCapacityExclDriver})
+                    {v.categoryName.includes(v.seats) ? v.categoryName : `${v.categoryName} (${v.seats})`}
                   </option>
                 ))}
               </select>
@@ -205,8 +195,7 @@ export function CustomTripPlannerPage() {
             defaultPackageName="Custom Travel Package"
             defaultAdditionalRequirements={`Trip Style: ${tripStyle} | Planned Duration: ${tripDays} Day(s) | Route: Mysuru -> ${destinationSummary}`}
             leadSource="Custom Trip Planner Page"
-            heading="Request Custom Itinerary Quote"
-            subheading="Complete the 2-step form to save your custom trip plan and continue on WhatsApp."
+            heading="Get a Quote for This Trip"
             onSuccessSubmit={() =>
               trackEvent('trip_planner_submission', {
                 trip_style: tripStyle,

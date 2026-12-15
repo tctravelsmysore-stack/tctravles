@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { X, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { assetUrl } from '../utils/assets';
+import { PageHero } from '../components/PageHero';
+import { assetUrl, photo as photoProps } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
 
@@ -9,107 +10,179 @@ interface GalleryPhoto {
   id: string;
   src: string;
   title: string;
-  category: 'Fleet Classes & Chauffeurs' | 'Hills & Nature' | 'Heritage & Treks';
+  category: 'Vehicles' | 'Hills and Nature' | 'Temples and Cities';
   alt: string;
-  caption: string;
 }
 
 const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'gal-mysore',
+    id: 'gal-swift',
+    src: assetUrl('images/fleet-swift.webp'),
+    title: 'Swift (4 Seater)',
+    category: 'Vehicles',
+    alt: 'White Swift car',
+  },
+  {
+    id: 'gal-etios',
+    src: assetUrl('images/fleet-etios.webp'),
+    title: 'Etios (4 Seater)',
+    category: 'Vehicles',
+    alt: 'White Toyota Etios',
+  },
+  {
+    id: 'gal-innova',
     src: assetUrl('images/fleet-innova.webp'),
-    title: 'Innova & Innova Crysta Class',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative Innova Crysta touring MPV category near Mysore Palace',
-    caption: 'Illustrative MPV class for chauffeur-driven family and outstation tours from Mysuru.',
+    title: 'Innova (7 Seater)',
+    category: 'Vehicles',
+    alt: 'Silver Toyota Innova, 7 seater with driver',
   },
   {
-    id: 'gal-sedan',
-    src: assetUrl('images/fleet-sedan.webp'),
-    title: 'Sedan Class (Airport & City)',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative touring sedan class for Mysuru and Bangalore airport transfers',
-    caption: 'Illustrative sedan category for chauffeur-driven Kempegowda Airport & city rides.',
+    id: 'gal-innova-crysta',
+    src: assetUrl('images/fleet-innova-crysta.webp'),
+    title: 'Innova Crysta (7 Seater)',
+    category: 'Vehicles',
+    alt: 'White Toyota Innova Crysta, 7 seater with driver',
   },
   {
-    id: 'gal-suv',
-    src: assetUrl('images/fleet-suv.webp'),
-    title: 'SUV & MUV Hill Touring Class',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative white SUV class for Coorg, Ooty, and Wayanad ghat drives',
-    caption: 'Illustrative SUV category suited for family vacations and Western Ghats drives.',
+    id: 'gal-ertiga',
+    src: assetUrl('images/fleet-ertiga.webp'),
+    title: 'Ertiga (7 Seater)',
+    category: 'Vehicles',
+    alt: 'Silver Ertiga car',
+  },
+  {
+    id: 'gal-tavera',
+    src: assetUrl('images/fleet-tavera.webp'),
+    title: 'Tavera (7 Seater)',
+    category: 'Vehicles',
+    alt: 'White Chevrolet Tavera, 7 seater with driver',
   },
   {
     id: 'gal-tempo',
     src: assetUrl('images/fleet-tempo.webp'),
-    title: '12, 17 & 20-Seater Tempo Travellers',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative Tempo Traveller class on Western Ghats mountain highway',
-    caption: 'Illustrative group Tempo Traveller category arranged with experienced chauffeurs.',
+    title: 'Tempo Traveller (13 Seater)',
+    category: 'Vehicles',
+    alt: 'White 13 seater Tempo Traveller with driver',
   },
   {
-    id: 'gal-bus',
-    src: assetUrl('images/fleet-bus.webp'),
-    title: 'Mini Bus & 30/40/50-Seater Coaches',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative tourist coach bus class on Western Ghats highway',
-    caption: 'Illustrative tourist bus class for weddings, corporate events, and institutional tours.',
+    id: 'gal-urbania',
+    src: assetUrl('images/fleet-urbania.webp'),
+    title: 'Force Urbania (10, 13 or 17 Seater)',
+    category: 'Vehicles',
+    alt: 'White Force Urbania van',
   },
   {
-    id: 'gal-luxury',
-    src: assetUrl('images/fleet-luxury.webp'),
-    title: 'Executive & Luxury Fleet Class',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Illustrative luxury executive sedan category arranged on enquiry in Mysuru',
-    caption: 'Illustrative executive sedan category arranged with uniformed chauffeurs on request.',
+    id: 'gal-bus-20',
+    src: assetUrl('images/fleet-bus-20.webp'),
+    title: 'Bus (20 Seater)',
+    category: 'Vehicles',
+    alt: 'White 20 seater mini bus',
   },
   {
-    id: 'gal-driver',
-    src: assetUrl('images/driver-service.webp'),
-    title: 'Professional Chauffeur Services',
-    category: 'Fleet Classes & Chauffeurs',
-    alt: 'Courteous uniformed driver opening passenger car door',
-    caption: 'Dedicated drivers for TC Travels bookings and customer-owned cars in Mysuru.',
+    id: 'gal-bus-24',
+    src: assetUrl('images/fleet-bus-24.webp'),
+    title: 'Bus (24 Seater)',
+    category: 'Vehicles',
+    alt: 'White 24 seater bus',
+  },
+  {
+    id: 'gal-bus-50',
+    src: assetUrl('images/fleet-bus-50.webp'),
+    title: 'Bus (50 Seater)',
+    category: 'Vehicles',
+    alt: 'White 50 seater tourist coach',
+  },
+  {
+    id: 'gal-palace',
+    src: assetUrl('images/dest-temple.webp'),
+    title: 'Mysore Palace',
+    category: 'Temples and Cities',
+    alt: 'Mysore Palace at sunset',
+  },
+  {
+    id: 'gal-chamundi',
+    src: assetUrl('images/place-chamundi.webp'),
+    title: 'Mysore temples',
+    category: 'Temples and Cities',
+    alt: 'Temple tower and gardens in Mysore',
   },
   {
     id: 'gal-coorg',
-    src: assetUrl('images/dest-coorg-hills.webp'),
-    title: 'Coorg Coffee Estates & Mist',
-    category: 'Hills & Nature',
-    alt: 'Sunrise mist over Coorg coffee plantations in Karnataka',
-    caption: 'Scenic Western Ghats hill drives to Madikeri, Abbey Falls, and Wayanad.',
+    src: assetUrl('images/place-coorg.webp'),
+    title: 'Abbey Falls, Coorg',
+    category: 'Hills and Nature',
+    alt: 'Abbey Falls near Madikeri in Coorg',
   },
   {
     id: 'gal-ooty',
-    src: assetUrl('images/dest-ooty-kerala.webp'),
-    title: 'Ooty & Munnar Tea Valleys',
-    category: 'Hills & Nature',
-    alt: 'Emerald tea plantations in Ooty and Munnar Nilgiri hills',
-    caption: 'Honeymoon and family mountain escapes across Nilgiris and Kerala.',
+    src: assetUrl('images/place-ooty.webp'),
+    title: 'Tea gardens, Ooty',
+    category: 'Hills and Nature',
+    alt: 'Rows of tea bushes near Ooty in the Nilgiris',
+  },
+  {
+    id: 'gal-wayanad',
+    src: assetUrl('images/place-wayanad.webp'),
+    title: 'Wayanad',
+    category: 'Hills and Nature',
+    alt: 'Tea plantation in the Wayanad hills',
+  },
+  {
+    id: 'gal-munnar',
+    src: assetUrl('images/place-munnar.webp'),
+    title: 'Munnar',
+    category: 'Hills and Nature',
+    alt: 'Green tea gardens in Munnar',
+  },
+  {
+    id: 'gal-chikmagalur',
+    src: assetUrl('images/place-chikmagalur.webp'),
+    title: 'Mullayanagiri, Chikmagalur',
+    category: 'Hills and Nature',
+    alt: 'Mullayanagiri hills in Chikmagalur',
   },
   {
     id: 'gal-kudremukh',
-    src: assetUrl('images/dest-trekking.webp'),
-    title: 'Kudremukh & Tadiandamol Peaks',
-    category: 'Heritage & Treks',
-    alt: 'Golden hour mountain ridges and shola grasslands in Kudremukh Karnataka',
-    caption: 'Weekend trekking trailhead transfers across Chikmagalur and Kodagu.',
+    src: assetUrl('images/place-kudremukh.webp'),
+    title: 'Kudremukh',
+    category: 'Hills and Nature',
+    alt: 'Grassy Kudremukh hills in the Western Ghats',
   },
   {
-    id: 'gal-heritage',
-    src: assetUrl('images/dest-temple.webp'),
-    title: 'Mysuru Royal & Spiritual Circuits',
-    category: 'Heritage & Treks',
-    alt: 'Illuminated Mysuru heritage skyline for spiritual and cultural tours',
-    caption: 'Mysuru temple circuits, Srirangapatna, Tirupati, and Dharmasthala trips.',
+    id: 'gal-tadiandamol',
+    src: assetUrl('images/place-tadiandamol.webp'),
+    title: 'Tadiandamol, Coorg',
+    category: 'Hills and Nature',
+    alt: 'View from the top of Tadiandamol in Coorg',
+  },
+  {
+    id: 'gal-tirupati',
+    src: assetUrl('images/place-tirupati.webp'),
+    title: 'Tirumala, Tirupati',
+    category: 'Temples and Cities',
+    alt: 'Tirumala Venkateswara temple entrance',
+  },
+  {
+    id: 'gal-belur',
+    src: assetUrl('images/place-belur.webp'),
+    title: 'Belur Temple',
+    category: 'Temples and Cities',
+    alt: 'Chennakeshava Temple at Belur',
+  },
+  {
+    id: 'gal-bangalore',
+    src: assetUrl('images/place-bangalore.webp'),
+    title: 'Vidhana Soudha, Bangalore',
+    category: 'Temples and Cities',
+    alt: 'Vidhana Soudha in Bangalore',
   },
 ];
 
 const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
   'All',
-  'Fleet Classes & Chauffeurs',
-  'Hills & Nature',
-  'Heritage & Treks',
+  'Vehicles',
+  'Hills and Nature',
+  'Temples and Cities',
 ];
 
 export function GalleryPage() {
@@ -123,18 +196,9 @@ export function GalleryPage() {
     <>
       <SeoHead path="/gallery" />
 
-      <section className="bg-[#32135B] text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#D6AF62] mb-2">
-            Illustrative Vehicle Classes &amp; South India Destinations
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold mb-4">Travel Gallery</h1>
-          <p className="text-[#EFE8F8] max-w-2xl text-sm sm:text-base leading-relaxed">
-            Preview our chauffeur-driven vehicle classes and popular destinations across Mysuru,
-            Coorg, Ooty, Wayanad, Munnar, and Karnataka’s Western Ghats.
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Vehicles and destinations" title="Travel Gallery">
+        <p>The kinds of vehicles we arrange, and the places our customers visit most.</p>
+      </PageHero>
 
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap gap-2 mb-8">
@@ -164,7 +228,7 @@ export function GalleryPage() {
             >
               <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
                 <img
-                  src={photo.src}
+                  {...photoProps(photo.src, '(min-width: 1024px) 25vw, 100vw')}
                   alt={photo.alt}
                   width={1200}
                   height={750}
@@ -179,7 +243,6 @@ export function GalleryPage() {
                 <h2 className="font-display text-lg font-bold text-[#1F2937] mt-0.5">
                   {photo.title}
                 </h2>
-                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{photo.caption}</p>
               </div>
             </button>
           ))}
@@ -219,7 +282,6 @@ export function GalleryPage() {
                   {activePhoto.category}
                 </span>
                 <h3 className="font-display text-xl font-bold text-[#1F2937]">{activePhoto.title}</h3>
-                <p className="text-sm text-slate-600 mt-1">{activePhoto.caption}</p>
               </div>
               <a
                 href={buildWhatsAppUrl(
