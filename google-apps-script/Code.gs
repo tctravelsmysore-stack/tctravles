@@ -15,6 +15,8 @@
  */
 
 var SHEET_TAB_NAME = 'Leads';
+var TIME_ZONE = 'Asia/Kolkata';
+var DATE_FORMAT = 'dd-mmm-yyyy hh:mm am/pm';
 
 var HEADERS = [
   'Enquiry ID',
@@ -46,9 +48,22 @@ var HEADERS = [
 /**
  * Run this once from the Apps Script editor (select it, then click Run).
  * It asks for permission and creates the Leads tab with its header row.
+ * Safe to run again: it turns old text dates into real dates and puts the newest lead first.
  */
 function setupLeadsSheet() {
   var sheet = getOrCreateLeadsSheet();
+  sheet.getParent().setSpreadsheetTimeZone(TIME_ZONE);
+
+  var rows = sheet.getLastRow() - 1;
+  if (rows > 0) {
+    var dateCells = sheet.getRange(2, 2, rows, 1);
+    var dates = dateCells.getValues().map(function (cell) {
+      var ms = parseEnquiryDateMs(cell[0]);
+      return [isNaN(ms) ? cell[0] : new Date(ms)];
+    });
+    dateCells.setValues(dates).setNumberFormat(DATE_FORMAT);
+    sheet.getRange(2, 1, rows, sheet.getLastColumn()).sort({ column: 2, ascending: false });
+  }
   Logger.log('Ready. Leads will be saved to the "' + sheet.getName() + '" tab.');
 }
 
@@ -56,7 +71,7 @@ function doGet() {
   return jsonResponse({
     success: true,
     service: 'TC Travels Lead Capture Endpoint',
-    version: 2,
+    version: 3,
     columns: HEADERS.length,
     timestamp: new Date().toISOString(),
   });
@@ -143,12 +158,12 @@ function doPost(e) {
     }
 
     var enquiryId = sanitizeCell(payload.enquiryId) || generateServerEnquiryId();
-    var enquiryDate =
-      Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MMM-yyyy hh:mm:ss a') + ' IST';
+    var now = new Date();
+    var enquiryDate = Utilities.formatDate(now, TIME_ZONE, 'dd-MMM-yyyy hh:mm:ss a') + ' IST';
 
     var row = [
       enquiryId,
-      enquiryDate,
+      now,
       customerName,
       phone,
       whatsapp,
@@ -173,7 +188,11 @@ function doPost(e) {
       sanitizeCell(payload.deviceCategory),
     ];
 
-    sheet.appendRow(row);
+    // Newest lead goes to the top, just under the headings.
+    sheet.insertRowBefore(2);
+    sheet.getRange(2, 1, 1, row.length).setValues([row]);
+    sheet.getRange(2, 2).setNumberFormat(DATE_FORMAT);
+    SpreadsheetApp.flush();
     cache.put(rateKey, String(recentHits + 1), 300);
 
     return jsonResponse({
@@ -243,13 +262,12 @@ function findRecentDuplicate(sheet, phone, destination, startDate) {
   var lastRow = sheet.getLastRow();
   if (lastRow <= 1) return null;
 
-  var startRow = Math.max(2, lastRow - 49);
-  var numRows = lastRow - startRow + 1;
-  var values = sheet.getRange(startRow, 1, numRows, 12).getValues();
+  // The newest leads are at the top, so the first 50 rows are enough.
+  var values = sheet.getRange(2, 1, Math.min(50, lastRow - 1), 12).getValues();
   var nowMs = new Date().getTime();
   var tenMinMs = 10 * 60 * 1000;
 
-  for (var i = values.length - 1; i >= 0; i--) {
+  for (var i = 0; i < values.length; i++) {
     var row = values[i];
     var rowId = String(row[0] || '');
     var rowPhone = normalizePhone(String(row[3] || ''));
@@ -279,7 +297,7 @@ function toIsoDate(val, sheet) {
   return String(val || '').trim();
 }
 
-/** Enquiry Date is always written in IST, whatever time zone the script project uses. */
+/** Reads a real date, or the IST text that older rows used. */
 function parseEnquiryDateMs(val) {
   if (val && typeof val.getTime === 'function') return val.getTime();
   try {

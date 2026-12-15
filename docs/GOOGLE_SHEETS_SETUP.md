@@ -44,7 +44,7 @@ with only the leads account. Apps Script often fails when accounts are mixed.
 ## 5. Test
 
 Submit one enquiry on the live website. It should show a `TCT-...` reference, and the same
-reference should appear as a new row in the **Leads** tab. Delete the test row afterwards.
+reference should appear as the top row in the **Leads** tab (newest lead first). Delete the test row afterwards.
 
 ## Changing the script later
 
