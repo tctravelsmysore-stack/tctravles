@@ -16,7 +16,7 @@ const CORE_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/about': {
     path: '/about',
-    title: 'About TC Travels | Travel Agency in Mysore, Karnataka',
+    title: 'About TC Travels | Mysore, Karnataka',
     description:
       'Learn about TC Travels in Mysuru, Karnataka—chauffeur-driven vehicle rentals, acting drivers for customer cars, and customized South India tour itineraries.',
   },

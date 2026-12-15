@@ -75,7 +75,7 @@ describe('WhatsApp integration, no self-drive, zero mock prices, and landing pag
   });
 
   it('gives every landing page a unique, search-friendly title and working links', () => {
-    expect(LANDING_PAGES).toHaveLength(19);
+    expect(LANDING_PAGES).toHaveLength(27);
     const paths = LANDING_PAGES.map((page) => page.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(new Set(LANDING_PAGES.map((page) => page.metaTitle)).size).toBe(paths.length);

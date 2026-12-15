@@ -331,7 +331,7 @@ const BASE_LANDING_PAGES: LandingPageConfig[] = [
     path: '/mysore-to-bangalore-airport-cab',
     metaTitle: 'Mysore to Bangalore Airport Cab (BLR) | Punctual Transfers – TC Travels',
     metaDescription:
-      'Reliable chauffeur-driven Mysuru to Kempegowda International Airport (BLR) and Bangalore cabs. Etios, Ertiga, Innova Crysta & Tempo Traveller for flight pickups & drops.',
+      'Mysore to Bangalore Airport cab with driver for flight drops and pickups. Etios, Ertiga, Innova Crysta and Tempo Traveller. Call +91 9741422544 for a quote.',
     breadcrumbLabel: 'Mysore to Bangalore Airport Cab',
     eyebrow: 'Doorstep to Kempegowda Airport',
     h1: 'Mysore to Bangalore Airport Cab',

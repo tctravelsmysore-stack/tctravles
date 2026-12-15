@@ -1,4 +1,5 @@
 import type { PackageCategory } from './packages';
+import { ratePerKm as rateOf } from './vehicles';
 
 /** Decides the colour and which sections a landing page shows. */
 export type LandingKind = 'vehicle' | 'route' | 'tour' | 'driver';
@@ -55,7 +56,7 @@ export const LANDING_EXTRAS: Record<string, LandingExtras> = {
   },
   'tempo-traveller-rental-mysore': {
     kind: 'vehicle',
-    metaTitle: 'Tempo Traveller & Force Urbania Rental in Mysore',
+    metaTitle: 'Tempo Traveller Rental in Mysore | 13 Seater with Driver',
     facts: [
       { label: 'Seats', value: '10, 13 or 17' },
       { label: 'Best for', value: 'Family and group trips' },
@@ -395,6 +396,178 @@ export const LANDING_EXTRAS: Record<string, LandingExtras> = {
       'Book as soon as your hall is confirmed. Good vehicles go quickly on popular muhurtham dates.',
       'Make one list with every pickup, its time and a contact person. It avoids most of the confusion on the day.',
       'Keep one spare car on standby on the main day for forgotten items, late guests or an early departure.',
+    ],
+  },
+  'travels-in-mysore': {
+    kind: 'vehicle',
+    facts: [
+      { label: 'Seats', value: '4 to 50 passengers' },
+      { label: 'Trips', value: 'Local, outstation, tours' },
+      { label: 'Booking', value: 'Phone, WhatsApp or online' },
+    ],
+    stopsHeading: 'What you can book',
+    stops: [
+      { name: 'Local cab', note: 'Mysore sightseeing, shopping, hospital and station trips.' },
+      { name: 'Outstation trip', note: 'Coorg, Ooty, Wayanad, Bangalore, Tirupati and more.' },
+      { name: 'Airport drop', note: 'Bangalore Airport and Mysore Airport.' },
+      { name: 'Group travel', note: 'Vans and buses for families, offices and colleges.' },
+      { name: 'Wedding transport', note: 'Cars for the family and buses for guests.' },
+      { name: 'Driver only', note: 'For trips in your own car.' },
+    ],
+    vehicleIds: ['etios', 'innova-crysta', 'tempo-traveller', 'bus-50'],
+    guideHeading: 'How to choose a travels in Mysore',
+    guide: [
+      'Ask for the per km rate, the minimum km for a day and the driver allowance. These three numbers let you compare two quotes fairly.',
+      'Check which vehicle you will really get, and how many seats are left once the bags are in.',
+      'Get the final price and the pickup time on WhatsApp, so both sides have the same details in writing.',
+    ],
+  },
+  'car-rental-rates-mysore': {
+    kind: 'vehicle',
+    facts: [
+      { label: 'Cars from', value: `₹${rateOf('swift')} per km` },
+      { label: 'Minimum', value: '300 km per day' },
+      { label: 'Driver', value: 'Always included' },
+    ],
+    vehicleIds: [
+      'swift',
+      'etios',
+      'ertiga',
+      'tavera',
+      'innova',
+      'innova-crysta',
+      'tempo-traveller',
+      'force-urbania',
+      'bus-20',
+      'bus-24',
+      'bus-50',
+    ],
+    guideHeading: 'How to keep your trip cost low',
+    guide: [
+      'Choose the smallest vehicle that fits everyone with their bags. One Ertiga costs less than two small cars.',
+      'Put nearby places on the same day. You pay for at least 300 km each day, so a fuller day gives better value.',
+      'Book early for long weekends and holidays, when vehicles fill up first.',
+    ],
+  },
+  'ertiga-rental-mysore': {
+    kind: 'vehicle',
+    facts: [
+      { label: 'Seats', value: '7 Seater' },
+      { label: 'Rate', value: `From ₹${rateOf('ertiga')} per km` },
+      { label: 'Best for', value: 'Families with light bags' },
+    ],
+    vehicleIds: ['ertiga', 'tavera', 'innova-crysta'],
+    guideHeading: 'Ertiga or Innova Crysta?',
+    guide: [
+      'Pick the Ertiga for city travel, day trips and short holidays. It costs less per km and is easy to take through narrow streets.',
+      'Pick the Innova Crysta for long drives, tall passengers or bigger suitcases. The last row and the boot have more room.',
+      'The last row of an Ertiga suits children best. Tell us who is travelling and we will suggest the right car.',
+    ],
+  },
+  'force-urbania-rental-mysore': {
+    kind: 'vehicle',
+    facts: [
+      { label: 'Seats', value: '10, 13 or 17' },
+      { label: 'Rate', value: `From ₹${rateOf('force-urbania')} per km` },
+      { label: 'Best for', value: 'Group trips and events' },
+    ],
+    vehicleIds: ['force-urbania', 'tempo-traveller', 'bus-20'],
+    guideHeading: 'When is an Urbania the right choice?',
+    guide: [
+      'Choose it when your group is too big for one car but you still want to travel together, such as three families on a holiday.',
+      'It also suits weddings and company guests, where you want something newer than a regular van.',
+      'If price matters more, a 13 seater Tempo Traveller costs a little less per km. For more than 17 people, choose a bus.',
+    ],
+  },
+  'corporate-car-rental-mysore': {
+    kind: 'vehicle',
+    facts: [
+      { label: 'Vehicles', value: 'Cars, vans and buses' },
+      { label: 'Use it for', value: 'Guests, meetings, outings' },
+      { label: 'Driver', value: 'Always included' },
+    ],
+    stopsHeading: 'What companies can book',
+    stops: [
+      { name: 'Guest pickup', note: 'From Bangalore Airport, Mysore Airport or the railway station.' },
+      { name: 'Meeting day car', note: 'One car and driver for several offices and sites.' },
+      { name: 'Conference transport', note: 'Shuttles between hotel and venue.' },
+      { name: 'Team outing', note: 'Vans and buses to Coorg, Wayanad or a nearby resort.' },
+    ],
+    vehicleIds: ['etios', 'innova-crysta', 'force-urbania', 'bus-50'],
+    guideHeading: 'Planning company travel',
+    guide: [
+      'Send one list with guest names, phone numbers, flight or train details and drop addresses. It saves many calls on the day.',
+      'For senior guests, choose an Innova Crysta. For one or two people, an Etios is comfortable and costs less.',
+      'For an outing, confirm the number of people two or three days before, so the bus size is right.',
+    ],
+  },
+  'mysore-to-munnar-cab': {
+    kind: 'route',
+    facts: [
+      { label: 'Distance', value: 'About 330 km' },
+      { label: 'Drive time', value: '8 to 9 hours' },
+      { label: 'Ideal trip', value: '3 to 4 days' },
+    ],
+    stopsHeading: 'Places to see in Munnar',
+    stops: [
+      {
+        name: 'Eravikulam National Park',
+        note: 'Home of the Nilgiri tahr. It usually closes for some weeks early in the year.',
+      },
+      { name: 'Mattupetty Dam', note: 'Lake views and boating, on the way to Top Station.' },
+      { name: 'Top Station', note: 'High viewpoint near the Tamil Nadu border. Go early for a clear view.' },
+      { name: 'Tea Museum', note: 'See how the tea from these hills is made.' },
+    ],
+    vehicleIds: HILL_VEHICLES,
+    guideHeading: 'Planning your Mysore to Munnar trip',
+    guide: [
+      'Start early in the morning. Forest roads between Karnataka and Tamil Nadu have night traffic limits, and the hill road to Munnar is best driven in daylight.',
+      'The usual way is through Coimbatore and Udumalpet. The last part passes through forest and tea gardens, so keep time for photo stops.',
+      'The trip crosses Tamil Nadu and Kerala, so state permits apply. We list them in your quote.',
+    ],
+  },
+  'mysore-to-kodaikanal-cab': {
+    kind: 'route',
+    facts: [
+      { label: 'Distance', value: 'About 335 km' },
+      { label: 'Drive time', value: '8 to 9 hours' },
+      { label: 'Ideal trip', value: '3 to 4 days' },
+    ],
+    stopsHeading: 'Places to see in Kodaikanal',
+    stops: [
+      { name: 'Kodai Lake', note: 'Boating and cycling in the middle of town.' },
+      { name: "Coaker's Walk", note: 'A short cliff-side path with valley views.' },
+      { name: 'Pillar Rocks and Pine Forest', note: 'Two easy stops outside the town centre.' },
+      { name: 'Vattakanal', note: 'A quiet village with walks and viewpoints.' },
+    ],
+    vehicleIds: HILL_VEHICLES,
+    guideHeading: 'Planning your Mysore to Kodaikanal trip',
+    guide: [
+      'Leave Mysore early so that you climb the hill before dark. Mist often makes it hard to see in the evening.',
+      'Tamil Nadu may ask visitors to register for an e-pass for Kodaikanal. Check the current rule before you travel.',
+      'Keep one full day for the main sights and one for Vattakanal or the villages nearby. Carry warm clothes, even in summer.',
+    ],
+  },
+  'mysore-to-dharmasthala-cab': {
+    kind: 'route',
+    facts: [
+      { label: 'Distance', value: 'About 215 km' },
+      { label: 'Drive time', value: '5 to 6 hours' },
+      { label: 'Ideal trip', value: '2 days, 1 night' },
+    ],
+    stopsHeading: 'Places to include',
+    stops: [
+      { name: 'Dharmasthala', note: 'Sri Manjunatha temple, and the Bahubali statue on the hill.' },
+      { name: 'Kukke Subramanya', note: 'Well-known Subramanya temple beside the Western Ghats.' },
+      { name: 'Belur and Halebidu', note: 'Hoysala temples that can be added near Hassan.' },
+      { name: 'Madikeri', note: 'Return through Coorg if you want a hill stop.' },
+    ],
+    vehicleIds: ['etios', 'ertiga', 'innova-crysta', 'tempo-traveller'],
+    guideHeading: 'Planning your Dharmasthala and Kukke trip',
+    guide: [
+      'Visit one temple on the first day, stay the night, and visit the other the next morning before driving home.',
+      'Festival days and long holidays are busy at both temples. Check darshan timings and room booking with the temple first.',
+      'In heavy monsoon, ghat roads can close at short notice. We will suggest another route if that happens.',
     ],
   },
 };

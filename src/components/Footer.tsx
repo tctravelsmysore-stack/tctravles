@@ -1,9 +1,28 @@
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, MapPin, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { LANDING_PAGES } from '../data/landingPages';
 import { assetUrl } from '../utils/assets';
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
+
+/** Already linked in the columns above, so the list at the bottom leaves them out. */
+const LINKED_ABOVE = [
+  '/car-rental-in-mysore-with-driver',
+  '/innova-crysta-rental-mysore',
+  '/tempo-traveller-rental-mysore',
+  '/bus-rental-mysore',
+  '/driver-for-own-car-mysore',
+  '/mysore-to-coorg-cab',
+  '/mysore-to-ooty-taxi',
+  '/mysore-to-bangalore-airport-cab',
+  '/taxi-service-in-mysore',
+  '/outstation-cabs-from-mysore',
+  '/mysore-temple-tour-packages',
+  '/honeymoon-packages-from-mysore',
+  '/karnataka-trekking-tours-from-mysore',
+];
+const MORE_PAGES = LANDING_PAGES.filter((page) => !LINKED_ABOVE.includes(page.path));
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -224,6 +243,19 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        <nav aria-label="More cabs and routes" className="mt-10">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#D6AF62] mb-3">More cabs and routes</h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
+            {MORE_PAGES.map((page) => (
+              <li key={page.slug}>
+                <Link to={page.path} className="hover:text-white transition-colors">
+                  {page.breadcrumbLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-12 pt-6 border-t border-[#6D28D9]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
           <p>

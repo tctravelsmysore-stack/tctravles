@@ -30,13 +30,13 @@ import { trackEvent } from '../utils/analytics';
 
 const HOME_VEHICLES = [
   { id: 'swift', to: '/taxi-service-in-mysore' },
-  { id: 'ertiga', to: '/car-rental-in-mysore-with-driver' },
+  { id: 'ertiga', to: '/ertiga-rental-mysore' },
   { id: 'innova-crysta', to: '/innova-crysta-rental-mysore' },
   { id: 'etios', to: '/car-rental-in-mysore-with-driver' },
   { id: 'innova', to: '/innova-crysta-rental-mysore' },
   { id: 'tavera', to: '/car-rental-in-mysore-with-driver' },
   { id: 'tempo-traveller', to: '/tempo-traveller-rental-mysore' },
-  { id: 'force-urbania', to: '/tempo-traveller-rental-mysore' },
+  { id: 'force-urbania', to: '/force-urbania-rental-mysore' },
   { id: 'bus-20', to: '/bus-rental-mysore' },
   { id: 'bus-24', to: '/bus-rental-mysore' },
   { id: 'bus-50', to: '/bus-rental-mysore' },

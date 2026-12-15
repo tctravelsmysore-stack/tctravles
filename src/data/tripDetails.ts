@@ -15,6 +15,9 @@ export const TRIP_DISTANCES: TripDistance[] = [
   { place: 'Ooty', oneWayKm: 125, days: 1 },
   { place: 'Bangalore', oneWayKm: 145, days: 1 },
   { place: 'Chikmagalur', oneWayKm: 175, days: 2 },
+  { place: 'Dharmasthala', oneWayKm: 215, days: 2 },
+  { place: 'Munnar', oneWayKm: 330, days: 3 },
+  { place: 'Kodaikanal', oneWayKm: 335, days: 3 },
   { place: 'Tirupati', oneWayKm: 400, days: 3 },
 ];
 

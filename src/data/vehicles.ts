@@ -172,3 +172,10 @@ export const VEHICLE_CATEGORIES: VehicleCategoryItem[] = [
     imageAlt: '50 seater bus for wedding and college trips from Mysore',
   },
 ];
+
+/** The owner's starting rate, so page text can never show a different price. */
+export function ratePerKm(id: string): number {
+  const vehicle = VEHICLE_CATEGORIES.find((v) => v.id === id);
+  if (!vehicle) throw new Error(`Unknown vehicle: ${id}`);
+  return vehicle.ratePerKm;
+}
