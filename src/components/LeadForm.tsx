@@ -9,10 +9,10 @@ import { trackEvent } from '../utils/analytics';
 
 const LEAD_SAVED_KEY = 'tc_travels_lead_saved';
 
-/** True once this visitor has sent an enquiry, so the popup never asks them again. */
+/** True once an enquiry was sent in this browser tab. A new visit in a new tab asks again. */
 export function hasSavedLead(): boolean {
   try {
-    return window.localStorage.getItem(LEAD_SAVED_KEY) !== null;
+    return window.sessionStorage.getItem(LEAD_SAVED_KEY) !== null;
   } catch {
     return false;
   }
@@ -144,7 +144,7 @@ export function LeadForm({
 
     if (response.success || response.isDuplicate) {
       try {
-        window.localStorage.setItem(LEAD_SAVED_KEY, String(Date.now()));
+        window.sessionStorage.setItem(LEAD_SAVED_KEY, String(Date.now()));
       } catch {
         // Storage unavailable (private mode)
       }

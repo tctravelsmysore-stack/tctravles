@@ -44,12 +44,6 @@ const CORE_ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       'Design a personalized chauffeur-driven travel itinerary from Mysuru by selecting destinations, trip duration, passenger count, and vehicle category.',
   },
-  '/gallery': {
-    path: '/gallery',
-    title: 'Vehicle & Travel Photos | TC Travels Mysore',
-    description:
-      'View illustrative vehicle classes and scenic destinations covered by TC Travels across Mysuru, Coorg, Ooty, Wayanad, Munnar, Kudremukh, and heritage temples.',
-  },
   '/contact': {
     path: '/contact',
     title: 'Contact TC Travels Mysore | Call +91 9741422544',

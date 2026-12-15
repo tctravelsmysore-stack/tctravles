@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { to: '/driver-services', label: 'Driver Services' },
   { to: '/tour-packages', label: 'Tour Packages' },
   { to: '/custom-trip-planner', label: 'Trip Planner' },
-  { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ];

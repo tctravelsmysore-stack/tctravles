@@ -3,20 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { LeadForm, hasSavedLead } from './LeadForm';
 
-const SHOW_AFTER_MS = 8000;
-const RETRY_WHILE_TYPING_MS = 10000;
-const DISMISSED_KEY = 'tc_travels_popup_seen';
+const SHOW_AFTER_MS = 5000;
+const RETRY_WHILE_TYPING_MS = 5000;
 const QUIET_PATHS = ['/privacy-policy', '/terms-and-conditions', '/photo-credits'];
 
-function seenThisVisit(): boolean {
-  try {
-    return window.sessionStorage.getItem(DISMISSED_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
+// Resets whenever the website is opened or refreshed, so the popup shows once each time.
+let shownSinceLoad = false;
 
-/** Asks for a name and number once per visit, a few seconds after the visitor arrives. */
+/** Asks for a name and number a few seconds after the website is opened or refreshed. */
 export function LeadPopup() {
   const { pathname } = useLocation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,21 +18,17 @@ export function LeadPopup() {
   const quiet = QUIET_PATHS.includes(pathname.replace(/\/+$/, ''));
 
   useEffect(() => {
-    if (quiet || open || seenThisVisit() || hasSavedLead()) return;
+    if (quiet || open || shownSinceLoad || hasSavedLead()) return;
 
     let timer = 0;
     const tryOpen = () => {
-      if (seenThisVisit() || hasSavedLead()) return;
+      if (hasSavedLead()) return;
       // Never interrupt someone who is already filling in a form.
       if (document.activeElement?.matches('input, select, textarea')) {
         timer = window.setTimeout(tryOpen, RETRY_WHILE_TYPING_MS);
         return;
       }
-      try {
-        window.sessionStorage.setItem(DISMISSED_KEY, '1');
-      } catch {
-        // Storage unavailable (private mode)
-      }
+      shownSinceLoad = true;
       setOpen(true);
     };
     timer = window.setTimeout(tryOpen, SHOW_AFTER_MS);

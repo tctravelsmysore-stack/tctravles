@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -6,7 +6,6 @@ import { VehiclesPage } from './pages/VehiclesPage';
 import { DriverServicesPage } from './pages/DriverServicesPage';
 import { TourPackagesPage } from './pages/TourPackagesPage';
 import { CustomTripPlannerPage } from './pages/CustomTripPlannerPage';
-import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { PhotoCreditsPage } from './pages/PhotoCreditsPage';
@@ -24,7 +23,8 @@ export function AppRoutes() {
         <Route path="/driver-services" element={<DriverServicesPage />} />
         <Route path="/tour-packages" element={<TourPackagesPage />} />
         <Route path="/custom-trip-planner" element={<CustomTripPlannerPage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
+        {/* The gallery page was removed; old links go to the vehicles page. */}
+        <Route path="/gallery" element={<Navigate to="/vehicles" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />

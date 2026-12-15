@@ -108,11 +108,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="hover:text-white transition-colors">
-                  Travel &amp; Fleet Gallery
-                </Link>
-              </li>
-              <li>
                 <Link to="/contact" className="hover:text-white transition-colors">
                   Contact &amp; Enquiry Desk
                 </Link>
