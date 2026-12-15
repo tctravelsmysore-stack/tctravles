@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from './config/siteConfig';
 import { AppRoutes } from './routes';
 import { trackEvent } from './utils/analytics';
 
-function ScrollAndPageViewTracker() {
+function useScrollAndPageViews() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -19,11 +19,9 @@ function ScrollAndPageViewTracker() {
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
-
-  return null;
 }
 
-function AnalyticsLoader() {
+function useAnalyticsLoader() {
   useEffect(() => {
     const id = SITE_CONFIG.ga4MeasurementId;
     if (!id || typeof document === 'undefined') return;
@@ -39,16 +37,21 @@ function AnalyticsLoader() {
     inline.text = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${id}', { send_page_view: false });`;
     document.head.appendChild(inline);
   }, []);
+}
 
-  return null;
+/** Wraps the routes instead of sitting beside them, so useId values match the prerendered HTML. */
+function SiteEffects({ children }: { children: ReactNode }) {
+  useScrollAndPageViews();
+  useAnalyticsLoader();
+  return children;
 }
 
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollAndPageViewTracker />
-      <AnalyticsLoader />
-      <AppRoutes />
+      <SiteEffects>
+        <AppRoutes />
+      </SiteEffects>
     </BrowserRouter>
   );
 }

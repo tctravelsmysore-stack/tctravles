@@ -18,4 +18,12 @@ describe('images', () => {
     const missing = [...new Set(all)].filter((n) => !fs.existsSync(path.join('public/images', n)));
     expect(missing).toEqual([]);
   });
+
+  it('keeps no photos the site does not use', () => {
+    const code = [...sourceFiles('src'), 'index.dev.html'].map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const unused = fs
+      .readdirSync('public/images')
+      .filter((n) => !code.includes(n.replace(/-640\.webp$/, '.webp')));
+    expect(unused).toEqual([]);
+  });
 });

@@ -16,7 +16,7 @@ export interface ValidationErrors {
 }
 
 export function normalizePhoneNumber(raw: string): string {
-  const digits = raw.replace(/[^\d]/g, '');
+  const digits = raw.replace(/[^\d]/g, '').replace(/^00/, '');
   if (digits.length === 12 && digits.startsWith('91')) {
     return digits.slice(2);
   }
@@ -26,15 +26,38 @@ export function normalizePhoneNumber(raw: string): string {
   return digits;
 }
 
-export function isValidPhoneNumber(raw: string): boolean {
+/** Keeps only characters that belong in a phone number while the customer types or pastes. */
+export function cleanPhoneInput(raw: string): string {
+  return raw.replace(/[^\d+\-() ]/g, '').replace(/(?!^)\+/g, '');
+}
+
+/** Says what is wrong with a mobile number, or returns undefined when it is fine. */
+export function getPhoneError(raw: string): string | undefined {
   const digits = normalizePhoneNumber(raw);
-  if (/^(\d)\1{9,}$/.test(digits) || digits === '1234567890' || digits === '0123456789') {
-    return false;
+  if (!digits) return 'Please enter your mobile number.';
+  if (/^(\d)\1+$/.test(digits) || ['1234567890', '0123456789', '9876543210'].includes(digits)) {
+    return 'Please enter your real mobile number so we can call you.';
   }
-  if (digits.length === 10) {
-    return /^[6-9]\d{9}$/.test(digits);
+
+  // Numbers from other countries must start with + (or 00) and the country code.
+  const typed = raw.trim();
+  if (/^(\+|00)/.test(typed) && !/^(\+|00)[\s(-]*91/.test(typed)) {
+    return digits.length >= 10 && digits.length <= 15
+      ? undefined
+      : 'Please check the number, including the country code.';
   }
-  return digits.length >= 10 && digits.length <= 15;
+
+  if (digits.length !== 10) {
+    return digits.length < 10
+      ? `Mobile number must have 10 digits. You entered ${digits.length}.`
+      : 'Mobile number must have 10 digits. This one is too long.';
+  }
+  if (!/^[6-9]/.test(digits)) return 'Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.';
+  return undefined;
+}
+
+export function isValidPhoneNumber(raw: string): boolean {
+  return getPhoneError(raw) === undefined;
 }
 
 /** Only name and mobile number are required, so customers can enquire in seconds. */
@@ -45,9 +68,8 @@ export function validateLeadPayload(payload: LeadFormPayload): ValidationErrors 
     errors.customerName = 'Please enter your name.';
   }
 
-  if (!isValidPhoneNumber(payload.phoneNumber)) {
-    errors.phoneNumber = 'Enter a valid 10-digit mobile number.';
-  }
+  const phoneError = getPhoneError(payload.phoneNumber);
+  if (phoneError) errors.phoneNumber = phoneError;
 
   if (payload.whatsappNumber && !isValidPhoneNumber(payload.whatsappNumber)) {
     errors.whatsappNumber = 'Enter a valid WhatsApp number.';

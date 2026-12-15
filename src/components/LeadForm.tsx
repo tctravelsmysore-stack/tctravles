@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, Loader2, MessageCircle } from 'lucide-react';
 import { VEHICLE_CATEGORIES } from '../data/vehicles';
 import { LeadFormPayload, LeadSubmissionResult, ServiceMode } from '../types/booking';
-import { submitLeadToGoogleSheets, validateLeadPayload, ValidationErrors } from '../services/leadService';
+import { submitLeadToGoogleSheets, cleanPhoneInput, getPhoneError, validateLeadPayload, ValidationErrors } from '../services/leadService';
 import { buildWhatsAppUrlFromLead } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
 
@@ -259,7 +259,10 @@ export function LeadForm({
               value={phone}
               onChange={(e) => {
                 onEdit('phoneNumber');
-                setPhone(e.target.value);
+                setPhone(cleanPhoneInput(e.target.value));
+              }}
+              onBlur={() => {
+                if (phone.trim()) setErrors((prev) => ({ ...prev, phoneNumber: getPhoneError(phone) }));
               }}
               className={`${INPUT_CLASS} ${border(errors.phoneNumber)}`}
             />

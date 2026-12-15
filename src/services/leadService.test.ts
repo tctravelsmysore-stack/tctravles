@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
+  cleanPhoneInput,
+  getPhoneError,
   isValidPhoneNumber,
   normalizePhoneNumber,
   validateLeadPayload,
@@ -44,6 +46,27 @@ describe('leadService validation, no self-drive enforcement, and 24-column submi
     expect(isValidPhoneNumber('9741422544')).toBe(true);
     expect(isValidPhoneNumber('9999999999')).toBe(false);
     expect(isValidPhoneNumber('1234567890')).toBe(false);
+  });
+
+  it('accepts the usual ways of writing a number', () => {
+    for (const ok of ['9845012345', '98450 12345', '098450-12345', '+91 98450 12345', '919845012345', '0091 9845012345', '+44 7911 123456']) {
+      expect(getPhoneError(ok), ok).toBeUndefined();
+    }
+  });
+
+  it('explains what is wrong with a number', () => {
+    expect(getPhoneError('')).toContain('enter your mobile number');
+    expect(getPhoneError('984501234')).toContain('You entered 9');
+    expect(getPhoneError('98450123456')).toContain('too long');
+    expect(getPhoneError('5845012345')).toContain('start with 6, 7, 8 or 9');
+    expect(getPhoneError('9876543210')).toContain('real mobile number');
+    expect(getPhoneError('+91 98450')).toContain('10 digits');
+    expect(getPhoneError('+44 79')).toContain('country code');
+  });
+
+  it('drops letters and symbols while typing', () => {
+    expect(cleanPhoneInput('+91 98450abc-12345#')).toBe('+91 98450-12345');
+    expect(cleanPhoneInput('98+45')).toBe('9845');
   });
 
   it('requires only a name and a valid mobile number', () => {
